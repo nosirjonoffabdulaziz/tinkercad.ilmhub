@@ -1,0 +1,7546 @@
+[
+ {
+  "type": "breadboard_mb102",
+  "w": 660,
+  "h": 230,
+  "variant": "MB102 · 830 tie points (630 + 200)",
+  "pins": [
+   {
+    "id": "TP1",
+    "label": "+ rail 1",
+    "x": 40,
+    "y": 20,
+    "kind": "passive"
+   },
+   {
+    "id": "TP2",
+    "label": "+ rail 2",
+    "x": 50,
+    "y": 20,
+    "kind": "passive"
+   },
+   {
+    "id": "TP3",
+    "label": "+ rail 3",
+    "x": 60,
+    "y": 20,
+    "kind": "passive"
+   },
+   {
+    "id": "TP4",
+    "label": "+ rail 4",
+    "x": 70,
+    "y": 20,
+    "kind": "passive"
+   },
+   {
+    "id": "TP5",
+    "label": "+ rail 5",
+    "x": 80,
+    "y": 20,
+    "kind": "passive"
+   },
+   {
+    "id": "TP6",
+    "label": "+ rail 6",
+    "x": 100,
+    "y": 20,
+    "kind": "passive"
+   },
+   {
+    "id": "TP7",
+    "label": "+ rail 7",
+    "x": 110,
+    "y": 20,
+    "kind": "passive"
+   },
+   {
+    "id": "TP8",
+    "label": "+ rail 8",
+    "x": 120,
+    "y": 20,
+    "kind": "passive"
+   },
+   {
+    "id": "TP9",
+    "label": "+ rail 9",
+    "x": 130,
+    "y": 20,
+    "kind": "passive"
+   },
+   {
+    "id": "TP10",
+    "label": "+ rail 10",
+    "x": 140,
+    "y": 20,
+    "kind": "passive"
+   },
+   {
+    "id": "TP11",
+    "label": "+ rail 11",
+    "x": 160,
+    "y": 20,
+    "kind": "passive"
+   },
+   {
+    "id": "TP12",
+    "label": "+ rail 12",
+    "x": 170,
+    "y": 20,
+    "kind": "passive"
+   },
+   {
+    "id": "TP13",
+    "label": "+ rail 13",
+    "x": 180,
+    "y": 20,
+    "kind": "passive"
+   },
+   {
+    "id": "TP14",
+    "label": "+ rail 14",
+    "x": 190,
+    "y": 20,
+    "kind": "passive"
+   },
+   {
+    "id": "TP15",
+    "label": "+ rail 15",
+    "x": 200,
+    "y": 20,
+    "kind": "passive"
+   },
+   {
+    "id": "TP16",
+    "label": "+ rail 16",
+    "x": 220,
+    "y": 20,
+    "kind": "passive"
+   },
+   {
+    "id": "TP17",
+    "label": "+ rail 17",
+    "x": 230,
+    "y": 20,
+    "kind": "passive"
+   },
+   {
+    "id": "TP18",
+    "label": "+ rail 18",
+    "x": 240,
+    "y": 20,
+    "kind": "passive"
+   },
+   {
+    "id": "TP19",
+    "label": "+ rail 19",
+    "x": 250,
+    "y": 20,
+    "kind": "passive"
+   },
+   {
+    "id": "TP20",
+    "label": "+ rail 20",
+    "x": 260,
+    "y": 20,
+    "kind": "passive"
+   },
+   {
+    "id": "TP21",
+    "label": "+ rail 21",
+    "x": 280,
+    "y": 20,
+    "kind": "passive"
+   },
+   {
+    "id": "TP22",
+    "label": "+ rail 22",
+    "x": 290,
+    "y": 20,
+    "kind": "passive"
+   },
+   {
+    "id": "TP23",
+    "label": "+ rail 23",
+    "x": 300,
+    "y": 20,
+    "kind": "passive"
+   },
+   {
+    "id": "TP24",
+    "label": "+ rail 24",
+    "x": 310,
+    "y": 20,
+    "kind": "passive"
+   },
+   {
+    "id": "TP25",
+    "label": "+ rail 25",
+    "x": 320,
+    "y": 20,
+    "kind": "passive"
+   },
+   {
+    "id": "TP26",
+    "label": "+ rail 26",
+    "x": 340,
+    "y": 20,
+    "kind": "passive"
+   },
+   {
+    "id": "TP27",
+    "label": "+ rail 27",
+    "x": 350,
+    "y": 20,
+    "kind": "passive"
+   },
+   {
+    "id": "TP28",
+    "label": "+ rail 28",
+    "x": 360,
+    "y": 20,
+    "kind": "passive"
+   },
+   {
+    "id": "TP29",
+    "label": "+ rail 29",
+    "x": 370,
+    "y": 20,
+    "kind": "passive"
+   },
+   {
+    "id": "TP30",
+    "label": "+ rail 30",
+    "x": 380,
+    "y": 20,
+    "kind": "passive"
+   },
+   {
+    "id": "TP31",
+    "label": "+ rail 31",
+    "x": 400,
+    "y": 20,
+    "kind": "passive"
+   },
+   {
+    "id": "TP32",
+    "label": "+ rail 32",
+    "x": 410,
+    "y": 20,
+    "kind": "passive"
+   },
+   {
+    "id": "TP33",
+    "label": "+ rail 33",
+    "x": 420,
+    "y": 20,
+    "kind": "passive"
+   },
+   {
+    "id": "TP34",
+    "label": "+ rail 34",
+    "x": 430,
+    "y": 20,
+    "kind": "passive"
+   },
+   {
+    "id": "TP35",
+    "label": "+ rail 35",
+    "x": 440,
+    "y": 20,
+    "kind": "passive"
+   },
+   {
+    "id": "TP36",
+    "label": "+ rail 36",
+    "x": 460,
+    "y": 20,
+    "kind": "passive"
+   },
+   {
+    "id": "TP37",
+    "label": "+ rail 37",
+    "x": 470,
+    "y": 20,
+    "kind": "passive"
+   },
+   {
+    "id": "TP38",
+    "label": "+ rail 38",
+    "x": 480,
+    "y": 20,
+    "kind": "passive"
+   },
+   {
+    "id": "TP39",
+    "label": "+ rail 39",
+    "x": 490,
+    "y": 20,
+    "kind": "passive"
+   },
+   {
+    "id": "TP40",
+    "label": "+ rail 40",
+    "x": 500,
+    "y": 20,
+    "kind": "passive"
+   },
+   {
+    "id": "TP41",
+    "label": "+ rail 41",
+    "x": 520,
+    "y": 20,
+    "kind": "passive"
+   },
+   {
+    "id": "TP42",
+    "label": "+ rail 42",
+    "x": 530,
+    "y": 20,
+    "kind": "passive"
+   },
+   {
+    "id": "TP43",
+    "label": "+ rail 43",
+    "x": 540,
+    "y": 20,
+    "kind": "passive"
+   },
+   {
+    "id": "TP44",
+    "label": "+ rail 44",
+    "x": 550,
+    "y": 20,
+    "kind": "passive"
+   },
+   {
+    "id": "TP45",
+    "label": "+ rail 45",
+    "x": 560,
+    "y": 20,
+    "kind": "passive"
+   },
+   {
+    "id": "TP46",
+    "label": "+ rail 46",
+    "x": 580,
+    "y": 20,
+    "kind": "passive"
+   },
+   {
+    "id": "TP47",
+    "label": "+ rail 47",
+    "x": 590,
+    "y": 20,
+    "kind": "passive"
+   },
+   {
+    "id": "TP48",
+    "label": "+ rail 48",
+    "x": 600,
+    "y": 20,
+    "kind": "passive"
+   },
+   {
+    "id": "TP49",
+    "label": "+ rail 49",
+    "x": 610,
+    "y": 20,
+    "kind": "passive"
+   },
+   {
+    "id": "TP50",
+    "label": "+ rail 50",
+    "x": 620,
+    "y": 20,
+    "kind": "passive"
+   },
+   {
+    "id": "TN1",
+    "label": "− rail 1",
+    "x": 40,
+    "y": 30,
+    "kind": "passive"
+   },
+   {
+    "id": "TN2",
+    "label": "− rail 2",
+    "x": 50,
+    "y": 30,
+    "kind": "passive"
+   },
+   {
+    "id": "TN3",
+    "label": "− rail 3",
+    "x": 60,
+    "y": 30,
+    "kind": "passive"
+   },
+   {
+    "id": "TN4",
+    "label": "− rail 4",
+    "x": 70,
+    "y": 30,
+    "kind": "passive"
+   },
+   {
+    "id": "TN5",
+    "label": "− rail 5",
+    "x": 80,
+    "y": 30,
+    "kind": "passive"
+   },
+   {
+    "id": "TN6",
+    "label": "− rail 6",
+    "x": 100,
+    "y": 30,
+    "kind": "passive"
+   },
+   {
+    "id": "TN7",
+    "label": "− rail 7",
+    "x": 110,
+    "y": 30,
+    "kind": "passive"
+   },
+   {
+    "id": "TN8",
+    "label": "− rail 8",
+    "x": 120,
+    "y": 30,
+    "kind": "passive"
+   },
+   {
+    "id": "TN9",
+    "label": "− rail 9",
+    "x": 130,
+    "y": 30,
+    "kind": "passive"
+   },
+   {
+    "id": "TN10",
+    "label": "− rail 10",
+    "x": 140,
+    "y": 30,
+    "kind": "passive"
+   },
+   {
+    "id": "TN11",
+    "label": "− rail 11",
+    "x": 160,
+    "y": 30,
+    "kind": "passive"
+   },
+   {
+    "id": "TN12",
+    "label": "− rail 12",
+    "x": 170,
+    "y": 30,
+    "kind": "passive"
+   },
+   {
+    "id": "TN13",
+    "label": "− rail 13",
+    "x": 180,
+    "y": 30,
+    "kind": "passive"
+   },
+   {
+    "id": "TN14",
+    "label": "− rail 14",
+    "x": 190,
+    "y": 30,
+    "kind": "passive"
+   },
+   {
+    "id": "TN15",
+    "label": "− rail 15",
+    "x": 200,
+    "y": 30,
+    "kind": "passive"
+   },
+   {
+    "id": "TN16",
+    "label": "− rail 16",
+    "x": 220,
+    "y": 30,
+    "kind": "passive"
+   },
+   {
+    "id": "TN17",
+    "label": "− rail 17",
+    "x": 230,
+    "y": 30,
+    "kind": "passive"
+   },
+   {
+    "id": "TN18",
+    "label": "− rail 18",
+    "x": 240,
+    "y": 30,
+    "kind": "passive"
+   },
+   {
+    "id": "TN19",
+    "label": "− rail 19",
+    "x": 250,
+    "y": 30,
+    "kind": "passive"
+   },
+   {
+    "id": "TN20",
+    "label": "− rail 20",
+    "x": 260,
+    "y": 30,
+    "kind": "passive"
+   },
+   {
+    "id": "TN21",
+    "label": "− rail 21",
+    "x": 280,
+    "y": 30,
+    "kind": "passive"
+   },
+   {
+    "id": "TN22",
+    "label": "− rail 22",
+    "x": 290,
+    "y": 30,
+    "kind": "passive"
+   },
+   {
+    "id": "TN23",
+    "label": "− rail 23",
+    "x": 300,
+    "y": 30,
+    "kind": "passive"
+   },
+   {
+    "id": "TN24",
+    "label": "− rail 24",
+    "x": 310,
+    "y": 30,
+    "kind": "passive"
+   },
+   {
+    "id": "TN25",
+    "label": "− rail 25",
+    "x": 320,
+    "y": 30,
+    "kind": "passive"
+   },
+   {
+    "id": "TN26",
+    "label": "− rail 26",
+    "x": 340,
+    "y": 30,
+    "kind": "passive"
+   },
+   {
+    "id": "TN27",
+    "label": "− rail 27",
+    "x": 350,
+    "y": 30,
+    "kind": "passive"
+   },
+   {
+    "id": "TN28",
+    "label": "− rail 28",
+    "x": 360,
+    "y": 30,
+    "kind": "passive"
+   },
+   {
+    "id": "TN29",
+    "label": "− rail 29",
+    "x": 370,
+    "y": 30,
+    "kind": "passive"
+   },
+   {
+    "id": "TN30",
+    "label": "− rail 30",
+    "x": 380,
+    "y": 30,
+    "kind": "passive"
+   },
+   {
+    "id": "TN31",
+    "label": "− rail 31",
+    "x": 400,
+    "y": 30,
+    "kind": "passive"
+   },
+   {
+    "id": "TN32",
+    "label": "− rail 32",
+    "x": 410,
+    "y": 30,
+    "kind": "passive"
+   },
+   {
+    "id": "TN33",
+    "label": "− rail 33",
+    "x": 420,
+    "y": 30,
+    "kind": "passive"
+   },
+   {
+    "id": "TN34",
+    "label": "− rail 34",
+    "x": 430,
+    "y": 30,
+    "kind": "passive"
+   },
+   {
+    "id": "TN35",
+    "label": "− rail 35",
+    "x": 440,
+    "y": 30,
+    "kind": "passive"
+   },
+   {
+    "id": "TN36",
+    "label": "− rail 36",
+    "x": 460,
+    "y": 30,
+    "kind": "passive"
+   },
+   {
+    "id": "TN37",
+    "label": "− rail 37",
+    "x": 470,
+    "y": 30,
+    "kind": "passive"
+   },
+   {
+    "id": "TN38",
+    "label": "− rail 38",
+    "x": 480,
+    "y": 30,
+    "kind": "passive"
+   },
+   {
+    "id": "TN39",
+    "label": "− rail 39",
+    "x": 490,
+    "y": 30,
+    "kind": "passive"
+   },
+   {
+    "id": "TN40",
+    "label": "− rail 40",
+    "x": 500,
+    "y": 30,
+    "kind": "passive"
+   },
+   {
+    "id": "TN41",
+    "label": "− rail 41",
+    "x": 520,
+    "y": 30,
+    "kind": "passive"
+   },
+   {
+    "id": "TN42",
+    "label": "− rail 42",
+    "x": 530,
+    "y": 30,
+    "kind": "passive"
+   },
+   {
+    "id": "TN43",
+    "label": "− rail 43",
+    "x": 540,
+    "y": 30,
+    "kind": "passive"
+   },
+   {
+    "id": "TN44",
+    "label": "− rail 44",
+    "x": 550,
+    "y": 30,
+    "kind": "passive"
+   },
+   {
+    "id": "TN45",
+    "label": "− rail 45",
+    "x": 560,
+    "y": 30,
+    "kind": "passive"
+   },
+   {
+    "id": "TN46",
+    "label": "− rail 46",
+    "x": 580,
+    "y": 30,
+    "kind": "passive"
+   },
+   {
+    "id": "TN47",
+    "label": "− rail 47",
+    "x": 590,
+    "y": 30,
+    "kind": "passive"
+   },
+   {
+    "id": "TN48",
+    "label": "− rail 48",
+    "x": 600,
+    "y": 30,
+    "kind": "passive"
+   },
+   {
+    "id": "TN49",
+    "label": "− rail 49",
+    "x": 610,
+    "y": 30,
+    "kind": "passive"
+   },
+   {
+    "id": "TN50",
+    "label": "− rail 50",
+    "x": 620,
+    "y": 30,
+    "kind": "passive"
+   },
+   {
+    "id": "BP1",
+    "label": "+ rail 1",
+    "x": 40,
+    "y": 200,
+    "kind": "passive"
+   },
+   {
+    "id": "BP2",
+    "label": "+ rail 2",
+    "x": 50,
+    "y": 200,
+    "kind": "passive"
+   },
+   {
+    "id": "BP3",
+    "label": "+ rail 3",
+    "x": 60,
+    "y": 200,
+    "kind": "passive"
+   },
+   {
+    "id": "BP4",
+    "label": "+ rail 4",
+    "x": 70,
+    "y": 200,
+    "kind": "passive"
+   },
+   {
+    "id": "BP5",
+    "label": "+ rail 5",
+    "x": 80,
+    "y": 200,
+    "kind": "passive"
+   },
+   {
+    "id": "BP6",
+    "label": "+ rail 6",
+    "x": 100,
+    "y": 200,
+    "kind": "passive"
+   },
+   {
+    "id": "BP7",
+    "label": "+ rail 7",
+    "x": 110,
+    "y": 200,
+    "kind": "passive"
+   },
+   {
+    "id": "BP8",
+    "label": "+ rail 8",
+    "x": 120,
+    "y": 200,
+    "kind": "passive"
+   },
+   {
+    "id": "BP9",
+    "label": "+ rail 9",
+    "x": 130,
+    "y": 200,
+    "kind": "passive"
+   },
+   {
+    "id": "BP10",
+    "label": "+ rail 10",
+    "x": 140,
+    "y": 200,
+    "kind": "passive"
+   },
+   {
+    "id": "BP11",
+    "label": "+ rail 11",
+    "x": 160,
+    "y": 200,
+    "kind": "passive"
+   },
+   {
+    "id": "BP12",
+    "label": "+ rail 12",
+    "x": 170,
+    "y": 200,
+    "kind": "passive"
+   },
+   {
+    "id": "BP13",
+    "label": "+ rail 13",
+    "x": 180,
+    "y": 200,
+    "kind": "passive"
+   },
+   {
+    "id": "BP14",
+    "label": "+ rail 14",
+    "x": 190,
+    "y": 200,
+    "kind": "passive"
+   },
+   {
+    "id": "BP15",
+    "label": "+ rail 15",
+    "x": 200,
+    "y": 200,
+    "kind": "passive"
+   },
+   {
+    "id": "BP16",
+    "label": "+ rail 16",
+    "x": 220,
+    "y": 200,
+    "kind": "passive"
+   },
+   {
+    "id": "BP17",
+    "label": "+ rail 17",
+    "x": 230,
+    "y": 200,
+    "kind": "passive"
+   },
+   {
+    "id": "BP18",
+    "label": "+ rail 18",
+    "x": 240,
+    "y": 200,
+    "kind": "passive"
+   },
+   {
+    "id": "BP19",
+    "label": "+ rail 19",
+    "x": 250,
+    "y": 200,
+    "kind": "passive"
+   },
+   {
+    "id": "BP20",
+    "label": "+ rail 20",
+    "x": 260,
+    "y": 200,
+    "kind": "passive"
+   },
+   {
+    "id": "BP21",
+    "label": "+ rail 21",
+    "x": 280,
+    "y": 200,
+    "kind": "passive"
+   },
+   {
+    "id": "BP22",
+    "label": "+ rail 22",
+    "x": 290,
+    "y": 200,
+    "kind": "passive"
+   },
+   {
+    "id": "BP23",
+    "label": "+ rail 23",
+    "x": 300,
+    "y": 200,
+    "kind": "passive"
+   },
+   {
+    "id": "BP24",
+    "label": "+ rail 24",
+    "x": 310,
+    "y": 200,
+    "kind": "passive"
+   },
+   {
+    "id": "BP25",
+    "label": "+ rail 25",
+    "x": 320,
+    "y": 200,
+    "kind": "passive"
+   },
+   {
+    "id": "BP26",
+    "label": "+ rail 26",
+    "x": 340,
+    "y": 200,
+    "kind": "passive"
+   },
+   {
+    "id": "BP27",
+    "label": "+ rail 27",
+    "x": 350,
+    "y": 200,
+    "kind": "passive"
+   },
+   {
+    "id": "BP28",
+    "label": "+ rail 28",
+    "x": 360,
+    "y": 200,
+    "kind": "passive"
+   },
+   {
+    "id": "BP29",
+    "label": "+ rail 29",
+    "x": 370,
+    "y": 200,
+    "kind": "passive"
+   },
+   {
+    "id": "BP30",
+    "label": "+ rail 30",
+    "x": 380,
+    "y": 200,
+    "kind": "passive"
+   },
+   {
+    "id": "BP31",
+    "label": "+ rail 31",
+    "x": 400,
+    "y": 200,
+    "kind": "passive"
+   },
+   {
+    "id": "BP32",
+    "label": "+ rail 32",
+    "x": 410,
+    "y": 200,
+    "kind": "passive"
+   },
+   {
+    "id": "BP33",
+    "label": "+ rail 33",
+    "x": 420,
+    "y": 200,
+    "kind": "passive"
+   },
+   {
+    "id": "BP34",
+    "label": "+ rail 34",
+    "x": 430,
+    "y": 200,
+    "kind": "passive"
+   },
+   {
+    "id": "BP35",
+    "label": "+ rail 35",
+    "x": 440,
+    "y": 200,
+    "kind": "passive"
+   },
+   {
+    "id": "BP36",
+    "label": "+ rail 36",
+    "x": 460,
+    "y": 200,
+    "kind": "passive"
+   },
+   {
+    "id": "BP37",
+    "label": "+ rail 37",
+    "x": 470,
+    "y": 200,
+    "kind": "passive"
+   },
+   {
+    "id": "BP38",
+    "label": "+ rail 38",
+    "x": 480,
+    "y": 200,
+    "kind": "passive"
+   },
+   {
+    "id": "BP39",
+    "label": "+ rail 39",
+    "x": 490,
+    "y": 200,
+    "kind": "passive"
+   },
+   {
+    "id": "BP40",
+    "label": "+ rail 40",
+    "x": 500,
+    "y": 200,
+    "kind": "passive"
+   },
+   {
+    "id": "BP41",
+    "label": "+ rail 41",
+    "x": 520,
+    "y": 200,
+    "kind": "passive"
+   },
+   {
+    "id": "BP42",
+    "label": "+ rail 42",
+    "x": 530,
+    "y": 200,
+    "kind": "passive"
+   },
+   {
+    "id": "BP43",
+    "label": "+ rail 43",
+    "x": 540,
+    "y": 200,
+    "kind": "passive"
+   },
+   {
+    "id": "BP44",
+    "label": "+ rail 44",
+    "x": 550,
+    "y": 200,
+    "kind": "passive"
+   },
+   {
+    "id": "BP45",
+    "label": "+ rail 45",
+    "x": 560,
+    "y": 200,
+    "kind": "passive"
+   },
+   {
+    "id": "BP46",
+    "label": "+ rail 46",
+    "x": 580,
+    "y": 200,
+    "kind": "passive"
+   },
+   {
+    "id": "BP47",
+    "label": "+ rail 47",
+    "x": 590,
+    "y": 200,
+    "kind": "passive"
+   },
+   {
+    "id": "BP48",
+    "label": "+ rail 48",
+    "x": 600,
+    "y": 200,
+    "kind": "passive"
+   },
+   {
+    "id": "BP49",
+    "label": "+ rail 49",
+    "x": 610,
+    "y": 200,
+    "kind": "passive"
+   },
+   {
+    "id": "BP50",
+    "label": "+ rail 50",
+    "x": 620,
+    "y": 200,
+    "kind": "passive"
+   },
+   {
+    "id": "BN1",
+    "label": "− rail 1",
+    "x": 40,
+    "y": 210,
+    "kind": "passive"
+   },
+   {
+    "id": "BN2",
+    "label": "− rail 2",
+    "x": 50,
+    "y": 210,
+    "kind": "passive"
+   },
+   {
+    "id": "BN3",
+    "label": "− rail 3",
+    "x": 60,
+    "y": 210,
+    "kind": "passive"
+   },
+   {
+    "id": "BN4",
+    "label": "− rail 4",
+    "x": 70,
+    "y": 210,
+    "kind": "passive"
+   },
+   {
+    "id": "BN5",
+    "label": "− rail 5",
+    "x": 80,
+    "y": 210,
+    "kind": "passive"
+   },
+   {
+    "id": "BN6",
+    "label": "− rail 6",
+    "x": 100,
+    "y": 210,
+    "kind": "passive"
+   },
+   {
+    "id": "BN7",
+    "label": "− rail 7",
+    "x": 110,
+    "y": 210,
+    "kind": "passive"
+   },
+   {
+    "id": "BN8",
+    "label": "− rail 8",
+    "x": 120,
+    "y": 210,
+    "kind": "passive"
+   },
+   {
+    "id": "BN9",
+    "label": "− rail 9",
+    "x": 130,
+    "y": 210,
+    "kind": "passive"
+   },
+   {
+    "id": "BN10",
+    "label": "− rail 10",
+    "x": 140,
+    "y": 210,
+    "kind": "passive"
+   },
+   {
+    "id": "BN11",
+    "label": "− rail 11",
+    "x": 160,
+    "y": 210,
+    "kind": "passive"
+   },
+   {
+    "id": "BN12",
+    "label": "− rail 12",
+    "x": 170,
+    "y": 210,
+    "kind": "passive"
+   },
+   {
+    "id": "BN13",
+    "label": "− rail 13",
+    "x": 180,
+    "y": 210,
+    "kind": "passive"
+   },
+   {
+    "id": "BN14",
+    "label": "− rail 14",
+    "x": 190,
+    "y": 210,
+    "kind": "passive"
+   },
+   {
+    "id": "BN15",
+    "label": "− rail 15",
+    "x": 200,
+    "y": 210,
+    "kind": "passive"
+   },
+   {
+    "id": "BN16",
+    "label": "− rail 16",
+    "x": 220,
+    "y": 210,
+    "kind": "passive"
+   },
+   {
+    "id": "BN17",
+    "label": "− rail 17",
+    "x": 230,
+    "y": 210,
+    "kind": "passive"
+   },
+   {
+    "id": "BN18",
+    "label": "− rail 18",
+    "x": 240,
+    "y": 210,
+    "kind": "passive"
+   },
+   {
+    "id": "BN19",
+    "label": "− rail 19",
+    "x": 250,
+    "y": 210,
+    "kind": "passive"
+   },
+   {
+    "id": "BN20",
+    "label": "− rail 20",
+    "x": 260,
+    "y": 210,
+    "kind": "passive"
+   },
+   {
+    "id": "BN21",
+    "label": "− rail 21",
+    "x": 280,
+    "y": 210,
+    "kind": "passive"
+   },
+   {
+    "id": "BN22",
+    "label": "− rail 22",
+    "x": 290,
+    "y": 210,
+    "kind": "passive"
+   },
+   {
+    "id": "BN23",
+    "label": "− rail 23",
+    "x": 300,
+    "y": 210,
+    "kind": "passive"
+   },
+   {
+    "id": "BN24",
+    "label": "− rail 24",
+    "x": 310,
+    "y": 210,
+    "kind": "passive"
+   },
+   {
+    "id": "BN25",
+    "label": "− rail 25",
+    "x": 320,
+    "y": 210,
+    "kind": "passive"
+   },
+   {
+    "id": "BN26",
+    "label": "− rail 26",
+    "x": 340,
+    "y": 210,
+    "kind": "passive"
+   },
+   {
+    "id": "BN27",
+    "label": "− rail 27",
+    "x": 350,
+    "y": 210,
+    "kind": "passive"
+   },
+   {
+    "id": "BN28",
+    "label": "− rail 28",
+    "x": 360,
+    "y": 210,
+    "kind": "passive"
+   },
+   {
+    "id": "BN29",
+    "label": "− rail 29",
+    "x": 370,
+    "y": 210,
+    "kind": "passive"
+   },
+   {
+    "id": "BN30",
+    "label": "− rail 30",
+    "x": 380,
+    "y": 210,
+    "kind": "passive"
+   },
+   {
+    "id": "BN31",
+    "label": "− rail 31",
+    "x": 400,
+    "y": 210,
+    "kind": "passive"
+   },
+   {
+    "id": "BN32",
+    "label": "− rail 32",
+    "x": 410,
+    "y": 210,
+    "kind": "passive"
+   },
+   {
+    "id": "BN33",
+    "label": "− rail 33",
+    "x": 420,
+    "y": 210,
+    "kind": "passive"
+   },
+   {
+    "id": "BN34",
+    "label": "− rail 34",
+    "x": 430,
+    "y": 210,
+    "kind": "passive"
+   },
+   {
+    "id": "BN35",
+    "label": "− rail 35",
+    "x": 440,
+    "y": 210,
+    "kind": "passive"
+   },
+   {
+    "id": "BN36",
+    "label": "− rail 36",
+    "x": 460,
+    "y": 210,
+    "kind": "passive"
+   },
+   {
+    "id": "BN37",
+    "label": "− rail 37",
+    "x": 470,
+    "y": 210,
+    "kind": "passive"
+   },
+   {
+    "id": "BN38",
+    "label": "− rail 38",
+    "x": 480,
+    "y": 210,
+    "kind": "passive"
+   },
+   {
+    "id": "BN39",
+    "label": "− rail 39",
+    "x": 490,
+    "y": 210,
+    "kind": "passive"
+   },
+   {
+    "id": "BN40",
+    "label": "− rail 40",
+    "x": 500,
+    "y": 210,
+    "kind": "passive"
+   },
+   {
+    "id": "BN41",
+    "label": "− rail 41",
+    "x": 520,
+    "y": 210,
+    "kind": "passive"
+   },
+   {
+    "id": "BN42",
+    "label": "− rail 42",
+    "x": 530,
+    "y": 210,
+    "kind": "passive"
+   },
+   {
+    "id": "BN43",
+    "label": "− rail 43",
+    "x": 540,
+    "y": 210,
+    "kind": "passive"
+   },
+   {
+    "id": "BN44",
+    "label": "− rail 44",
+    "x": 550,
+    "y": 210,
+    "kind": "passive"
+   },
+   {
+    "id": "BN45",
+    "label": "− rail 45",
+    "x": 560,
+    "y": 210,
+    "kind": "passive"
+   },
+   {
+    "id": "BN46",
+    "label": "− rail 46",
+    "x": 580,
+    "y": 210,
+    "kind": "passive"
+   },
+   {
+    "id": "BN47",
+    "label": "− rail 47",
+    "x": 590,
+    "y": 210,
+    "kind": "passive"
+   },
+   {
+    "id": "BN48",
+    "label": "− rail 48",
+    "x": 600,
+    "y": 210,
+    "kind": "passive"
+   },
+   {
+    "id": "BN49",
+    "label": "− rail 49",
+    "x": 610,
+    "y": 210,
+    "kind": "passive"
+   },
+   {
+    "id": "BN50",
+    "label": "− rail 50",
+    "x": 620,
+    "y": 210,
+    "kind": "passive"
+   },
+   {
+    "id": "A1",
+    "label": "A1",
+    "x": 20,
+    "y": 60,
+    "kind": "passive"
+   },
+   {
+    "id": "A2",
+    "label": "A2",
+    "x": 30,
+    "y": 60,
+    "kind": "passive"
+   },
+   {
+    "id": "A3",
+    "label": "A3",
+    "x": 40,
+    "y": 60,
+    "kind": "passive"
+   },
+   {
+    "id": "A4",
+    "label": "A4",
+    "x": 50,
+    "y": 60,
+    "kind": "passive"
+   },
+   {
+    "id": "A5",
+    "label": "A5",
+    "x": 60,
+    "y": 60,
+    "kind": "passive"
+   },
+   {
+    "id": "A6",
+    "label": "A6",
+    "x": 70,
+    "y": 60,
+    "kind": "passive"
+   },
+   {
+    "id": "A7",
+    "label": "A7",
+    "x": 80,
+    "y": 60,
+    "kind": "passive"
+   },
+   {
+    "id": "A8",
+    "label": "A8",
+    "x": 90,
+    "y": 60,
+    "kind": "passive"
+   },
+   {
+    "id": "A9",
+    "label": "A9",
+    "x": 100,
+    "y": 60,
+    "kind": "passive"
+   },
+   {
+    "id": "A10",
+    "label": "A10",
+    "x": 110,
+    "y": 60,
+    "kind": "passive"
+   },
+   {
+    "id": "A11",
+    "label": "A11",
+    "x": 120,
+    "y": 60,
+    "kind": "passive"
+   },
+   {
+    "id": "A12",
+    "label": "A12",
+    "x": 130,
+    "y": 60,
+    "kind": "passive"
+   },
+   {
+    "id": "A13",
+    "label": "A13",
+    "x": 140,
+    "y": 60,
+    "kind": "passive"
+   },
+   {
+    "id": "A14",
+    "label": "A14",
+    "x": 150,
+    "y": 60,
+    "kind": "passive"
+   },
+   {
+    "id": "A15",
+    "label": "A15",
+    "x": 160,
+    "y": 60,
+    "kind": "passive"
+   },
+   {
+    "id": "A16",
+    "label": "A16",
+    "x": 170,
+    "y": 60,
+    "kind": "passive"
+   },
+   {
+    "id": "A17",
+    "label": "A17",
+    "x": 180,
+    "y": 60,
+    "kind": "passive"
+   },
+   {
+    "id": "A18",
+    "label": "A18",
+    "x": 190,
+    "y": 60,
+    "kind": "passive"
+   },
+   {
+    "id": "A19",
+    "label": "A19",
+    "x": 200,
+    "y": 60,
+    "kind": "passive"
+   },
+   {
+    "id": "A20",
+    "label": "A20",
+    "x": 210,
+    "y": 60,
+    "kind": "passive"
+   },
+   {
+    "id": "A21",
+    "label": "A21",
+    "x": 220,
+    "y": 60,
+    "kind": "passive"
+   },
+   {
+    "id": "A22",
+    "label": "A22",
+    "x": 230,
+    "y": 60,
+    "kind": "passive"
+   },
+   {
+    "id": "A23",
+    "label": "A23",
+    "x": 240,
+    "y": 60,
+    "kind": "passive"
+   },
+   {
+    "id": "A24",
+    "label": "A24",
+    "x": 250,
+    "y": 60,
+    "kind": "passive"
+   },
+   {
+    "id": "A25",
+    "label": "A25",
+    "x": 260,
+    "y": 60,
+    "kind": "passive"
+   },
+   {
+    "id": "A26",
+    "label": "A26",
+    "x": 270,
+    "y": 60,
+    "kind": "passive"
+   },
+   {
+    "id": "A27",
+    "label": "A27",
+    "x": 280,
+    "y": 60,
+    "kind": "passive"
+   },
+   {
+    "id": "A28",
+    "label": "A28",
+    "x": 290,
+    "y": 60,
+    "kind": "passive"
+   },
+   {
+    "id": "A29",
+    "label": "A29",
+    "x": 300,
+    "y": 60,
+    "kind": "passive"
+   },
+   {
+    "id": "A30",
+    "label": "A30",
+    "x": 310,
+    "y": 60,
+    "kind": "passive"
+   },
+   {
+    "id": "A31",
+    "label": "A31",
+    "x": 320,
+    "y": 60,
+    "kind": "passive"
+   },
+   {
+    "id": "A32",
+    "label": "A32",
+    "x": 330,
+    "y": 60,
+    "kind": "passive"
+   },
+   {
+    "id": "A33",
+    "label": "A33",
+    "x": 340,
+    "y": 60,
+    "kind": "passive"
+   },
+   {
+    "id": "A34",
+    "label": "A34",
+    "x": 350,
+    "y": 60,
+    "kind": "passive"
+   },
+   {
+    "id": "A35",
+    "label": "A35",
+    "x": 360,
+    "y": 60,
+    "kind": "passive"
+   },
+   {
+    "id": "A36",
+    "label": "A36",
+    "x": 370,
+    "y": 60,
+    "kind": "passive"
+   },
+   {
+    "id": "A37",
+    "label": "A37",
+    "x": 380,
+    "y": 60,
+    "kind": "passive"
+   },
+   {
+    "id": "A38",
+    "label": "A38",
+    "x": 390,
+    "y": 60,
+    "kind": "passive"
+   },
+   {
+    "id": "A39",
+    "label": "A39",
+    "x": 400,
+    "y": 60,
+    "kind": "passive"
+   },
+   {
+    "id": "A40",
+    "label": "A40",
+    "x": 410,
+    "y": 60,
+    "kind": "passive"
+   },
+   {
+    "id": "A41",
+    "label": "A41",
+    "x": 420,
+    "y": 60,
+    "kind": "passive"
+   },
+   {
+    "id": "A42",
+    "label": "A42",
+    "x": 430,
+    "y": 60,
+    "kind": "passive"
+   },
+   {
+    "id": "A43",
+    "label": "A43",
+    "x": 440,
+    "y": 60,
+    "kind": "passive"
+   },
+   {
+    "id": "A44",
+    "label": "A44",
+    "x": 450,
+    "y": 60,
+    "kind": "passive"
+   },
+   {
+    "id": "A45",
+    "label": "A45",
+    "x": 460,
+    "y": 60,
+    "kind": "passive"
+   },
+   {
+    "id": "A46",
+    "label": "A46",
+    "x": 470,
+    "y": 60,
+    "kind": "passive"
+   },
+   {
+    "id": "A47",
+    "label": "A47",
+    "x": 480,
+    "y": 60,
+    "kind": "passive"
+   },
+   {
+    "id": "A48",
+    "label": "A48",
+    "x": 490,
+    "y": 60,
+    "kind": "passive"
+   },
+   {
+    "id": "A49",
+    "label": "A49",
+    "x": 500,
+    "y": 60,
+    "kind": "passive"
+   },
+   {
+    "id": "A50",
+    "label": "A50",
+    "x": 510,
+    "y": 60,
+    "kind": "passive"
+   },
+   {
+    "id": "A51",
+    "label": "A51",
+    "x": 520,
+    "y": 60,
+    "kind": "passive"
+   },
+   {
+    "id": "A52",
+    "label": "A52",
+    "x": 530,
+    "y": 60,
+    "kind": "passive"
+   },
+   {
+    "id": "A53",
+    "label": "A53",
+    "x": 540,
+    "y": 60,
+    "kind": "passive"
+   },
+   {
+    "id": "A54",
+    "label": "A54",
+    "x": 550,
+    "y": 60,
+    "kind": "passive"
+   },
+   {
+    "id": "A55",
+    "label": "A55",
+    "x": 560,
+    "y": 60,
+    "kind": "passive"
+   },
+   {
+    "id": "A56",
+    "label": "A56",
+    "x": 570,
+    "y": 60,
+    "kind": "passive"
+   },
+   {
+    "id": "A57",
+    "label": "A57",
+    "x": 580,
+    "y": 60,
+    "kind": "passive"
+   },
+   {
+    "id": "A58",
+    "label": "A58",
+    "x": 590,
+    "y": 60,
+    "kind": "passive"
+   },
+   {
+    "id": "A59",
+    "label": "A59",
+    "x": 600,
+    "y": 60,
+    "kind": "passive"
+   },
+   {
+    "id": "A60",
+    "label": "A60",
+    "x": 610,
+    "y": 60,
+    "kind": "passive"
+   },
+   {
+    "id": "A61",
+    "label": "A61",
+    "x": 620,
+    "y": 60,
+    "kind": "passive"
+   },
+   {
+    "id": "A62",
+    "label": "A62",
+    "x": 630,
+    "y": 60,
+    "kind": "passive"
+   },
+   {
+    "id": "A63",
+    "label": "A63",
+    "x": 640,
+    "y": 60,
+    "kind": "passive"
+   },
+   {
+    "id": "B1",
+    "label": "B1",
+    "x": 20,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "B2",
+    "label": "B2",
+    "x": 30,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "B3",
+    "label": "B3",
+    "x": 40,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "B4",
+    "label": "B4",
+    "x": 50,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "B5",
+    "label": "B5",
+    "x": 60,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "B6",
+    "label": "B6",
+    "x": 70,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "B7",
+    "label": "B7",
+    "x": 80,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "B8",
+    "label": "B8",
+    "x": 90,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "B9",
+    "label": "B9",
+    "x": 100,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "B10",
+    "label": "B10",
+    "x": 110,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "B11",
+    "label": "B11",
+    "x": 120,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "B12",
+    "label": "B12",
+    "x": 130,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "B13",
+    "label": "B13",
+    "x": 140,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "B14",
+    "label": "B14",
+    "x": 150,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "B15",
+    "label": "B15",
+    "x": 160,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "B16",
+    "label": "B16",
+    "x": 170,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "B17",
+    "label": "B17",
+    "x": 180,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "B18",
+    "label": "B18",
+    "x": 190,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "B19",
+    "label": "B19",
+    "x": 200,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "B20",
+    "label": "B20",
+    "x": 210,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "B21",
+    "label": "B21",
+    "x": 220,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "B22",
+    "label": "B22",
+    "x": 230,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "B23",
+    "label": "B23",
+    "x": 240,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "B24",
+    "label": "B24",
+    "x": 250,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "B25",
+    "label": "B25",
+    "x": 260,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "B26",
+    "label": "B26",
+    "x": 270,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "B27",
+    "label": "B27",
+    "x": 280,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "B28",
+    "label": "B28",
+    "x": 290,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "B29",
+    "label": "B29",
+    "x": 300,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "B30",
+    "label": "B30",
+    "x": 310,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "B31",
+    "label": "B31",
+    "x": 320,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "B32",
+    "label": "B32",
+    "x": 330,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "B33",
+    "label": "B33",
+    "x": 340,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "B34",
+    "label": "B34",
+    "x": 350,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "B35",
+    "label": "B35",
+    "x": 360,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "B36",
+    "label": "B36",
+    "x": 370,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "B37",
+    "label": "B37",
+    "x": 380,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "B38",
+    "label": "B38",
+    "x": 390,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "B39",
+    "label": "B39",
+    "x": 400,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "B40",
+    "label": "B40",
+    "x": 410,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "B41",
+    "label": "B41",
+    "x": 420,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "B42",
+    "label": "B42",
+    "x": 430,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "B43",
+    "label": "B43",
+    "x": 440,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "B44",
+    "label": "B44",
+    "x": 450,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "B45",
+    "label": "B45",
+    "x": 460,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "B46",
+    "label": "B46",
+    "x": 470,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "B47",
+    "label": "B47",
+    "x": 480,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "B48",
+    "label": "B48",
+    "x": 490,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "B49",
+    "label": "B49",
+    "x": 500,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "B50",
+    "label": "B50",
+    "x": 510,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "B51",
+    "label": "B51",
+    "x": 520,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "B52",
+    "label": "B52",
+    "x": 530,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "B53",
+    "label": "B53",
+    "x": 540,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "B54",
+    "label": "B54",
+    "x": 550,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "B55",
+    "label": "B55",
+    "x": 560,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "B56",
+    "label": "B56",
+    "x": 570,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "B57",
+    "label": "B57",
+    "x": 580,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "B58",
+    "label": "B58",
+    "x": 590,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "B59",
+    "label": "B59",
+    "x": 600,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "B60",
+    "label": "B60",
+    "x": 610,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "B61",
+    "label": "B61",
+    "x": 620,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "B62",
+    "label": "B62",
+    "x": 630,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "B63",
+    "label": "B63",
+    "x": 640,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "C1",
+    "label": "C1",
+    "x": 20,
+    "y": 80,
+    "kind": "passive"
+   },
+   {
+    "id": "C2",
+    "label": "C2",
+    "x": 30,
+    "y": 80,
+    "kind": "passive"
+   },
+   {
+    "id": "C3",
+    "label": "C3",
+    "x": 40,
+    "y": 80,
+    "kind": "passive"
+   },
+   {
+    "id": "C4",
+    "label": "C4",
+    "x": 50,
+    "y": 80,
+    "kind": "passive"
+   },
+   {
+    "id": "C5",
+    "label": "C5",
+    "x": 60,
+    "y": 80,
+    "kind": "passive"
+   },
+   {
+    "id": "C6",
+    "label": "C6",
+    "x": 70,
+    "y": 80,
+    "kind": "passive"
+   },
+   {
+    "id": "C7",
+    "label": "C7",
+    "x": 80,
+    "y": 80,
+    "kind": "passive"
+   },
+   {
+    "id": "C8",
+    "label": "C8",
+    "x": 90,
+    "y": 80,
+    "kind": "passive"
+   },
+   {
+    "id": "C9",
+    "label": "C9",
+    "x": 100,
+    "y": 80,
+    "kind": "passive"
+   },
+   {
+    "id": "C10",
+    "label": "C10",
+    "x": 110,
+    "y": 80,
+    "kind": "passive"
+   },
+   {
+    "id": "C11",
+    "label": "C11",
+    "x": 120,
+    "y": 80,
+    "kind": "passive"
+   },
+   {
+    "id": "C12",
+    "label": "C12",
+    "x": 130,
+    "y": 80,
+    "kind": "passive"
+   },
+   {
+    "id": "C13",
+    "label": "C13",
+    "x": 140,
+    "y": 80,
+    "kind": "passive"
+   },
+   {
+    "id": "C14",
+    "label": "C14",
+    "x": 150,
+    "y": 80,
+    "kind": "passive"
+   },
+   {
+    "id": "C15",
+    "label": "C15",
+    "x": 160,
+    "y": 80,
+    "kind": "passive"
+   },
+   {
+    "id": "C16",
+    "label": "C16",
+    "x": 170,
+    "y": 80,
+    "kind": "passive"
+   },
+   {
+    "id": "C17",
+    "label": "C17",
+    "x": 180,
+    "y": 80,
+    "kind": "passive"
+   },
+   {
+    "id": "C18",
+    "label": "C18",
+    "x": 190,
+    "y": 80,
+    "kind": "passive"
+   },
+   {
+    "id": "C19",
+    "label": "C19",
+    "x": 200,
+    "y": 80,
+    "kind": "passive"
+   },
+   {
+    "id": "C20",
+    "label": "C20",
+    "x": 210,
+    "y": 80,
+    "kind": "passive"
+   },
+   {
+    "id": "C21",
+    "label": "C21",
+    "x": 220,
+    "y": 80,
+    "kind": "passive"
+   },
+   {
+    "id": "C22",
+    "label": "C22",
+    "x": 230,
+    "y": 80,
+    "kind": "passive"
+   },
+   {
+    "id": "C23",
+    "label": "C23",
+    "x": 240,
+    "y": 80,
+    "kind": "passive"
+   },
+   {
+    "id": "C24",
+    "label": "C24",
+    "x": 250,
+    "y": 80,
+    "kind": "passive"
+   },
+   {
+    "id": "C25",
+    "label": "C25",
+    "x": 260,
+    "y": 80,
+    "kind": "passive"
+   },
+   {
+    "id": "C26",
+    "label": "C26",
+    "x": 270,
+    "y": 80,
+    "kind": "passive"
+   },
+   {
+    "id": "C27",
+    "label": "C27",
+    "x": 280,
+    "y": 80,
+    "kind": "passive"
+   },
+   {
+    "id": "C28",
+    "label": "C28",
+    "x": 290,
+    "y": 80,
+    "kind": "passive"
+   },
+   {
+    "id": "C29",
+    "label": "C29",
+    "x": 300,
+    "y": 80,
+    "kind": "passive"
+   },
+   {
+    "id": "C30",
+    "label": "C30",
+    "x": 310,
+    "y": 80,
+    "kind": "passive"
+   },
+   {
+    "id": "C31",
+    "label": "C31",
+    "x": 320,
+    "y": 80,
+    "kind": "passive"
+   },
+   {
+    "id": "C32",
+    "label": "C32",
+    "x": 330,
+    "y": 80,
+    "kind": "passive"
+   },
+   {
+    "id": "C33",
+    "label": "C33",
+    "x": 340,
+    "y": 80,
+    "kind": "passive"
+   },
+   {
+    "id": "C34",
+    "label": "C34",
+    "x": 350,
+    "y": 80,
+    "kind": "passive"
+   },
+   {
+    "id": "C35",
+    "label": "C35",
+    "x": 360,
+    "y": 80,
+    "kind": "passive"
+   },
+   {
+    "id": "C36",
+    "label": "C36",
+    "x": 370,
+    "y": 80,
+    "kind": "passive"
+   },
+   {
+    "id": "C37",
+    "label": "C37",
+    "x": 380,
+    "y": 80,
+    "kind": "passive"
+   },
+   {
+    "id": "C38",
+    "label": "C38",
+    "x": 390,
+    "y": 80,
+    "kind": "passive"
+   },
+   {
+    "id": "C39",
+    "label": "C39",
+    "x": 400,
+    "y": 80,
+    "kind": "passive"
+   },
+   {
+    "id": "C40",
+    "label": "C40",
+    "x": 410,
+    "y": 80,
+    "kind": "passive"
+   },
+   {
+    "id": "C41",
+    "label": "C41",
+    "x": 420,
+    "y": 80,
+    "kind": "passive"
+   },
+   {
+    "id": "C42",
+    "label": "C42",
+    "x": 430,
+    "y": 80,
+    "kind": "passive"
+   },
+   {
+    "id": "C43",
+    "label": "C43",
+    "x": 440,
+    "y": 80,
+    "kind": "passive"
+   },
+   {
+    "id": "C44",
+    "label": "C44",
+    "x": 450,
+    "y": 80,
+    "kind": "passive"
+   },
+   {
+    "id": "C45",
+    "label": "C45",
+    "x": 460,
+    "y": 80,
+    "kind": "passive"
+   },
+   {
+    "id": "C46",
+    "label": "C46",
+    "x": 470,
+    "y": 80,
+    "kind": "passive"
+   },
+   {
+    "id": "C47",
+    "label": "C47",
+    "x": 480,
+    "y": 80,
+    "kind": "passive"
+   },
+   {
+    "id": "C48",
+    "label": "C48",
+    "x": 490,
+    "y": 80,
+    "kind": "passive"
+   },
+   {
+    "id": "C49",
+    "label": "C49",
+    "x": 500,
+    "y": 80,
+    "kind": "passive"
+   },
+   {
+    "id": "C50",
+    "label": "C50",
+    "x": 510,
+    "y": 80,
+    "kind": "passive"
+   },
+   {
+    "id": "C51",
+    "label": "C51",
+    "x": 520,
+    "y": 80,
+    "kind": "passive"
+   },
+   {
+    "id": "C52",
+    "label": "C52",
+    "x": 530,
+    "y": 80,
+    "kind": "passive"
+   },
+   {
+    "id": "C53",
+    "label": "C53",
+    "x": 540,
+    "y": 80,
+    "kind": "passive"
+   },
+   {
+    "id": "C54",
+    "label": "C54",
+    "x": 550,
+    "y": 80,
+    "kind": "passive"
+   },
+   {
+    "id": "C55",
+    "label": "C55",
+    "x": 560,
+    "y": 80,
+    "kind": "passive"
+   },
+   {
+    "id": "C56",
+    "label": "C56",
+    "x": 570,
+    "y": 80,
+    "kind": "passive"
+   },
+   {
+    "id": "C57",
+    "label": "C57",
+    "x": 580,
+    "y": 80,
+    "kind": "passive"
+   },
+   {
+    "id": "C58",
+    "label": "C58",
+    "x": 590,
+    "y": 80,
+    "kind": "passive"
+   },
+   {
+    "id": "C59",
+    "label": "C59",
+    "x": 600,
+    "y": 80,
+    "kind": "passive"
+   },
+   {
+    "id": "C60",
+    "label": "C60",
+    "x": 610,
+    "y": 80,
+    "kind": "passive"
+   },
+   {
+    "id": "C61",
+    "label": "C61",
+    "x": 620,
+    "y": 80,
+    "kind": "passive"
+   },
+   {
+    "id": "C62",
+    "label": "C62",
+    "x": 630,
+    "y": 80,
+    "kind": "passive"
+   },
+   {
+    "id": "C63",
+    "label": "C63",
+    "x": 640,
+    "y": 80,
+    "kind": "passive"
+   },
+   {
+    "id": "D1",
+    "label": "D1",
+    "x": 20,
+    "y": 90,
+    "kind": "passive"
+   },
+   {
+    "id": "D2",
+    "label": "D2",
+    "x": 30,
+    "y": 90,
+    "kind": "passive"
+   },
+   {
+    "id": "D3",
+    "label": "D3",
+    "x": 40,
+    "y": 90,
+    "kind": "passive"
+   },
+   {
+    "id": "D4",
+    "label": "D4",
+    "x": 50,
+    "y": 90,
+    "kind": "passive"
+   },
+   {
+    "id": "D5",
+    "label": "D5",
+    "x": 60,
+    "y": 90,
+    "kind": "passive"
+   },
+   {
+    "id": "D6",
+    "label": "D6",
+    "x": 70,
+    "y": 90,
+    "kind": "passive"
+   },
+   {
+    "id": "D7",
+    "label": "D7",
+    "x": 80,
+    "y": 90,
+    "kind": "passive"
+   },
+   {
+    "id": "D8",
+    "label": "D8",
+    "x": 90,
+    "y": 90,
+    "kind": "passive"
+   },
+   {
+    "id": "D9",
+    "label": "D9",
+    "x": 100,
+    "y": 90,
+    "kind": "passive"
+   },
+   {
+    "id": "D10",
+    "label": "D10",
+    "x": 110,
+    "y": 90,
+    "kind": "passive"
+   },
+   {
+    "id": "D11",
+    "label": "D11",
+    "x": 120,
+    "y": 90,
+    "kind": "passive"
+   },
+   {
+    "id": "D12",
+    "label": "D12",
+    "x": 130,
+    "y": 90,
+    "kind": "passive"
+   },
+   {
+    "id": "D13",
+    "label": "D13",
+    "x": 140,
+    "y": 90,
+    "kind": "passive"
+   },
+   {
+    "id": "D14",
+    "label": "D14",
+    "x": 150,
+    "y": 90,
+    "kind": "passive"
+   },
+   {
+    "id": "D15",
+    "label": "D15",
+    "x": 160,
+    "y": 90,
+    "kind": "passive"
+   },
+   {
+    "id": "D16",
+    "label": "D16",
+    "x": 170,
+    "y": 90,
+    "kind": "passive"
+   },
+   {
+    "id": "D17",
+    "label": "D17",
+    "x": 180,
+    "y": 90,
+    "kind": "passive"
+   },
+   {
+    "id": "D18",
+    "label": "D18",
+    "x": 190,
+    "y": 90,
+    "kind": "passive"
+   },
+   {
+    "id": "D19",
+    "label": "D19",
+    "x": 200,
+    "y": 90,
+    "kind": "passive"
+   },
+   {
+    "id": "D20",
+    "label": "D20",
+    "x": 210,
+    "y": 90,
+    "kind": "passive"
+   },
+   {
+    "id": "D21",
+    "label": "D21",
+    "x": 220,
+    "y": 90,
+    "kind": "passive"
+   },
+   {
+    "id": "D22",
+    "label": "D22",
+    "x": 230,
+    "y": 90,
+    "kind": "passive"
+   },
+   {
+    "id": "D23",
+    "label": "D23",
+    "x": 240,
+    "y": 90,
+    "kind": "passive"
+   },
+   {
+    "id": "D24",
+    "label": "D24",
+    "x": 250,
+    "y": 90,
+    "kind": "passive"
+   },
+   {
+    "id": "D25",
+    "label": "D25",
+    "x": 260,
+    "y": 90,
+    "kind": "passive"
+   },
+   {
+    "id": "D26",
+    "label": "D26",
+    "x": 270,
+    "y": 90,
+    "kind": "passive"
+   },
+   {
+    "id": "D27",
+    "label": "D27",
+    "x": 280,
+    "y": 90,
+    "kind": "passive"
+   },
+   {
+    "id": "D28",
+    "label": "D28",
+    "x": 290,
+    "y": 90,
+    "kind": "passive"
+   },
+   {
+    "id": "D29",
+    "label": "D29",
+    "x": 300,
+    "y": 90,
+    "kind": "passive"
+   },
+   {
+    "id": "D30",
+    "label": "D30",
+    "x": 310,
+    "y": 90,
+    "kind": "passive"
+   },
+   {
+    "id": "D31",
+    "label": "D31",
+    "x": 320,
+    "y": 90,
+    "kind": "passive"
+   },
+   {
+    "id": "D32",
+    "label": "D32",
+    "x": 330,
+    "y": 90,
+    "kind": "passive"
+   },
+   {
+    "id": "D33",
+    "label": "D33",
+    "x": 340,
+    "y": 90,
+    "kind": "passive"
+   },
+   {
+    "id": "D34",
+    "label": "D34",
+    "x": 350,
+    "y": 90,
+    "kind": "passive"
+   },
+   {
+    "id": "D35",
+    "label": "D35",
+    "x": 360,
+    "y": 90,
+    "kind": "passive"
+   },
+   {
+    "id": "D36",
+    "label": "D36",
+    "x": 370,
+    "y": 90,
+    "kind": "passive"
+   },
+   {
+    "id": "D37",
+    "label": "D37",
+    "x": 380,
+    "y": 90,
+    "kind": "passive"
+   },
+   {
+    "id": "D38",
+    "label": "D38",
+    "x": 390,
+    "y": 90,
+    "kind": "passive"
+   },
+   {
+    "id": "D39",
+    "label": "D39",
+    "x": 400,
+    "y": 90,
+    "kind": "passive"
+   },
+   {
+    "id": "D40",
+    "label": "D40",
+    "x": 410,
+    "y": 90,
+    "kind": "passive"
+   },
+   {
+    "id": "D41",
+    "label": "D41",
+    "x": 420,
+    "y": 90,
+    "kind": "passive"
+   },
+   {
+    "id": "D42",
+    "label": "D42",
+    "x": 430,
+    "y": 90,
+    "kind": "passive"
+   },
+   {
+    "id": "D43",
+    "label": "D43",
+    "x": 440,
+    "y": 90,
+    "kind": "passive"
+   },
+   {
+    "id": "D44",
+    "label": "D44",
+    "x": 450,
+    "y": 90,
+    "kind": "passive"
+   },
+   {
+    "id": "D45",
+    "label": "D45",
+    "x": 460,
+    "y": 90,
+    "kind": "passive"
+   },
+   {
+    "id": "D46",
+    "label": "D46",
+    "x": 470,
+    "y": 90,
+    "kind": "passive"
+   },
+   {
+    "id": "D47",
+    "label": "D47",
+    "x": 480,
+    "y": 90,
+    "kind": "passive"
+   },
+   {
+    "id": "D48",
+    "label": "D48",
+    "x": 490,
+    "y": 90,
+    "kind": "passive"
+   },
+   {
+    "id": "D49",
+    "label": "D49",
+    "x": 500,
+    "y": 90,
+    "kind": "passive"
+   },
+   {
+    "id": "D50",
+    "label": "D50",
+    "x": 510,
+    "y": 90,
+    "kind": "passive"
+   },
+   {
+    "id": "D51",
+    "label": "D51",
+    "x": 520,
+    "y": 90,
+    "kind": "passive"
+   },
+   {
+    "id": "D52",
+    "label": "D52",
+    "x": 530,
+    "y": 90,
+    "kind": "passive"
+   },
+   {
+    "id": "D53",
+    "label": "D53",
+    "x": 540,
+    "y": 90,
+    "kind": "passive"
+   },
+   {
+    "id": "D54",
+    "label": "D54",
+    "x": 550,
+    "y": 90,
+    "kind": "passive"
+   },
+   {
+    "id": "D55",
+    "label": "D55",
+    "x": 560,
+    "y": 90,
+    "kind": "passive"
+   },
+   {
+    "id": "D56",
+    "label": "D56",
+    "x": 570,
+    "y": 90,
+    "kind": "passive"
+   },
+   {
+    "id": "D57",
+    "label": "D57",
+    "x": 580,
+    "y": 90,
+    "kind": "passive"
+   },
+   {
+    "id": "D58",
+    "label": "D58",
+    "x": 590,
+    "y": 90,
+    "kind": "passive"
+   },
+   {
+    "id": "D59",
+    "label": "D59",
+    "x": 600,
+    "y": 90,
+    "kind": "passive"
+   },
+   {
+    "id": "D60",
+    "label": "D60",
+    "x": 610,
+    "y": 90,
+    "kind": "passive"
+   },
+   {
+    "id": "D61",
+    "label": "D61",
+    "x": 620,
+    "y": 90,
+    "kind": "passive"
+   },
+   {
+    "id": "D62",
+    "label": "D62",
+    "x": 630,
+    "y": 90,
+    "kind": "passive"
+   },
+   {
+    "id": "D63",
+    "label": "D63",
+    "x": 640,
+    "y": 90,
+    "kind": "passive"
+   },
+   {
+    "id": "E1",
+    "label": "E1",
+    "x": 20,
+    "y": 100,
+    "kind": "passive"
+   },
+   {
+    "id": "E2",
+    "label": "E2",
+    "x": 30,
+    "y": 100,
+    "kind": "passive"
+   },
+   {
+    "id": "E3",
+    "label": "E3",
+    "x": 40,
+    "y": 100,
+    "kind": "passive"
+   },
+   {
+    "id": "E4",
+    "label": "E4",
+    "x": 50,
+    "y": 100,
+    "kind": "passive"
+   },
+   {
+    "id": "E5",
+    "label": "E5",
+    "x": 60,
+    "y": 100,
+    "kind": "passive"
+   },
+   {
+    "id": "E6",
+    "label": "E6",
+    "x": 70,
+    "y": 100,
+    "kind": "passive"
+   },
+   {
+    "id": "E7",
+    "label": "E7",
+    "x": 80,
+    "y": 100,
+    "kind": "passive"
+   },
+   {
+    "id": "E8",
+    "label": "E8",
+    "x": 90,
+    "y": 100,
+    "kind": "passive"
+   },
+   {
+    "id": "E9",
+    "label": "E9",
+    "x": 100,
+    "y": 100,
+    "kind": "passive"
+   },
+   {
+    "id": "E10",
+    "label": "E10",
+    "x": 110,
+    "y": 100,
+    "kind": "passive"
+   },
+   {
+    "id": "E11",
+    "label": "E11",
+    "x": 120,
+    "y": 100,
+    "kind": "passive"
+   },
+   {
+    "id": "E12",
+    "label": "E12",
+    "x": 130,
+    "y": 100,
+    "kind": "passive"
+   },
+   {
+    "id": "E13",
+    "label": "E13",
+    "x": 140,
+    "y": 100,
+    "kind": "passive"
+   },
+   {
+    "id": "E14",
+    "label": "E14",
+    "x": 150,
+    "y": 100,
+    "kind": "passive"
+   },
+   {
+    "id": "E15",
+    "label": "E15",
+    "x": 160,
+    "y": 100,
+    "kind": "passive"
+   },
+   {
+    "id": "E16",
+    "label": "E16",
+    "x": 170,
+    "y": 100,
+    "kind": "passive"
+   },
+   {
+    "id": "E17",
+    "label": "E17",
+    "x": 180,
+    "y": 100,
+    "kind": "passive"
+   },
+   {
+    "id": "E18",
+    "label": "E18",
+    "x": 190,
+    "y": 100,
+    "kind": "passive"
+   },
+   {
+    "id": "E19",
+    "label": "E19",
+    "x": 200,
+    "y": 100,
+    "kind": "passive"
+   },
+   {
+    "id": "E20",
+    "label": "E20",
+    "x": 210,
+    "y": 100,
+    "kind": "passive"
+   },
+   {
+    "id": "E21",
+    "label": "E21",
+    "x": 220,
+    "y": 100,
+    "kind": "passive"
+   },
+   {
+    "id": "E22",
+    "label": "E22",
+    "x": 230,
+    "y": 100,
+    "kind": "passive"
+   },
+   {
+    "id": "E23",
+    "label": "E23",
+    "x": 240,
+    "y": 100,
+    "kind": "passive"
+   },
+   {
+    "id": "E24",
+    "label": "E24",
+    "x": 250,
+    "y": 100,
+    "kind": "passive"
+   },
+   {
+    "id": "E25",
+    "label": "E25",
+    "x": 260,
+    "y": 100,
+    "kind": "passive"
+   },
+   {
+    "id": "E26",
+    "label": "E26",
+    "x": 270,
+    "y": 100,
+    "kind": "passive"
+   },
+   {
+    "id": "E27",
+    "label": "E27",
+    "x": 280,
+    "y": 100,
+    "kind": "passive"
+   },
+   {
+    "id": "E28",
+    "label": "E28",
+    "x": 290,
+    "y": 100,
+    "kind": "passive"
+   },
+   {
+    "id": "E29",
+    "label": "E29",
+    "x": 300,
+    "y": 100,
+    "kind": "passive"
+   },
+   {
+    "id": "E30",
+    "label": "E30",
+    "x": 310,
+    "y": 100,
+    "kind": "passive"
+   },
+   {
+    "id": "E31",
+    "label": "E31",
+    "x": 320,
+    "y": 100,
+    "kind": "passive"
+   },
+   {
+    "id": "E32",
+    "label": "E32",
+    "x": 330,
+    "y": 100,
+    "kind": "passive"
+   },
+   {
+    "id": "E33",
+    "label": "E33",
+    "x": 340,
+    "y": 100,
+    "kind": "passive"
+   },
+   {
+    "id": "E34",
+    "label": "E34",
+    "x": 350,
+    "y": 100,
+    "kind": "passive"
+   },
+   {
+    "id": "E35",
+    "label": "E35",
+    "x": 360,
+    "y": 100,
+    "kind": "passive"
+   },
+   {
+    "id": "E36",
+    "label": "E36",
+    "x": 370,
+    "y": 100,
+    "kind": "passive"
+   },
+   {
+    "id": "E37",
+    "label": "E37",
+    "x": 380,
+    "y": 100,
+    "kind": "passive"
+   },
+   {
+    "id": "E38",
+    "label": "E38",
+    "x": 390,
+    "y": 100,
+    "kind": "passive"
+   },
+   {
+    "id": "E39",
+    "label": "E39",
+    "x": 400,
+    "y": 100,
+    "kind": "passive"
+   },
+   {
+    "id": "E40",
+    "label": "E40",
+    "x": 410,
+    "y": 100,
+    "kind": "passive"
+   },
+   {
+    "id": "E41",
+    "label": "E41",
+    "x": 420,
+    "y": 100,
+    "kind": "passive"
+   },
+   {
+    "id": "E42",
+    "label": "E42",
+    "x": 430,
+    "y": 100,
+    "kind": "passive"
+   },
+   {
+    "id": "E43",
+    "label": "E43",
+    "x": 440,
+    "y": 100,
+    "kind": "passive"
+   },
+   {
+    "id": "E44",
+    "label": "E44",
+    "x": 450,
+    "y": 100,
+    "kind": "passive"
+   },
+   {
+    "id": "E45",
+    "label": "E45",
+    "x": 460,
+    "y": 100,
+    "kind": "passive"
+   },
+   {
+    "id": "E46",
+    "label": "E46",
+    "x": 470,
+    "y": 100,
+    "kind": "passive"
+   },
+   {
+    "id": "E47",
+    "label": "E47",
+    "x": 480,
+    "y": 100,
+    "kind": "passive"
+   },
+   {
+    "id": "E48",
+    "label": "E48",
+    "x": 490,
+    "y": 100,
+    "kind": "passive"
+   },
+   {
+    "id": "E49",
+    "label": "E49",
+    "x": 500,
+    "y": 100,
+    "kind": "passive"
+   },
+   {
+    "id": "E50",
+    "label": "E50",
+    "x": 510,
+    "y": 100,
+    "kind": "passive"
+   },
+   {
+    "id": "E51",
+    "label": "E51",
+    "x": 520,
+    "y": 100,
+    "kind": "passive"
+   },
+   {
+    "id": "E52",
+    "label": "E52",
+    "x": 530,
+    "y": 100,
+    "kind": "passive"
+   },
+   {
+    "id": "E53",
+    "label": "E53",
+    "x": 540,
+    "y": 100,
+    "kind": "passive"
+   },
+   {
+    "id": "E54",
+    "label": "E54",
+    "x": 550,
+    "y": 100,
+    "kind": "passive"
+   },
+   {
+    "id": "E55",
+    "label": "E55",
+    "x": 560,
+    "y": 100,
+    "kind": "passive"
+   },
+   {
+    "id": "E56",
+    "label": "E56",
+    "x": 570,
+    "y": 100,
+    "kind": "passive"
+   },
+   {
+    "id": "E57",
+    "label": "E57",
+    "x": 580,
+    "y": 100,
+    "kind": "passive"
+   },
+   {
+    "id": "E58",
+    "label": "E58",
+    "x": 590,
+    "y": 100,
+    "kind": "passive"
+   },
+   {
+    "id": "E59",
+    "label": "E59",
+    "x": 600,
+    "y": 100,
+    "kind": "passive"
+   },
+   {
+    "id": "E60",
+    "label": "E60",
+    "x": 610,
+    "y": 100,
+    "kind": "passive"
+   },
+   {
+    "id": "E61",
+    "label": "E61",
+    "x": 620,
+    "y": 100,
+    "kind": "passive"
+   },
+   {
+    "id": "E62",
+    "label": "E62",
+    "x": 630,
+    "y": 100,
+    "kind": "passive"
+   },
+   {
+    "id": "E63",
+    "label": "E63",
+    "x": 640,
+    "y": 100,
+    "kind": "passive"
+   },
+   {
+    "id": "F1",
+    "label": "F1",
+    "x": 20,
+    "y": 130,
+    "kind": "passive"
+   },
+   {
+    "id": "F2",
+    "label": "F2",
+    "x": 30,
+    "y": 130,
+    "kind": "passive"
+   },
+   {
+    "id": "F3",
+    "label": "F3",
+    "x": 40,
+    "y": 130,
+    "kind": "passive"
+   },
+   {
+    "id": "F4",
+    "label": "F4",
+    "x": 50,
+    "y": 130,
+    "kind": "passive"
+   },
+   {
+    "id": "F5",
+    "label": "F5",
+    "x": 60,
+    "y": 130,
+    "kind": "passive"
+   },
+   {
+    "id": "F6",
+    "label": "F6",
+    "x": 70,
+    "y": 130,
+    "kind": "passive"
+   },
+   {
+    "id": "F7",
+    "label": "F7",
+    "x": 80,
+    "y": 130,
+    "kind": "passive"
+   },
+   {
+    "id": "F8",
+    "label": "F8",
+    "x": 90,
+    "y": 130,
+    "kind": "passive"
+   },
+   {
+    "id": "F9",
+    "label": "F9",
+    "x": 100,
+    "y": 130,
+    "kind": "passive"
+   },
+   {
+    "id": "F10",
+    "label": "F10",
+    "x": 110,
+    "y": 130,
+    "kind": "passive"
+   },
+   {
+    "id": "F11",
+    "label": "F11",
+    "x": 120,
+    "y": 130,
+    "kind": "passive"
+   },
+   {
+    "id": "F12",
+    "label": "F12",
+    "x": 130,
+    "y": 130,
+    "kind": "passive"
+   },
+   {
+    "id": "F13",
+    "label": "F13",
+    "x": 140,
+    "y": 130,
+    "kind": "passive"
+   },
+   {
+    "id": "F14",
+    "label": "F14",
+    "x": 150,
+    "y": 130,
+    "kind": "passive"
+   },
+   {
+    "id": "F15",
+    "label": "F15",
+    "x": 160,
+    "y": 130,
+    "kind": "passive"
+   },
+   {
+    "id": "F16",
+    "label": "F16",
+    "x": 170,
+    "y": 130,
+    "kind": "passive"
+   },
+   {
+    "id": "F17",
+    "label": "F17",
+    "x": 180,
+    "y": 130,
+    "kind": "passive"
+   },
+   {
+    "id": "F18",
+    "label": "F18",
+    "x": 190,
+    "y": 130,
+    "kind": "passive"
+   },
+   {
+    "id": "F19",
+    "label": "F19",
+    "x": 200,
+    "y": 130,
+    "kind": "passive"
+   },
+   {
+    "id": "F20",
+    "label": "F20",
+    "x": 210,
+    "y": 130,
+    "kind": "passive"
+   },
+   {
+    "id": "F21",
+    "label": "F21",
+    "x": 220,
+    "y": 130,
+    "kind": "passive"
+   },
+   {
+    "id": "F22",
+    "label": "F22",
+    "x": 230,
+    "y": 130,
+    "kind": "passive"
+   },
+   {
+    "id": "F23",
+    "label": "F23",
+    "x": 240,
+    "y": 130,
+    "kind": "passive"
+   },
+   {
+    "id": "F24",
+    "label": "F24",
+    "x": 250,
+    "y": 130,
+    "kind": "passive"
+   },
+   {
+    "id": "F25",
+    "label": "F25",
+    "x": 260,
+    "y": 130,
+    "kind": "passive"
+   },
+   {
+    "id": "F26",
+    "label": "F26",
+    "x": 270,
+    "y": 130,
+    "kind": "passive"
+   },
+   {
+    "id": "F27",
+    "label": "F27",
+    "x": 280,
+    "y": 130,
+    "kind": "passive"
+   },
+   {
+    "id": "F28",
+    "label": "F28",
+    "x": 290,
+    "y": 130,
+    "kind": "passive"
+   },
+   {
+    "id": "F29",
+    "label": "F29",
+    "x": 300,
+    "y": 130,
+    "kind": "passive"
+   },
+   {
+    "id": "F30",
+    "label": "F30",
+    "x": 310,
+    "y": 130,
+    "kind": "passive"
+   },
+   {
+    "id": "F31",
+    "label": "F31",
+    "x": 320,
+    "y": 130,
+    "kind": "passive"
+   },
+   {
+    "id": "F32",
+    "label": "F32",
+    "x": 330,
+    "y": 130,
+    "kind": "passive"
+   },
+   {
+    "id": "F33",
+    "label": "F33",
+    "x": 340,
+    "y": 130,
+    "kind": "passive"
+   },
+   {
+    "id": "F34",
+    "label": "F34",
+    "x": 350,
+    "y": 130,
+    "kind": "passive"
+   },
+   {
+    "id": "F35",
+    "label": "F35",
+    "x": 360,
+    "y": 130,
+    "kind": "passive"
+   },
+   {
+    "id": "F36",
+    "label": "F36",
+    "x": 370,
+    "y": 130,
+    "kind": "passive"
+   },
+   {
+    "id": "F37",
+    "label": "F37",
+    "x": 380,
+    "y": 130,
+    "kind": "passive"
+   },
+   {
+    "id": "F38",
+    "label": "F38",
+    "x": 390,
+    "y": 130,
+    "kind": "passive"
+   },
+   {
+    "id": "F39",
+    "label": "F39",
+    "x": 400,
+    "y": 130,
+    "kind": "passive"
+   },
+   {
+    "id": "F40",
+    "label": "F40",
+    "x": 410,
+    "y": 130,
+    "kind": "passive"
+   },
+   {
+    "id": "F41",
+    "label": "F41",
+    "x": 420,
+    "y": 130,
+    "kind": "passive"
+   },
+   {
+    "id": "F42",
+    "label": "F42",
+    "x": 430,
+    "y": 130,
+    "kind": "passive"
+   },
+   {
+    "id": "F43",
+    "label": "F43",
+    "x": 440,
+    "y": 130,
+    "kind": "passive"
+   },
+   {
+    "id": "F44",
+    "label": "F44",
+    "x": 450,
+    "y": 130,
+    "kind": "passive"
+   },
+   {
+    "id": "F45",
+    "label": "F45",
+    "x": 460,
+    "y": 130,
+    "kind": "passive"
+   },
+   {
+    "id": "F46",
+    "label": "F46",
+    "x": 470,
+    "y": 130,
+    "kind": "passive"
+   },
+   {
+    "id": "F47",
+    "label": "F47",
+    "x": 480,
+    "y": 130,
+    "kind": "passive"
+   },
+   {
+    "id": "F48",
+    "label": "F48",
+    "x": 490,
+    "y": 130,
+    "kind": "passive"
+   },
+   {
+    "id": "F49",
+    "label": "F49",
+    "x": 500,
+    "y": 130,
+    "kind": "passive"
+   },
+   {
+    "id": "F50",
+    "label": "F50",
+    "x": 510,
+    "y": 130,
+    "kind": "passive"
+   },
+   {
+    "id": "F51",
+    "label": "F51",
+    "x": 520,
+    "y": 130,
+    "kind": "passive"
+   },
+   {
+    "id": "F52",
+    "label": "F52",
+    "x": 530,
+    "y": 130,
+    "kind": "passive"
+   },
+   {
+    "id": "F53",
+    "label": "F53",
+    "x": 540,
+    "y": 130,
+    "kind": "passive"
+   },
+   {
+    "id": "F54",
+    "label": "F54",
+    "x": 550,
+    "y": 130,
+    "kind": "passive"
+   },
+   {
+    "id": "F55",
+    "label": "F55",
+    "x": 560,
+    "y": 130,
+    "kind": "passive"
+   },
+   {
+    "id": "F56",
+    "label": "F56",
+    "x": 570,
+    "y": 130,
+    "kind": "passive"
+   },
+   {
+    "id": "F57",
+    "label": "F57",
+    "x": 580,
+    "y": 130,
+    "kind": "passive"
+   },
+   {
+    "id": "F58",
+    "label": "F58",
+    "x": 590,
+    "y": 130,
+    "kind": "passive"
+   },
+   {
+    "id": "F59",
+    "label": "F59",
+    "x": 600,
+    "y": 130,
+    "kind": "passive"
+   },
+   {
+    "id": "F60",
+    "label": "F60",
+    "x": 610,
+    "y": 130,
+    "kind": "passive"
+   },
+   {
+    "id": "F61",
+    "label": "F61",
+    "x": 620,
+    "y": 130,
+    "kind": "passive"
+   },
+   {
+    "id": "F62",
+    "label": "F62",
+    "x": 630,
+    "y": 130,
+    "kind": "passive"
+   },
+   {
+    "id": "F63",
+    "label": "F63",
+    "x": 640,
+    "y": 130,
+    "kind": "passive"
+   },
+   {
+    "id": "G1",
+    "label": "G1",
+    "x": 20,
+    "y": 140,
+    "kind": "passive"
+   },
+   {
+    "id": "G2",
+    "label": "G2",
+    "x": 30,
+    "y": 140,
+    "kind": "passive"
+   },
+   {
+    "id": "G3",
+    "label": "G3",
+    "x": 40,
+    "y": 140,
+    "kind": "passive"
+   },
+   {
+    "id": "G4",
+    "label": "G4",
+    "x": 50,
+    "y": 140,
+    "kind": "passive"
+   },
+   {
+    "id": "G5",
+    "label": "G5",
+    "x": 60,
+    "y": 140,
+    "kind": "passive"
+   },
+   {
+    "id": "G6",
+    "label": "G6",
+    "x": 70,
+    "y": 140,
+    "kind": "passive"
+   },
+   {
+    "id": "G7",
+    "label": "G7",
+    "x": 80,
+    "y": 140,
+    "kind": "passive"
+   },
+   {
+    "id": "G8",
+    "label": "G8",
+    "x": 90,
+    "y": 140,
+    "kind": "passive"
+   },
+   {
+    "id": "G9",
+    "label": "G9",
+    "x": 100,
+    "y": 140,
+    "kind": "passive"
+   },
+   {
+    "id": "G10",
+    "label": "G10",
+    "x": 110,
+    "y": 140,
+    "kind": "passive"
+   },
+   {
+    "id": "G11",
+    "label": "G11",
+    "x": 120,
+    "y": 140,
+    "kind": "passive"
+   },
+   {
+    "id": "G12",
+    "label": "G12",
+    "x": 130,
+    "y": 140,
+    "kind": "passive"
+   },
+   {
+    "id": "G13",
+    "label": "G13",
+    "x": 140,
+    "y": 140,
+    "kind": "passive"
+   },
+   {
+    "id": "G14",
+    "label": "G14",
+    "x": 150,
+    "y": 140,
+    "kind": "passive"
+   },
+   {
+    "id": "G15",
+    "label": "G15",
+    "x": 160,
+    "y": 140,
+    "kind": "passive"
+   },
+   {
+    "id": "G16",
+    "label": "G16",
+    "x": 170,
+    "y": 140,
+    "kind": "passive"
+   },
+   {
+    "id": "G17",
+    "label": "G17",
+    "x": 180,
+    "y": 140,
+    "kind": "passive"
+   },
+   {
+    "id": "G18",
+    "label": "G18",
+    "x": 190,
+    "y": 140,
+    "kind": "passive"
+   },
+   {
+    "id": "G19",
+    "label": "G19",
+    "x": 200,
+    "y": 140,
+    "kind": "passive"
+   },
+   {
+    "id": "G20",
+    "label": "G20",
+    "x": 210,
+    "y": 140,
+    "kind": "passive"
+   },
+   {
+    "id": "G21",
+    "label": "G21",
+    "x": 220,
+    "y": 140,
+    "kind": "passive"
+   },
+   {
+    "id": "G22",
+    "label": "G22",
+    "x": 230,
+    "y": 140,
+    "kind": "passive"
+   },
+   {
+    "id": "G23",
+    "label": "G23",
+    "x": 240,
+    "y": 140,
+    "kind": "passive"
+   },
+   {
+    "id": "G24",
+    "label": "G24",
+    "x": 250,
+    "y": 140,
+    "kind": "passive"
+   },
+   {
+    "id": "G25",
+    "label": "G25",
+    "x": 260,
+    "y": 140,
+    "kind": "passive"
+   },
+   {
+    "id": "G26",
+    "label": "G26",
+    "x": 270,
+    "y": 140,
+    "kind": "passive"
+   },
+   {
+    "id": "G27",
+    "label": "G27",
+    "x": 280,
+    "y": 140,
+    "kind": "passive"
+   },
+   {
+    "id": "G28",
+    "label": "G28",
+    "x": 290,
+    "y": 140,
+    "kind": "passive"
+   },
+   {
+    "id": "G29",
+    "label": "G29",
+    "x": 300,
+    "y": 140,
+    "kind": "passive"
+   },
+   {
+    "id": "G30",
+    "label": "G30",
+    "x": 310,
+    "y": 140,
+    "kind": "passive"
+   },
+   {
+    "id": "G31",
+    "label": "G31",
+    "x": 320,
+    "y": 140,
+    "kind": "passive"
+   },
+   {
+    "id": "G32",
+    "label": "G32",
+    "x": 330,
+    "y": 140,
+    "kind": "passive"
+   },
+   {
+    "id": "G33",
+    "label": "G33",
+    "x": 340,
+    "y": 140,
+    "kind": "passive"
+   },
+   {
+    "id": "G34",
+    "label": "G34",
+    "x": 350,
+    "y": 140,
+    "kind": "passive"
+   },
+   {
+    "id": "G35",
+    "label": "G35",
+    "x": 360,
+    "y": 140,
+    "kind": "passive"
+   },
+   {
+    "id": "G36",
+    "label": "G36",
+    "x": 370,
+    "y": 140,
+    "kind": "passive"
+   },
+   {
+    "id": "G37",
+    "label": "G37",
+    "x": 380,
+    "y": 140,
+    "kind": "passive"
+   },
+   {
+    "id": "G38",
+    "label": "G38",
+    "x": 390,
+    "y": 140,
+    "kind": "passive"
+   },
+   {
+    "id": "G39",
+    "label": "G39",
+    "x": 400,
+    "y": 140,
+    "kind": "passive"
+   },
+   {
+    "id": "G40",
+    "label": "G40",
+    "x": 410,
+    "y": 140,
+    "kind": "passive"
+   },
+   {
+    "id": "G41",
+    "label": "G41",
+    "x": 420,
+    "y": 140,
+    "kind": "passive"
+   },
+   {
+    "id": "G42",
+    "label": "G42",
+    "x": 430,
+    "y": 140,
+    "kind": "passive"
+   },
+   {
+    "id": "G43",
+    "label": "G43",
+    "x": 440,
+    "y": 140,
+    "kind": "passive"
+   },
+   {
+    "id": "G44",
+    "label": "G44",
+    "x": 450,
+    "y": 140,
+    "kind": "passive"
+   },
+   {
+    "id": "G45",
+    "label": "G45",
+    "x": 460,
+    "y": 140,
+    "kind": "passive"
+   },
+   {
+    "id": "G46",
+    "label": "G46",
+    "x": 470,
+    "y": 140,
+    "kind": "passive"
+   },
+   {
+    "id": "G47",
+    "label": "G47",
+    "x": 480,
+    "y": 140,
+    "kind": "passive"
+   },
+   {
+    "id": "G48",
+    "label": "G48",
+    "x": 490,
+    "y": 140,
+    "kind": "passive"
+   },
+   {
+    "id": "G49",
+    "label": "G49",
+    "x": 500,
+    "y": 140,
+    "kind": "passive"
+   },
+   {
+    "id": "G50",
+    "label": "G50",
+    "x": 510,
+    "y": 140,
+    "kind": "passive"
+   },
+   {
+    "id": "G51",
+    "label": "G51",
+    "x": 520,
+    "y": 140,
+    "kind": "passive"
+   },
+   {
+    "id": "G52",
+    "label": "G52",
+    "x": 530,
+    "y": 140,
+    "kind": "passive"
+   },
+   {
+    "id": "G53",
+    "label": "G53",
+    "x": 540,
+    "y": 140,
+    "kind": "passive"
+   },
+   {
+    "id": "G54",
+    "label": "G54",
+    "x": 550,
+    "y": 140,
+    "kind": "passive"
+   },
+   {
+    "id": "G55",
+    "label": "G55",
+    "x": 560,
+    "y": 140,
+    "kind": "passive"
+   },
+   {
+    "id": "G56",
+    "label": "G56",
+    "x": 570,
+    "y": 140,
+    "kind": "passive"
+   },
+   {
+    "id": "G57",
+    "label": "G57",
+    "x": 580,
+    "y": 140,
+    "kind": "passive"
+   },
+   {
+    "id": "G58",
+    "label": "G58",
+    "x": 590,
+    "y": 140,
+    "kind": "passive"
+   },
+   {
+    "id": "G59",
+    "label": "G59",
+    "x": 600,
+    "y": 140,
+    "kind": "passive"
+   },
+   {
+    "id": "G60",
+    "label": "G60",
+    "x": 610,
+    "y": 140,
+    "kind": "passive"
+   },
+   {
+    "id": "G61",
+    "label": "G61",
+    "x": 620,
+    "y": 140,
+    "kind": "passive"
+   },
+   {
+    "id": "G62",
+    "label": "G62",
+    "x": 630,
+    "y": 140,
+    "kind": "passive"
+   },
+   {
+    "id": "G63",
+    "label": "G63",
+    "x": 640,
+    "y": 140,
+    "kind": "passive"
+   },
+   {
+    "id": "H1",
+    "label": "H1",
+    "x": 20,
+    "y": 150,
+    "kind": "passive"
+   },
+   {
+    "id": "H2",
+    "label": "H2",
+    "x": 30,
+    "y": 150,
+    "kind": "passive"
+   },
+   {
+    "id": "H3",
+    "label": "H3",
+    "x": 40,
+    "y": 150,
+    "kind": "passive"
+   },
+   {
+    "id": "H4",
+    "label": "H4",
+    "x": 50,
+    "y": 150,
+    "kind": "passive"
+   },
+   {
+    "id": "H5",
+    "label": "H5",
+    "x": 60,
+    "y": 150,
+    "kind": "passive"
+   },
+   {
+    "id": "H6",
+    "label": "H6",
+    "x": 70,
+    "y": 150,
+    "kind": "passive"
+   },
+   {
+    "id": "H7",
+    "label": "H7",
+    "x": 80,
+    "y": 150,
+    "kind": "passive"
+   },
+   {
+    "id": "H8",
+    "label": "H8",
+    "x": 90,
+    "y": 150,
+    "kind": "passive"
+   },
+   {
+    "id": "H9",
+    "label": "H9",
+    "x": 100,
+    "y": 150,
+    "kind": "passive"
+   },
+   {
+    "id": "H10",
+    "label": "H10",
+    "x": 110,
+    "y": 150,
+    "kind": "passive"
+   },
+   {
+    "id": "H11",
+    "label": "H11",
+    "x": 120,
+    "y": 150,
+    "kind": "passive"
+   },
+   {
+    "id": "H12",
+    "label": "H12",
+    "x": 130,
+    "y": 150,
+    "kind": "passive"
+   },
+   {
+    "id": "H13",
+    "label": "H13",
+    "x": 140,
+    "y": 150,
+    "kind": "passive"
+   },
+   {
+    "id": "H14",
+    "label": "H14",
+    "x": 150,
+    "y": 150,
+    "kind": "passive"
+   },
+   {
+    "id": "H15",
+    "label": "H15",
+    "x": 160,
+    "y": 150,
+    "kind": "passive"
+   },
+   {
+    "id": "H16",
+    "label": "H16",
+    "x": 170,
+    "y": 150,
+    "kind": "passive"
+   },
+   {
+    "id": "H17",
+    "label": "H17",
+    "x": 180,
+    "y": 150,
+    "kind": "passive"
+   },
+   {
+    "id": "H18",
+    "label": "H18",
+    "x": 190,
+    "y": 150,
+    "kind": "passive"
+   },
+   {
+    "id": "H19",
+    "label": "H19",
+    "x": 200,
+    "y": 150,
+    "kind": "passive"
+   },
+   {
+    "id": "H20",
+    "label": "H20",
+    "x": 210,
+    "y": 150,
+    "kind": "passive"
+   },
+   {
+    "id": "H21",
+    "label": "H21",
+    "x": 220,
+    "y": 150,
+    "kind": "passive"
+   },
+   {
+    "id": "H22",
+    "label": "H22",
+    "x": 230,
+    "y": 150,
+    "kind": "passive"
+   },
+   {
+    "id": "H23",
+    "label": "H23",
+    "x": 240,
+    "y": 150,
+    "kind": "passive"
+   },
+   {
+    "id": "H24",
+    "label": "H24",
+    "x": 250,
+    "y": 150,
+    "kind": "passive"
+   },
+   {
+    "id": "H25",
+    "label": "H25",
+    "x": 260,
+    "y": 150,
+    "kind": "passive"
+   },
+   {
+    "id": "H26",
+    "label": "H26",
+    "x": 270,
+    "y": 150,
+    "kind": "passive"
+   },
+   {
+    "id": "H27",
+    "label": "H27",
+    "x": 280,
+    "y": 150,
+    "kind": "passive"
+   },
+   {
+    "id": "H28",
+    "label": "H28",
+    "x": 290,
+    "y": 150,
+    "kind": "passive"
+   },
+   {
+    "id": "H29",
+    "label": "H29",
+    "x": 300,
+    "y": 150,
+    "kind": "passive"
+   },
+   {
+    "id": "H30",
+    "label": "H30",
+    "x": 310,
+    "y": 150,
+    "kind": "passive"
+   },
+   {
+    "id": "H31",
+    "label": "H31",
+    "x": 320,
+    "y": 150,
+    "kind": "passive"
+   },
+   {
+    "id": "H32",
+    "label": "H32",
+    "x": 330,
+    "y": 150,
+    "kind": "passive"
+   },
+   {
+    "id": "H33",
+    "label": "H33",
+    "x": 340,
+    "y": 150,
+    "kind": "passive"
+   },
+   {
+    "id": "H34",
+    "label": "H34",
+    "x": 350,
+    "y": 150,
+    "kind": "passive"
+   },
+   {
+    "id": "H35",
+    "label": "H35",
+    "x": 360,
+    "y": 150,
+    "kind": "passive"
+   },
+   {
+    "id": "H36",
+    "label": "H36",
+    "x": 370,
+    "y": 150,
+    "kind": "passive"
+   },
+   {
+    "id": "H37",
+    "label": "H37",
+    "x": 380,
+    "y": 150,
+    "kind": "passive"
+   },
+   {
+    "id": "H38",
+    "label": "H38",
+    "x": 390,
+    "y": 150,
+    "kind": "passive"
+   },
+   {
+    "id": "H39",
+    "label": "H39",
+    "x": 400,
+    "y": 150,
+    "kind": "passive"
+   },
+   {
+    "id": "H40",
+    "label": "H40",
+    "x": 410,
+    "y": 150,
+    "kind": "passive"
+   },
+   {
+    "id": "H41",
+    "label": "H41",
+    "x": 420,
+    "y": 150,
+    "kind": "passive"
+   },
+   {
+    "id": "H42",
+    "label": "H42",
+    "x": 430,
+    "y": 150,
+    "kind": "passive"
+   },
+   {
+    "id": "H43",
+    "label": "H43",
+    "x": 440,
+    "y": 150,
+    "kind": "passive"
+   },
+   {
+    "id": "H44",
+    "label": "H44",
+    "x": 450,
+    "y": 150,
+    "kind": "passive"
+   },
+   {
+    "id": "H45",
+    "label": "H45",
+    "x": 460,
+    "y": 150,
+    "kind": "passive"
+   },
+   {
+    "id": "H46",
+    "label": "H46",
+    "x": 470,
+    "y": 150,
+    "kind": "passive"
+   },
+   {
+    "id": "H47",
+    "label": "H47",
+    "x": 480,
+    "y": 150,
+    "kind": "passive"
+   },
+   {
+    "id": "H48",
+    "label": "H48",
+    "x": 490,
+    "y": 150,
+    "kind": "passive"
+   },
+   {
+    "id": "H49",
+    "label": "H49",
+    "x": 500,
+    "y": 150,
+    "kind": "passive"
+   },
+   {
+    "id": "H50",
+    "label": "H50",
+    "x": 510,
+    "y": 150,
+    "kind": "passive"
+   },
+   {
+    "id": "H51",
+    "label": "H51",
+    "x": 520,
+    "y": 150,
+    "kind": "passive"
+   },
+   {
+    "id": "H52",
+    "label": "H52",
+    "x": 530,
+    "y": 150,
+    "kind": "passive"
+   },
+   {
+    "id": "H53",
+    "label": "H53",
+    "x": 540,
+    "y": 150,
+    "kind": "passive"
+   },
+   {
+    "id": "H54",
+    "label": "H54",
+    "x": 550,
+    "y": 150,
+    "kind": "passive"
+   },
+   {
+    "id": "H55",
+    "label": "H55",
+    "x": 560,
+    "y": 150,
+    "kind": "passive"
+   },
+   {
+    "id": "H56",
+    "label": "H56",
+    "x": 570,
+    "y": 150,
+    "kind": "passive"
+   },
+   {
+    "id": "H57",
+    "label": "H57",
+    "x": 580,
+    "y": 150,
+    "kind": "passive"
+   },
+   {
+    "id": "H58",
+    "label": "H58",
+    "x": 590,
+    "y": 150,
+    "kind": "passive"
+   },
+   {
+    "id": "H59",
+    "label": "H59",
+    "x": 600,
+    "y": 150,
+    "kind": "passive"
+   },
+   {
+    "id": "H60",
+    "label": "H60",
+    "x": 610,
+    "y": 150,
+    "kind": "passive"
+   },
+   {
+    "id": "H61",
+    "label": "H61",
+    "x": 620,
+    "y": 150,
+    "kind": "passive"
+   },
+   {
+    "id": "H62",
+    "label": "H62",
+    "x": 630,
+    "y": 150,
+    "kind": "passive"
+   },
+   {
+    "id": "H63",
+    "label": "H63",
+    "x": 640,
+    "y": 150,
+    "kind": "passive"
+   },
+   {
+    "id": "I1",
+    "label": "I1",
+    "x": 20,
+    "y": 160,
+    "kind": "passive"
+   },
+   {
+    "id": "I2",
+    "label": "I2",
+    "x": 30,
+    "y": 160,
+    "kind": "passive"
+   },
+   {
+    "id": "I3",
+    "label": "I3",
+    "x": 40,
+    "y": 160,
+    "kind": "passive"
+   },
+   {
+    "id": "I4",
+    "label": "I4",
+    "x": 50,
+    "y": 160,
+    "kind": "passive"
+   },
+   {
+    "id": "I5",
+    "label": "I5",
+    "x": 60,
+    "y": 160,
+    "kind": "passive"
+   },
+   {
+    "id": "I6",
+    "label": "I6",
+    "x": 70,
+    "y": 160,
+    "kind": "passive"
+   },
+   {
+    "id": "I7",
+    "label": "I7",
+    "x": 80,
+    "y": 160,
+    "kind": "passive"
+   },
+   {
+    "id": "I8",
+    "label": "I8",
+    "x": 90,
+    "y": 160,
+    "kind": "passive"
+   },
+   {
+    "id": "I9",
+    "label": "I9",
+    "x": 100,
+    "y": 160,
+    "kind": "passive"
+   },
+   {
+    "id": "I10",
+    "label": "I10",
+    "x": 110,
+    "y": 160,
+    "kind": "passive"
+   },
+   {
+    "id": "I11",
+    "label": "I11",
+    "x": 120,
+    "y": 160,
+    "kind": "passive"
+   },
+   {
+    "id": "I12",
+    "label": "I12",
+    "x": 130,
+    "y": 160,
+    "kind": "passive"
+   },
+   {
+    "id": "I13",
+    "label": "I13",
+    "x": 140,
+    "y": 160,
+    "kind": "passive"
+   },
+   {
+    "id": "I14",
+    "label": "I14",
+    "x": 150,
+    "y": 160,
+    "kind": "passive"
+   },
+   {
+    "id": "I15",
+    "label": "I15",
+    "x": 160,
+    "y": 160,
+    "kind": "passive"
+   },
+   {
+    "id": "I16",
+    "label": "I16",
+    "x": 170,
+    "y": 160,
+    "kind": "passive"
+   },
+   {
+    "id": "I17",
+    "label": "I17",
+    "x": 180,
+    "y": 160,
+    "kind": "passive"
+   },
+   {
+    "id": "I18",
+    "label": "I18",
+    "x": 190,
+    "y": 160,
+    "kind": "passive"
+   },
+   {
+    "id": "I19",
+    "label": "I19",
+    "x": 200,
+    "y": 160,
+    "kind": "passive"
+   },
+   {
+    "id": "I20",
+    "label": "I20",
+    "x": 210,
+    "y": 160,
+    "kind": "passive"
+   },
+   {
+    "id": "I21",
+    "label": "I21",
+    "x": 220,
+    "y": 160,
+    "kind": "passive"
+   },
+   {
+    "id": "I22",
+    "label": "I22",
+    "x": 230,
+    "y": 160,
+    "kind": "passive"
+   },
+   {
+    "id": "I23",
+    "label": "I23",
+    "x": 240,
+    "y": 160,
+    "kind": "passive"
+   },
+   {
+    "id": "I24",
+    "label": "I24",
+    "x": 250,
+    "y": 160,
+    "kind": "passive"
+   },
+   {
+    "id": "I25",
+    "label": "I25",
+    "x": 260,
+    "y": 160,
+    "kind": "passive"
+   },
+   {
+    "id": "I26",
+    "label": "I26",
+    "x": 270,
+    "y": 160,
+    "kind": "passive"
+   },
+   {
+    "id": "I27",
+    "label": "I27",
+    "x": 280,
+    "y": 160,
+    "kind": "passive"
+   },
+   {
+    "id": "I28",
+    "label": "I28",
+    "x": 290,
+    "y": 160,
+    "kind": "passive"
+   },
+   {
+    "id": "I29",
+    "label": "I29",
+    "x": 300,
+    "y": 160,
+    "kind": "passive"
+   },
+   {
+    "id": "I30",
+    "label": "I30",
+    "x": 310,
+    "y": 160,
+    "kind": "passive"
+   },
+   {
+    "id": "I31",
+    "label": "I31",
+    "x": 320,
+    "y": 160,
+    "kind": "passive"
+   },
+   {
+    "id": "I32",
+    "label": "I32",
+    "x": 330,
+    "y": 160,
+    "kind": "passive"
+   },
+   {
+    "id": "I33",
+    "label": "I33",
+    "x": 340,
+    "y": 160,
+    "kind": "passive"
+   },
+   {
+    "id": "I34",
+    "label": "I34",
+    "x": 350,
+    "y": 160,
+    "kind": "passive"
+   },
+   {
+    "id": "I35",
+    "label": "I35",
+    "x": 360,
+    "y": 160,
+    "kind": "passive"
+   },
+   {
+    "id": "I36",
+    "label": "I36",
+    "x": 370,
+    "y": 160,
+    "kind": "passive"
+   },
+   {
+    "id": "I37",
+    "label": "I37",
+    "x": 380,
+    "y": 160,
+    "kind": "passive"
+   },
+   {
+    "id": "I38",
+    "label": "I38",
+    "x": 390,
+    "y": 160,
+    "kind": "passive"
+   },
+   {
+    "id": "I39",
+    "label": "I39",
+    "x": 400,
+    "y": 160,
+    "kind": "passive"
+   },
+   {
+    "id": "I40",
+    "label": "I40",
+    "x": 410,
+    "y": 160,
+    "kind": "passive"
+   },
+   {
+    "id": "I41",
+    "label": "I41",
+    "x": 420,
+    "y": 160,
+    "kind": "passive"
+   },
+   {
+    "id": "I42",
+    "label": "I42",
+    "x": 430,
+    "y": 160,
+    "kind": "passive"
+   },
+   {
+    "id": "I43",
+    "label": "I43",
+    "x": 440,
+    "y": 160,
+    "kind": "passive"
+   },
+   {
+    "id": "I44",
+    "label": "I44",
+    "x": 450,
+    "y": 160,
+    "kind": "passive"
+   },
+   {
+    "id": "I45",
+    "label": "I45",
+    "x": 460,
+    "y": 160,
+    "kind": "passive"
+   },
+   {
+    "id": "I46",
+    "label": "I46",
+    "x": 470,
+    "y": 160,
+    "kind": "passive"
+   },
+   {
+    "id": "I47",
+    "label": "I47",
+    "x": 480,
+    "y": 160,
+    "kind": "passive"
+   },
+   {
+    "id": "I48",
+    "label": "I48",
+    "x": 490,
+    "y": 160,
+    "kind": "passive"
+   },
+   {
+    "id": "I49",
+    "label": "I49",
+    "x": 500,
+    "y": 160,
+    "kind": "passive"
+   },
+   {
+    "id": "I50",
+    "label": "I50",
+    "x": 510,
+    "y": 160,
+    "kind": "passive"
+   },
+   {
+    "id": "I51",
+    "label": "I51",
+    "x": 520,
+    "y": 160,
+    "kind": "passive"
+   },
+   {
+    "id": "I52",
+    "label": "I52",
+    "x": 530,
+    "y": 160,
+    "kind": "passive"
+   },
+   {
+    "id": "I53",
+    "label": "I53",
+    "x": 540,
+    "y": 160,
+    "kind": "passive"
+   },
+   {
+    "id": "I54",
+    "label": "I54",
+    "x": 550,
+    "y": 160,
+    "kind": "passive"
+   },
+   {
+    "id": "I55",
+    "label": "I55",
+    "x": 560,
+    "y": 160,
+    "kind": "passive"
+   },
+   {
+    "id": "I56",
+    "label": "I56",
+    "x": 570,
+    "y": 160,
+    "kind": "passive"
+   },
+   {
+    "id": "I57",
+    "label": "I57",
+    "x": 580,
+    "y": 160,
+    "kind": "passive"
+   },
+   {
+    "id": "I58",
+    "label": "I58",
+    "x": 590,
+    "y": 160,
+    "kind": "passive"
+   },
+   {
+    "id": "I59",
+    "label": "I59",
+    "x": 600,
+    "y": 160,
+    "kind": "passive"
+   },
+   {
+    "id": "I60",
+    "label": "I60",
+    "x": 610,
+    "y": 160,
+    "kind": "passive"
+   },
+   {
+    "id": "I61",
+    "label": "I61",
+    "x": 620,
+    "y": 160,
+    "kind": "passive"
+   },
+   {
+    "id": "I62",
+    "label": "I62",
+    "x": 630,
+    "y": 160,
+    "kind": "passive"
+   },
+   {
+    "id": "I63",
+    "label": "I63",
+    "x": 640,
+    "y": 160,
+    "kind": "passive"
+   },
+   {
+    "id": "J1",
+    "label": "J1",
+    "x": 20,
+    "y": 170,
+    "kind": "passive"
+   },
+   {
+    "id": "J2",
+    "label": "J2",
+    "x": 30,
+    "y": 170,
+    "kind": "passive"
+   },
+   {
+    "id": "J3",
+    "label": "J3",
+    "x": 40,
+    "y": 170,
+    "kind": "passive"
+   },
+   {
+    "id": "J4",
+    "label": "J4",
+    "x": 50,
+    "y": 170,
+    "kind": "passive"
+   },
+   {
+    "id": "J5",
+    "label": "J5",
+    "x": 60,
+    "y": 170,
+    "kind": "passive"
+   },
+   {
+    "id": "J6",
+    "label": "J6",
+    "x": 70,
+    "y": 170,
+    "kind": "passive"
+   },
+   {
+    "id": "J7",
+    "label": "J7",
+    "x": 80,
+    "y": 170,
+    "kind": "passive"
+   },
+   {
+    "id": "J8",
+    "label": "J8",
+    "x": 90,
+    "y": 170,
+    "kind": "passive"
+   },
+   {
+    "id": "J9",
+    "label": "J9",
+    "x": 100,
+    "y": 170,
+    "kind": "passive"
+   },
+   {
+    "id": "J10",
+    "label": "J10",
+    "x": 110,
+    "y": 170,
+    "kind": "passive"
+   },
+   {
+    "id": "J11",
+    "label": "J11",
+    "x": 120,
+    "y": 170,
+    "kind": "passive"
+   },
+   {
+    "id": "J12",
+    "label": "J12",
+    "x": 130,
+    "y": 170,
+    "kind": "passive"
+   },
+   {
+    "id": "J13",
+    "label": "J13",
+    "x": 140,
+    "y": 170,
+    "kind": "passive"
+   },
+   {
+    "id": "J14",
+    "label": "J14",
+    "x": 150,
+    "y": 170,
+    "kind": "passive"
+   },
+   {
+    "id": "J15",
+    "label": "J15",
+    "x": 160,
+    "y": 170,
+    "kind": "passive"
+   },
+   {
+    "id": "J16",
+    "label": "J16",
+    "x": 170,
+    "y": 170,
+    "kind": "passive"
+   },
+   {
+    "id": "J17",
+    "label": "J17",
+    "x": 180,
+    "y": 170,
+    "kind": "passive"
+   },
+   {
+    "id": "J18",
+    "label": "J18",
+    "x": 190,
+    "y": 170,
+    "kind": "passive"
+   },
+   {
+    "id": "J19",
+    "label": "J19",
+    "x": 200,
+    "y": 170,
+    "kind": "passive"
+   },
+   {
+    "id": "J20",
+    "label": "J20",
+    "x": 210,
+    "y": 170,
+    "kind": "passive"
+   },
+   {
+    "id": "J21",
+    "label": "J21",
+    "x": 220,
+    "y": 170,
+    "kind": "passive"
+   },
+   {
+    "id": "J22",
+    "label": "J22",
+    "x": 230,
+    "y": 170,
+    "kind": "passive"
+   },
+   {
+    "id": "J23",
+    "label": "J23",
+    "x": 240,
+    "y": 170,
+    "kind": "passive"
+   },
+   {
+    "id": "J24",
+    "label": "J24",
+    "x": 250,
+    "y": 170,
+    "kind": "passive"
+   },
+   {
+    "id": "J25",
+    "label": "J25",
+    "x": 260,
+    "y": 170,
+    "kind": "passive"
+   },
+   {
+    "id": "J26",
+    "label": "J26",
+    "x": 270,
+    "y": 170,
+    "kind": "passive"
+   },
+   {
+    "id": "J27",
+    "label": "J27",
+    "x": 280,
+    "y": 170,
+    "kind": "passive"
+   },
+   {
+    "id": "J28",
+    "label": "J28",
+    "x": 290,
+    "y": 170,
+    "kind": "passive"
+   },
+   {
+    "id": "J29",
+    "label": "J29",
+    "x": 300,
+    "y": 170,
+    "kind": "passive"
+   },
+   {
+    "id": "J30",
+    "label": "J30",
+    "x": 310,
+    "y": 170,
+    "kind": "passive"
+   },
+   {
+    "id": "J31",
+    "label": "J31",
+    "x": 320,
+    "y": 170,
+    "kind": "passive"
+   },
+   {
+    "id": "J32",
+    "label": "J32",
+    "x": 330,
+    "y": 170,
+    "kind": "passive"
+   },
+   {
+    "id": "J33",
+    "label": "J33",
+    "x": 340,
+    "y": 170,
+    "kind": "passive"
+   },
+   {
+    "id": "J34",
+    "label": "J34",
+    "x": 350,
+    "y": 170,
+    "kind": "passive"
+   },
+   {
+    "id": "J35",
+    "label": "J35",
+    "x": 360,
+    "y": 170,
+    "kind": "passive"
+   },
+   {
+    "id": "J36",
+    "label": "J36",
+    "x": 370,
+    "y": 170,
+    "kind": "passive"
+   },
+   {
+    "id": "J37",
+    "label": "J37",
+    "x": 380,
+    "y": 170,
+    "kind": "passive"
+   },
+   {
+    "id": "J38",
+    "label": "J38",
+    "x": 390,
+    "y": 170,
+    "kind": "passive"
+   },
+   {
+    "id": "J39",
+    "label": "J39",
+    "x": 400,
+    "y": 170,
+    "kind": "passive"
+   },
+   {
+    "id": "J40",
+    "label": "J40",
+    "x": 410,
+    "y": 170,
+    "kind": "passive"
+   },
+   {
+    "id": "J41",
+    "label": "J41",
+    "x": 420,
+    "y": 170,
+    "kind": "passive"
+   },
+   {
+    "id": "J42",
+    "label": "J42",
+    "x": 430,
+    "y": 170,
+    "kind": "passive"
+   },
+   {
+    "id": "J43",
+    "label": "J43",
+    "x": 440,
+    "y": 170,
+    "kind": "passive"
+   },
+   {
+    "id": "J44",
+    "label": "J44",
+    "x": 450,
+    "y": 170,
+    "kind": "passive"
+   },
+   {
+    "id": "J45",
+    "label": "J45",
+    "x": 460,
+    "y": 170,
+    "kind": "passive"
+   },
+   {
+    "id": "J46",
+    "label": "J46",
+    "x": 470,
+    "y": 170,
+    "kind": "passive"
+   },
+   {
+    "id": "J47",
+    "label": "J47",
+    "x": 480,
+    "y": 170,
+    "kind": "passive"
+   },
+   {
+    "id": "J48",
+    "label": "J48",
+    "x": 490,
+    "y": 170,
+    "kind": "passive"
+   },
+   {
+    "id": "J49",
+    "label": "J49",
+    "x": 500,
+    "y": 170,
+    "kind": "passive"
+   },
+   {
+    "id": "J50",
+    "label": "J50",
+    "x": 510,
+    "y": 170,
+    "kind": "passive"
+   },
+   {
+    "id": "J51",
+    "label": "J51",
+    "x": 520,
+    "y": 170,
+    "kind": "passive"
+   },
+   {
+    "id": "J52",
+    "label": "J52",
+    "x": 530,
+    "y": 170,
+    "kind": "passive"
+   },
+   {
+    "id": "J53",
+    "label": "J53",
+    "x": 540,
+    "y": 170,
+    "kind": "passive"
+   },
+   {
+    "id": "J54",
+    "label": "J54",
+    "x": 550,
+    "y": 170,
+    "kind": "passive"
+   },
+   {
+    "id": "J55",
+    "label": "J55",
+    "x": 560,
+    "y": 170,
+    "kind": "passive"
+   },
+   {
+    "id": "J56",
+    "label": "J56",
+    "x": 570,
+    "y": 170,
+    "kind": "passive"
+   },
+   {
+    "id": "J57",
+    "label": "J57",
+    "x": 580,
+    "y": 170,
+    "kind": "passive"
+   },
+   {
+    "id": "J58",
+    "label": "J58",
+    "x": 590,
+    "y": 170,
+    "kind": "passive"
+   },
+   {
+    "id": "J59",
+    "label": "J59",
+    "x": 600,
+    "y": 170,
+    "kind": "passive"
+   },
+   {
+    "id": "J60",
+    "label": "J60",
+    "x": 610,
+    "y": 170,
+    "kind": "passive"
+   },
+   {
+    "id": "J61",
+    "label": "J61",
+    "x": 620,
+    "y": 170,
+    "kind": "passive"
+   },
+   {
+    "id": "J62",
+    "label": "J62",
+    "x": 630,
+    "y": 170,
+    "kind": "passive"
+   },
+   {
+    "id": "J63",
+    "label": "J63",
+    "x": 640,
+    "y": 170,
+    "kind": "passive"
+   }
+  ]
+ },
+ {
+  "type": "led_5mm",
+  "w": 30,
+  "h": 44,
+  "variant": "5 mm THT LED · anode (+) = longer leg (left), cathode (−) = shorter leg (right)",
+  "pins": [
+   {
+    "id": "anode",
+    "label": "Anode (+)",
+    "x": 10,
+    "y": 40,
+    "kind": "passive"
+   },
+   {
+    "id": "cathode",
+    "label": "Cathode (−)",
+    "x": 20,
+    "y": 40,
+    "kind": "passive"
+   }
+  ]
+ },
+ {
+  "type": "resistor",
+  "w": 40,
+  "h": 20,
+  "variant": "Axial 1/4 W THT resistor, 4 × 0.1\" lead spacing",
+  "pins": [
+   {
+    "id": "1",
+    "label": "Terminal 1",
+    "x": 0,
+    "y": 10,
+    "kind": "passive"
+   },
+   {
+    "id": "2",
+    "label": "Terminal 2",
+    "x": 40,
+    "y": 10,
+    "kind": "passive"
+   }
+  ]
+ },
+ {
+  "type": "push_button",
+  "w": 40,
+  "h": 50,
+  "variant": "12 × 12 mm 4-pin tactile switch with round cap (pins 1a–1b and 2a–2b internally connected)",
+  "pins": [
+   {
+    "id": "1a",
+    "label": "1a",
+    "x": 10,
+    "y": 10,
+    "kind": "passive"
+   },
+   {
+    "id": "2a",
+    "label": "2a",
+    "x": 30,
+    "y": 10,
+    "kind": "passive"
+   },
+   {
+    "id": "1b",
+    "label": "1b",
+    "x": 10,
+    "y": 40,
+    "kind": "passive"
+   },
+   {
+    "id": "2b",
+    "label": "2b",
+    "x": 30,
+    "y": 40,
+    "kind": "passive"
+   }
+  ]
+ },
+ {
+  "type": "potentiometer",
+  "w": 60,
+  "h": 64,
+  "variant": "Rotary 16 mm, linear taper (B), 3 pins @ 5.08 mm",
+  "pins": [
+   {
+    "id": "1",
+    "label": "Terminal 1",
+    "x": 10,
+    "y": 60,
+    "kind": "passive"
+   },
+   {
+    "id": "w",
+    "label": "Wiper",
+    "x": 30,
+    "y": 60,
+    "kind": "analog"
+   },
+   {
+    "id": "3",
+    "label": "Terminal 3",
+    "x": 50,
+    "y": 60,
+    "kind": "passive"
+   }
+  ]
+ },
+ {
+  "type": "seg7_1digit_595",
+  "w": 60,
+  "h": 110,
+  "variant": "OSL10564-74HC595 style 0.56\" 1-digit module (serial SDI / SCK / LATCH, cascade via SDO)",
+  "pins": [
+   {
+    "id": "VCC",
+    "label": "VCC",
+    "x": 10,
+    "y": 100,
+    "kind": "power_in"
+   },
+   {
+    "id": "GND",
+    "label": "GND",
+    "x": 20,
+    "y": 100,
+    "kind": "ground"
+   },
+   {
+    "id": "SDI",
+    "label": "SDI",
+    "x": 30,
+    "y": 100,
+    "kind": "input"
+   },
+   {
+    "id": "SCK",
+    "label": "SCK",
+    "x": 40,
+    "y": 100,
+    "kind": "input"
+   },
+   {
+    "id": "LATCH",
+    "label": "LATCH",
+    "x": 50,
+    "y": 100,
+    "kind": "input"
+   },
+   {
+    "id": "VCC_O",
+    "label": "VCC (out)",
+    "x": 10,
+    "y": 10,
+    "kind": "power_in"
+   },
+   {
+    "id": "GND_O",
+    "label": "GND (out)",
+    "x": 20,
+    "y": 10,
+    "kind": "ground"
+   },
+   {
+    "id": "SDO",
+    "label": "SDO",
+    "x": 30,
+    "y": 10,
+    "kind": "output"
+   },
+   {
+    "id": "SCK_O",
+    "label": "SCK (out)",
+    "x": 40,
+    "y": 10,
+    "kind": "output"
+   },
+   {
+    "id": "LATCH_O",
+    "label": "LATCH (out)",
+    "x": 50,
+    "y": 10,
+    "kind": "output"
+   }
+  ]
+ },
+ {
+  "type": "tm1637_4digit",
+  "w": 166,
+  "h": 96,
+  "variant": "TM1637 4-digit 0.36\" clock display module (CLK, DIO, VCC, GND)",
+  "pins": [
+   {
+    "id": "CLK",
+    "label": "CLK",
+    "x": 150,
+    "y": 30,
+    "kind": "input"
+   },
+   {
+    "id": "DIO",
+    "label": "DIO",
+    "x": 150,
+    "y": 40,
+    "kind": "bidir"
+   },
+   {
+    "id": "VCC",
+    "label": "VCC",
+    "x": 150,
+    "y": 50,
+    "kind": "power_in"
+   },
+   {
+    "id": "GND",
+    "label": "GND",
+    "x": 150,
+    "y": 60,
+    "kind": "ground"
+   }
+  ]
+ },
+ {
+  "type": "max7219_matrix",
+  "w": 130,
+  "h": 208,
+  "variant": "MAX7219CNG (DIP) + 1088AS 8×8 module; input VCC GND DIN CS CLK, output for cascading",
+  "pins": [
+   {
+    "id": "VCC",
+    "label": "VCC",
+    "x": 45,
+    "y": 196,
+    "kind": "power_in"
+   },
+   {
+    "id": "GND",
+    "label": "GND",
+    "x": 55,
+    "y": 196,
+    "kind": "ground"
+   },
+   {
+    "id": "DIN",
+    "label": "DIN",
+    "x": 65,
+    "y": 196,
+    "kind": "input"
+   },
+   {
+    "id": "CS",
+    "label": "CS",
+    "x": 75,
+    "y": 196,
+    "kind": "input"
+   },
+   {
+    "id": "CLK",
+    "label": "CLK",
+    "x": 85,
+    "y": 196,
+    "kind": "input"
+   },
+   {
+    "id": "VCC_O",
+    "label": "VCC (out)",
+    "x": 45,
+    "y": 12,
+    "kind": "power_in"
+   },
+   {
+    "id": "GND_O",
+    "label": "GND (out)",
+    "x": 55,
+    "y": 12,
+    "kind": "ground"
+   },
+   {
+    "id": "DOUT",
+    "label": "DOUT",
+    "x": 65,
+    "y": 12,
+    "kind": "output"
+   },
+   {
+    "id": "CS_O",
+    "label": "CS (out)",
+    "x": 75,
+    "y": 12,
+    "kind": "output"
+   },
+   {
+    "id": "CLK_O",
+    "label": "CLK (out)",
+    "x": 85,
+    "y": 12,
+    "kind": "output"
+   }
+  ]
+ },
+ {
+  "type": "hc_sr04",
+  "w": 180,
+  "h": 100,
+  "variant": "HC-SR04 ultrasonic ranging module, 5 V, 2–400 cm",
+  "pins": [
+   {
+    "id": "VCC",
+    "label": "VCC",
+    "x": 70,
+    "y": 90,
+    "kind": "power_in"
+   },
+   {
+    "id": "TRIG",
+    "label": "TRIG",
+    "x": 80,
+    "y": 90,
+    "kind": "input"
+   },
+   {
+    "id": "ECHO",
+    "label": "ECHO",
+    "x": 90,
+    "y": 90,
+    "kind": "output"
+   },
+   {
+    "id": "GND",
+    "label": "GND",
+    "x": 100,
+    "y": 90,
+    "kind": "ground"
+   }
+  ]
+ },
+ {
+  "type": "lcd1602_i2c",
+  "w": 330,
+  "h": 144,
+  "variant": "LCD1602 blue backlight + PCF8574T I2C backpack (HW-061), default address 0x27 (0x3F on PCF8574A)",
+  "pins": [
+   {
+    "id": "GND",
+    "label": "GND",
+    "x": 10,
+    "y": 50,
+    "kind": "ground"
+   },
+   {
+    "id": "VCC",
+    "label": "VCC",
+    "x": 10,
+    "y": 60,
+    "kind": "power_in"
+   },
+   {
+    "id": "SDA",
+    "label": "SDA",
+    "x": 10,
+    "y": 70,
+    "kind": "bidir"
+   },
+   {
+    "id": "SCL",
+    "label": "SCL",
+    "x": 10,
+    "y": 80,
+    "kind": "input"
+   }
+  ]
+ },
+ {
+  "type": "joystick_ky023",
+  "w": 150,
+  "h": 104,
+  "variant": "KY-023 dual-axis joystick (2 × 10 kΩ pots + push switch): GND, +5V, VRx, VRy, SW",
+  "pins": [
+   {
+    "id": "GND",
+    "label": "GND",
+    "x": 10,
+    "y": 30,
+    "kind": "ground"
+   },
+   {
+    "id": "VCC",
+    "label": "+5V",
+    "x": 10,
+    "y": 40,
+    "kind": "power_in"
+   },
+   {
+    "id": "VRX",
+    "label": "VRx",
+    "x": 10,
+    "y": 50,
+    "kind": "analog"
+   },
+   {
+    "id": "VRY",
+    "label": "VRy",
+    "x": 10,
+    "y": 60,
+    "kind": "analog"
+   },
+   {
+    "id": "SW",
+    "label": "SW",
+    "x": 10,
+    "y": 70,
+    "kind": "output"
+   }
+  ]
+ },
+ {
+  "type": "arduino_uno_r3",
+  "w": 300,
+  "h": 210,
+  "variant": "Arduino UNO R3 compatible · CH340G USB-serial · ATmega328P · R3 header layout (SDA/SCL near AREF)",
+  "pins": [
+   {
+    "id": "SCL",
+    "label": "SCL",
+    "x": 104,
+    "y": 10,
+    "kind": "bidir"
+   },
+   {
+    "id": "SDA",
+    "label": "SDA",
+    "x": 114,
+    "y": 10,
+    "kind": "bidir"
+   },
+   {
+    "id": "AREF",
+    "label": "AREF",
+    "x": 124,
+    "y": 10,
+    "kind": "control"
+   },
+   {
+    "id": "GND_T",
+    "label": "GND",
+    "x": 134,
+    "y": 10,
+    "kind": "ground"
+   },
+   {
+    "id": "D13",
+    "label": "D13",
+    "x": 144,
+    "y": 10,
+    "kind": "digital"
+   },
+   {
+    "id": "D12",
+    "label": "D12",
+    "x": 154,
+    "y": 10,
+    "kind": "digital"
+   },
+   {
+    "id": "D11",
+    "label": "D11",
+    "x": 164,
+    "y": 10,
+    "kind": "digital"
+   },
+   {
+    "id": "D10",
+    "label": "D10",
+    "x": 174,
+    "y": 10,
+    "kind": "digital"
+   },
+   {
+    "id": "D9",
+    "label": "D9",
+    "x": 184,
+    "y": 10,
+    "kind": "digital"
+   },
+   {
+    "id": "D8",
+    "label": "D8",
+    "x": 194,
+    "y": 10,
+    "kind": "digital"
+   },
+   {
+    "id": "D7",
+    "label": "D7",
+    "x": 210,
+    "y": 10,
+    "kind": "digital"
+   },
+   {
+    "id": "D6",
+    "label": "D6",
+    "x": 220,
+    "y": 10,
+    "kind": "digital"
+   },
+   {
+    "id": "D5",
+    "label": "D5",
+    "x": 230,
+    "y": 10,
+    "kind": "digital"
+   },
+   {
+    "id": "D4",
+    "label": "D4",
+    "x": 240,
+    "y": 10,
+    "kind": "digital"
+   },
+   {
+    "id": "D3",
+    "label": "D3",
+    "x": 250,
+    "y": 10,
+    "kind": "digital"
+   },
+   {
+    "id": "D2",
+    "label": "D2",
+    "x": 260,
+    "y": 10,
+    "kind": "digital"
+   },
+   {
+    "id": "D1",
+    "label": "D1/TX",
+    "x": 270,
+    "y": 10,
+    "kind": "digital"
+   },
+   {
+    "id": "D0",
+    "label": "D0/RX",
+    "x": 280,
+    "y": 10,
+    "kind": "digital"
+   },
+   {
+    "id": "NC",
+    "label": "NC",
+    "x": 140,
+    "y": 200,
+    "kind": "nc"
+   },
+   {
+    "id": "IOREF",
+    "label": "IOREF",
+    "x": 150,
+    "y": 200,
+    "kind": "control"
+   },
+   {
+    "id": "RESET",
+    "label": "RESET",
+    "x": 160,
+    "y": 200,
+    "kind": "control"
+   },
+   {
+    "id": "3V3",
+    "label": "3.3V",
+    "x": 170,
+    "y": 200,
+    "kind": "power_out"
+   },
+   {
+    "id": "5V",
+    "label": "5V",
+    "x": 180,
+    "y": 200,
+    "kind": "power_out"
+   },
+   {
+    "id": "GND_P1",
+    "label": "GND",
+    "x": 190,
+    "y": 200,
+    "kind": "ground"
+   },
+   {
+    "id": "GND_P2",
+    "label": "GND",
+    "x": 200,
+    "y": 200,
+    "kind": "ground"
+   },
+   {
+    "id": "VIN",
+    "label": "VIN",
+    "x": 210,
+    "y": 200,
+    "kind": "power_in"
+   },
+   {
+    "id": "A0",
+    "label": "A0",
+    "x": 230,
+    "y": 200,
+    "kind": "analog"
+   },
+   {
+    "id": "A1",
+    "label": "A1",
+    "x": 240,
+    "y": 200,
+    "kind": "analog"
+   },
+   {
+    "id": "A2",
+    "label": "A2",
+    "x": 250,
+    "y": 200,
+    "kind": "analog"
+   },
+   {
+    "id": "A3",
+    "label": "A3",
+    "x": 260,
+    "y": 200,
+    "kind": "analog"
+   },
+   {
+    "id": "A4",
+    "label": "A4",
+    "x": 270,
+    "y": 200,
+    "kind": "analog"
+   },
+   {
+    "id": "A5",
+    "label": "A5",
+    "x": 280,
+    "y": 200,
+    "kind": "analog"
+   },
+   {
+    "id": "USB",
+    "label": "USB-B",
+    "x": 8,
+    "y": 58,
+    "kind": "connector"
+   },
+   {
+    "id": "DC_POS",
+    "label": "DC jack (+)",
+    "x": 10,
+    "y": 162,
+    "kind": "power_in"
+   },
+   {
+    "id": "DC_NEG",
+    "label": "DC jack (−)",
+    "x": 10,
+    "y": 176,
+    "kind": "ground"
+   }
+  ]
+ },
+ {
+  "type": "ir_remote_17key",
+  "w": 160,
+  "h": 340,
+  "variant": "Keyes 17-key NEC IR remote (CR2025)",
+  "pins": []
+ },
+ {
+  "type": "ky022_ir_receiver",
+  "w": 80,
+  "h": 74,
+  "variant": "KY-022 IR receiver module (VS1838B / 1838 type), S · + · −",
+  "pins": [
+   {
+    "id": "S",
+    "label": "S (signal)",
+    "x": 30,
+    "y": 10,
+    "kind": "output"
+   },
+   {
+    "id": "VCC",
+    "label": "+ (VCC)",
+    "x": 40,
+    "y": 10,
+    "kind": "power_in"
+   },
+   {
+    "id": "GND",
+    "label": "− (GND)",
+    "x": 50,
+    "y": 10,
+    "kind": "ground"
+   }
+  ]
+ },
+ {
+  "type": "stepper_28byj48",
+  "w": 245,
+  "h": 150,
+  "variant": "28BYJ-48 5 V unipolar geared stepper (64:1), 5-wire JST-XH plug: blue, pink, yellow, orange, red",
+  "pins": [
+   {
+    "id": "BLUE",
+    "label": "Blue · coil A",
+    "x": 20,
+    "y": 140,
+    "kind": "passive"
+   },
+   {
+    "id": "PINK",
+    "label": "Pink · coil B",
+    "x": 30,
+    "y": 140,
+    "kind": "passive"
+   },
+   {
+    "id": "YELLOW",
+    "label": "Yellow · coil C",
+    "x": 40,
+    "y": 140,
+    "kind": "passive"
+   },
+   {
+    "id": "ORANGE",
+    "label": "Orange · coil D",
+    "x": 50,
+    "y": 140,
+    "kind": "passive"
+   },
+   {
+    "id": "RED",
+    "label": "Red · common (+5 V)",
+    "x": 60,
+    "y": 140,
+    "kind": "power_in"
+   }
+  ]
+ },
+ {
+  "type": "uln2003_driver",
+  "w": 140,
+  "h": 130,
+  "variant": "ULN2003A stepper driver board: IN1–IN4, − / + (5–12 V) with ON/OFF jumper, 5-pin motor socket, LEDs A–D",
+  "pins": [
+   {
+    "id": "IN1",
+    "label": "IN1",
+    "x": 60,
+    "y": 10,
+    "kind": "input"
+   },
+   {
+    "id": "IN2",
+    "label": "IN2",
+    "x": 70,
+    "y": 10,
+    "kind": "input"
+   },
+   {
+    "id": "IN3",
+    "label": "IN3",
+    "x": 80,
+    "y": 10,
+    "kind": "input"
+   },
+   {
+    "id": "IN4",
+    "label": "IN4",
+    "x": 90,
+    "y": 10,
+    "kind": "input"
+   },
+   {
+    "id": "GND",
+    "label": "− (GND)",
+    "x": 10,
+    "y": 60,
+    "kind": "ground"
+   },
+   {
+    "id": "VCC",
+    "label": "+ (5–12 V)",
+    "x": 10,
+    "y": 70,
+    "kind": "power_in"
+   },
+   {
+    "id": "OUT1",
+    "label": "OUT1 · A (blue)",
+    "x": 40,
+    "y": 110,
+    "kind": "output"
+   },
+   {
+    "id": "OUT2",
+    "label": "OUT2 · B (pink)",
+    "x": 50,
+    "y": 110,
+    "kind": "output"
+   },
+   {
+    "id": "OUT3",
+    "label": "OUT3 · C (yellow)",
+    "x": 60,
+    "y": 110,
+    "kind": "output"
+   },
+   {
+    "id": "OUT4",
+    "label": "OUT4 · D (orange)",
+    "x": 70,
+    "y": 110,
+    "kind": "output"
+   },
+   {
+    "id": "COM",
+    "label": "COM (red, +)",
+    "x": 80,
+    "y": 110,
+    "kind": "power_out"
+   }
+  ]
+ },
+ {
+  "type": "water_level_hw038",
+  "w": 80,
+  "h": 250,
+  "variant": "HW-038 water level / rain sensor: S, +, −",
+  "pins": [
+   {
+    "id": "S",
+    "label": "S",
+    "x": 30,
+    "y": 10,
+    "kind": "analog"
+   },
+   {
+    "id": "VCC",
+    "label": "+",
+    "x": 40,
+    "y": 10,
+    "kind": "power_in"
+   },
+   {
+    "id": "GND",
+    "label": "−",
+    "x": 50,
+    "y": 10,
+    "kind": "ground"
+   }
+  ]
+ },
+ {
+  "type": "ky038_sound",
+  "w": 190,
+  "h": 70,
+  "variant": "KY-038 microphone module (LM393 comparator): AO, G, +, DO",
+  "pins": [
+   {
+    "id": "AO",
+    "label": "AO",
+    "x": 20,
+    "y": 20,
+    "kind": "analog"
+   },
+   {
+    "id": "G",
+    "label": "G (GND)",
+    "x": 20,
+    "y": 30,
+    "kind": "ground"
+   },
+   {
+    "id": "VCC",
+    "label": "+ (VCC)",
+    "x": 20,
+    "y": 40,
+    "kind": "power_in"
+   },
+   {
+    "id": "DO",
+    "label": "DO",
+    "x": 20,
+    "y": 50,
+    "kind": "output"
+   }
+  ]
+ },
+ {
+  "type": "rgb_led",
+  "w": 50,
+  "h": 54,
+  "variant": "5 mm 4-lead RGB LED, order R · COMMON (longest) · G · B",
+  "pins": [
+   {
+    "id": "r",
+    "label": "R",
+    "x": 10,
+    "y": 50,
+    "kind": "passive"
+   },
+   {
+    "id": "com",
+    "label": "Common (−)",
+    "x": 20,
+    "y": 50,
+    "kind": "passive"
+   },
+   {
+    "id": "g",
+    "label": "G",
+    "x": 30,
+    "y": 50,
+    "kind": "passive"
+   },
+   {
+    "id": "b",
+    "label": "B",
+    "x": 40,
+    "y": 50,
+    "kind": "passive"
+   }
+  ]
+ },
+ {
+  "type": "rtc_ds3231",
+  "w": 150,
+  "h": 90,
+  "variant": "DS3231 + AT24C32 RTC board (\"MH\"/ZS-042 style): 6-pin header + 4-pin pass-through, I2C 0x68",
+  "pins": [
+   {
+    "id": "32K",
+    "label": "32K",
+    "x": 10,
+    "y": 20,
+    "kind": "output"
+   },
+   {
+    "id": "SQW",
+    "label": "SQW",
+    "x": 10,
+    "y": 30,
+    "kind": "output"
+   },
+   {
+    "id": "SCL",
+    "label": "SCL",
+    "x": 10,
+    "y": 40,
+    "kind": "input"
+   },
+   {
+    "id": "SDA",
+    "label": "SDA",
+    "x": 10,
+    "y": 50,
+    "kind": "bidir"
+   },
+   {
+    "id": "VCC",
+    "label": "VCC",
+    "x": 10,
+    "y": 60,
+    "kind": "power_in"
+   },
+   {
+    "id": "GND",
+    "label": "GND",
+    "x": 10,
+    "y": 70,
+    "kind": "ground"
+   },
+   {
+    "id": "SCL2",
+    "label": "SCL (pass-through)",
+    "x": 140,
+    "y": 30,
+    "kind": "input"
+   },
+   {
+    "id": "SDA2",
+    "label": "SDA (pass-through)",
+    "x": 140,
+    "y": 40,
+    "kind": "bidir"
+   },
+   {
+    "id": "VCC2",
+    "label": "VCC (pass-through)",
+    "x": 140,
+    "y": 50,
+    "kind": "power_in"
+   },
+   {
+    "id": "GND2",
+    "label": "GND (pass-through)",
+    "x": 140,
+    "y": 60,
+    "kind": "ground"
+   }
+  ]
+ },
+ {
+  "type": "keypad_4x4_membrane",
+  "w": 270,
+  "h": 420,
+  "variant": "4×4 matrix membrane keypad, 8-way female connector: pins 1–4 = R1–R4, 5–8 = C1–C4 (left → right, keys facing up)",
+  "pins": [
+   {
+    "id": "R1",
+    "label": "1 · R1",
+    "x": 100,
+    "y": 410,
+    "kind": "passive"
+   },
+   {
+    "id": "R2",
+    "label": "2 · R2",
+    "x": 110,
+    "y": 410,
+    "kind": "passive"
+   },
+   {
+    "id": "R3",
+    "label": "3 · R3",
+    "x": 120,
+    "y": 410,
+    "kind": "passive"
+   },
+   {
+    "id": "R4",
+    "label": "4 · R4",
+    "x": 130,
+    "y": 410,
+    "kind": "passive"
+   },
+   {
+    "id": "C1",
+    "label": "5 · C1",
+    "x": 140,
+    "y": 410,
+    "kind": "passive"
+   },
+   {
+    "id": "C2",
+    "label": "6 · C2",
+    "x": 150,
+    "y": 410,
+    "kind": "passive"
+   },
+   {
+    "id": "C3",
+    "label": "7 · C3",
+    "x": 160,
+    "y": 410,
+    "kind": "passive"
+   },
+   {
+    "id": "C4",
+    "label": "8 · C4",
+    "x": 170,
+    "y": 410,
+    "kind": "passive"
+   }
+  ]
+ },
+ {
+  "type": "rfid_rc522",
+  "w": 240,
+  "h": 154,
+  "variant": "MFRC522 13.56 MHz reader board (RFID-RC522), 3.3 V supply, SPI; 8-pin header SDA SCK MOSI MISO IRQ GND RST 3.3V",
+  "pins": [
+   {
+    "id": "3V3",
+    "label": "3.3V",
+    "x": 230,
+    "y": 30,
+    "kind": "power_in"
+   },
+   {
+    "id": "RST",
+    "label": "RST",
+    "x": 230,
+    "y": 40,
+    "kind": "input"
+   },
+   {
+    "id": "GND",
+    "label": "GND",
+    "x": 230,
+    "y": 50,
+    "kind": "ground"
+   },
+   {
+    "id": "IRQ",
+    "label": "IRQ",
+    "x": 230,
+    "y": 60,
+    "kind": "output"
+   },
+   {
+    "id": "MISO",
+    "label": "MISO",
+    "x": 230,
+    "y": 70,
+    "kind": "output"
+   },
+   {
+    "id": "MOSI",
+    "label": "MOSI",
+    "x": 230,
+    "y": 80,
+    "kind": "input"
+   },
+   {
+    "id": "SCK",
+    "label": "SCK",
+    "x": 230,
+    "y": 90,
+    "kind": "input"
+   },
+   {
+    "id": "SDA",
+    "label": "SDA/SS",
+    "x": 230,
+    "y": 100,
+    "kind": "input"
+   }
+  ]
+ },
+ {
+  "type": "rfid_card",
+  "w": 214,
+  "h": 138,
+  "variant": "MIFARE Classic 1K ISO/IEC 14443-A card (13.56 MHz)",
+  "pins": []
+ },
+ {
+  "type": "rfid_fob",
+  "w": 110,
+  "h": 150,
+  "variant": "MIFARE Classic 1K key fob (13.56 MHz)",
+  "pins": []
+ },
+ {
+  "type": "servo_sg90",
+  "w": 210,
+  "h": 80,
+  "variant": "TowerPro SG90 9 g micro servo, 3-wire female connector: brown GND, red +5 V, orange signal (PWM 50 Hz)",
+  "pins": [
+   {
+    "id": "GND",
+    "label": "GND (brown)",
+    "x": 20,
+    "y": 30,
+    "kind": "ground"
+   },
+   {
+    "id": "VCC",
+    "label": "VCC (red, 4.8–6 V)",
+    "x": 20,
+    "y": 40,
+    "kind": "power_in"
+   },
+   {
+    "id": "SIG",
+    "label": "SIGNAL (orange)",
+    "x": 20,
+    "y": 50,
+    "kind": "input"
+   }
+  ]
+ },
+ {
+  "type": "relay_ky019",
+  "w": 160,
+  "h": 110,
+  "variant": "KY-019 style 1-channel 5 V relay (SRD-05VDC-SL-C), control header S · + · −; contacts NC/COM/NO",
+  "pins": [
+   {
+    "id": "S",
+    "label": "S (signal)",
+    "x": 10,
+    "y": 40,
+    "kind": "input"
+   },
+   {
+    "id": "VCC",
+    "label": "+ (5 V)",
+    "x": 10,
+    "y": 50,
+    "kind": "power_in"
+   },
+   {
+    "id": "GND",
+    "label": "− (GND)",
+    "x": 10,
+    "y": 60,
+    "kind": "ground"
+   },
+   {
+    "id": "NC",
+    "label": "NC",
+    "x": 150,
+    "y": 30,
+    "kind": "passive"
+   },
+   {
+    "id": "COM",
+    "label": "COM",
+    "x": 150,
+    "y": 50,
+    "kind": "passive"
+   },
+   {
+    "id": "NO",
+    "label": "NO",
+    "x": 150,
+    "y": 70,
+    "kind": "passive"
+   }
+  ]
+ },
+ {
+  "type": "battery_9v_connector",
+  "w": 280,
+  "h": 90,
+  "variant": "6F22 9 V battery with snap clip; end: 5.5 × 2.1 mm DC barrel plug (centre +) or bare leads",
+  "pins": [
+   {
+    "id": "POS",
+    "label": "+9 V (plug centre)",
+    "x": 270,
+    "y": 40,
+    "kind": "power_out"
+   },
+   {
+    "id": "NEG",
+    "label": "− (plug sleeve)",
+    "x": 270,
+    "y": 54,
+    "kind": "ground"
+   }
+  ]
+ },
+ {
+  "type": "dht11_module",
+  "w": 124,
+  "h": 60,
+  "variant": "DHT11 on YL-47 3-pin board (VCC, DATA, GND) with 1 kΩ pull-up and power LED",
+  "pins": [
+   {
+    "id": "VCC",
+    "label": "VCC",
+    "x": 10,
+    "y": 20,
+    "kind": "power_in"
+   },
+   {
+    "id": "DATA",
+    "label": "DATA",
+    "x": 10,
+    "y": 30,
+    "kind": "bidir"
+   },
+   {
+    "id": "GND",
+    "label": "GND",
+    "x": 10,
+    "y": 40,
+    "kind": "ground"
+   }
+  ]
+ },
+ {
+  "type": "buzzer",
+  "w": 50,
+  "h": 54,
+  "variant": "12 mm 5 V buzzer, pin pitch 7.6 mm; active = built-in oscillator, passive = needs tone signal",
+  "pins": [
+   {
+    "id": "pos",
+    "label": "+",
+    "x": 10,
+    "y": 50,
+    "kind": "passive"
+   },
+   {
+    "id": "neg",
+    "label": "−",
+    "x": 40,
+    "y": 50,
+    "kind": "passive"
+   }
+  ]
+ },
+ {
+  "type": "ldr_gl5528",
+  "w": 30,
+  "h": 44,
+  "variant": "GL5528 5 mm CdS photoresistor (non-polar)",
+  "pins": [
+   {
+    "id": "1",
+    "label": "Terminal 1",
+    "x": 10,
+    "y": 40,
+    "kind": "passive"
+   },
+   {
+    "id": "2",
+    "label": "Terminal 2",
+    "x": 20,
+    "y": 40,
+    "kind": "passive"
+   }
+  ]
+ },
+ {
+  "type": "seg7_5161as",
+  "w": 60,
+  "h": 80,
+  "variant": "5161AS 0.56\" single digit, common cathode (5161BS = common anode), 10-pin DIP 0.6\" rows",
+  "pins": [
+   {
+    "id": "p1",
+    "label": "1 · e",
+    "x": 10,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "p2",
+    "label": "2 · d",
+    "x": 20,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "p4",
+    "label": "4 · c",
+    "x": 40,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "p5",
+    "label": "5 · DP",
+    "x": 50,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "p6",
+    "label": "6 · b",
+    "x": 50,
+    "y": 10,
+    "kind": "passive"
+   },
+   {
+    "id": "p7",
+    "label": "7 · a",
+    "x": 40,
+    "y": 10,
+    "kind": "passive"
+   },
+   {
+    "id": "p9",
+    "label": "9 · f",
+    "x": 20,
+    "y": 10,
+    "kind": "passive"
+   },
+   {
+    "id": "p10",
+    "label": "10 · g",
+    "x": 10,
+    "y": 10,
+    "kind": "passive"
+   },
+   {
+    "id": "p3",
+    "label": "3 · COM (−)",
+    "x": 30,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "p8",
+    "label": "8 · COM (−)",
+    "x": 30,
+    "y": 10,
+    "kind": "passive"
+   }
+  ]
+ },
+ {
+  "type": "seg7_5641as",
+  "w": 190,
+  "h": 80,
+  "variant": "5641AS / 5461AS 0.56\" 4-digit, common cathode, 12-pin DIP 0.6\" rows (D1–D4 = digit cathodes)",
+  "pins": [
+   {
+    "id": "p1",
+    "label": "1 · E",
+    "x": 70,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "p2",
+    "label": "2 · D",
+    "x": 80,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "p3",
+    "label": "3 · DP",
+    "x": 90,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "p4",
+    "label": "4 · C",
+    "x": 100,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "p5",
+    "label": "5 · G",
+    "x": 110,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "p6",
+    "label": "6 · D4",
+    "x": 120,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "p12",
+    "label": "12 · D1",
+    "x": 70,
+    "y": 10,
+    "kind": "passive"
+   },
+   {
+    "id": "p11",
+    "label": "11 · A",
+    "x": 80,
+    "y": 10,
+    "kind": "passive"
+   },
+   {
+    "id": "p10",
+    "label": "10 · F",
+    "x": 90,
+    "y": 10,
+    "kind": "passive"
+   },
+   {
+    "id": "p9",
+    "label": "9 · D2",
+    "x": 100,
+    "y": 10,
+    "kind": "passive"
+   },
+   {
+    "id": "p8",
+    "label": "8 · D3",
+    "x": 110,
+    "y": 10,
+    "kind": "passive"
+   },
+   {
+    "id": "p7",
+    "label": "7 · B",
+    "x": 120,
+    "y": 10,
+    "kind": "passive"
+   }
+  ]
+ },
+ {
+  "type": "matrix_1088as",
+  "w": 130,
+  "h": 130,
+  "variant": "1088AS 32 × 32 mm 8×8, 3 mm dots, row cathode / column anode, 16 pins (pin 1 on the marked side)",
+  "pins": [
+   {
+    "id": "p1",
+    "label": "1 · R5",
+    "x": 30,
+    "y": 120,
+    "kind": "passive"
+   },
+   {
+    "id": "p2",
+    "label": "2 · R7",
+    "x": 40,
+    "y": 120,
+    "kind": "passive"
+   },
+   {
+    "id": "p3",
+    "label": "3 · C2",
+    "x": 50,
+    "y": 120,
+    "kind": "passive"
+   },
+   {
+    "id": "p4",
+    "label": "4 · C3",
+    "x": 60,
+    "y": 120,
+    "kind": "passive"
+   },
+   {
+    "id": "p5",
+    "label": "5 · R8",
+    "x": 70,
+    "y": 120,
+    "kind": "passive"
+   },
+   {
+    "id": "p6",
+    "label": "6 · C5",
+    "x": 80,
+    "y": 120,
+    "kind": "passive"
+   },
+   {
+    "id": "p7",
+    "label": "7 · R6",
+    "x": 90,
+    "y": 120,
+    "kind": "passive"
+   },
+   {
+    "id": "p8",
+    "label": "8 · R3",
+    "x": 100,
+    "y": 120,
+    "kind": "passive"
+   },
+   {
+    "id": "p9",
+    "label": "9 · R1",
+    "x": 100,
+    "y": 10,
+    "kind": "passive"
+   },
+   {
+    "id": "p10",
+    "label": "10 · C4",
+    "x": 90,
+    "y": 10,
+    "kind": "passive"
+   },
+   {
+    "id": "p11",
+    "label": "11 · C6",
+    "x": 80,
+    "y": 10,
+    "kind": "passive"
+   },
+   {
+    "id": "p12",
+    "label": "12 · R4",
+    "x": 70,
+    "y": 10,
+    "kind": "passive"
+   },
+   {
+    "id": "p13",
+    "label": "13 · C1",
+    "x": 60,
+    "y": 10,
+    "kind": "passive"
+   },
+   {
+    "id": "p14",
+    "label": "14 · R2",
+    "x": 50,
+    "y": 10,
+    "kind": "passive"
+   },
+   {
+    "id": "p15",
+    "label": "15 · C7",
+    "x": 40,
+    "y": 10,
+    "kind": "passive"
+   },
+   {
+    "id": "p16",
+    "label": "16 · C8",
+    "x": 30,
+    "y": 10,
+    "kind": "passive"
+   }
+  ]
+ },
+ {
+  "type": "keypad_4x4_pcb",
+  "w": 260,
+  "h": 250,
+  "variant": "4×4 keypad PCB with 16 × 6 mm tactile switches (S1–S16); header C4 C3 C2 C1 R1 R2 R3 R4",
+  "pins": [
+   {
+    "id": "C4",
+    "label": "C4",
+    "x": 10,
+    "y": 70,
+    "kind": "passive"
+   },
+   {
+    "id": "C3",
+    "label": "C3",
+    "x": 10,
+    "y": 80,
+    "kind": "passive"
+   },
+   {
+    "id": "C2",
+    "label": "C2",
+    "x": 10,
+    "y": 90,
+    "kind": "passive"
+   },
+   {
+    "id": "C1",
+    "label": "C1",
+    "x": 10,
+    "y": 100,
+    "kind": "passive"
+   },
+   {
+    "id": "R1",
+    "label": "R1",
+    "x": 10,
+    "y": 110,
+    "kind": "passive"
+   },
+   {
+    "id": "R2",
+    "label": "R2",
+    "x": 10,
+    "y": 120,
+    "kind": "passive"
+   },
+   {
+    "id": "R3",
+    "label": "R3",
+    "x": 10,
+    "y": 130,
+    "kind": "passive"
+   },
+   {
+    "id": "R4",
+    "label": "R4",
+    "x": 10,
+    "y": 140,
+    "kind": "passive"
+   }
+  ]
+ },
+ {
+  "type": "ir_vs1838b",
+  "w": 40,
+  "h": 64,
+  "variant": "VS1838B bare 3-pin IR receiver, facing the dome: OUT · GND · VCC",
+  "pins": [
+   {
+    "id": "out",
+    "label": "OUT",
+    "x": 10,
+    "y": 60,
+    "kind": "output"
+   },
+   {
+    "id": "gnd",
+    "label": "GND",
+    "x": 20,
+    "y": 60,
+    "kind": "ground"
+   },
+   {
+    "id": "vcc",
+    "label": "VCC",
+    "x": 30,
+    "y": 60,
+    "kind": "power_in"
+   }
+  ]
+ },
+ {
+  "type": "usb_ab_cable",
+  "w": 230,
+  "h": 44,
+  "variant": "USB 2.0 Type-A (computer) to Type-B (Arduino) cable; B-plug tip = connection point",
+  "pins": [
+   {
+    "id": "USB_B",
+    "label": "USB-B plug (5 V from PC)",
+    "x": 230,
+    "y": 22,
+    "kind": "power_out"
+   }
+  ]
+ }
+]

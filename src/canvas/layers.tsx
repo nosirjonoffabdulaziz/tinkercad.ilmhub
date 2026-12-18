@@ -2,7 +2,7 @@ import { memo, useMemo } from 'react';
 import type { CircuitData, ComponentInstance, Note, PropValue, SelectionItem, Wire } from '../types';
 import { getDef } from '../library/registry';
 import { svgTransform } from '../utils/geometry';
-import { findWorldPin, pointsToPath, wirePoints } from '../wiring/netlist';
+import { findWorldPin, pointsToRoundedPath, wirePoints } from '../wiring/netlist';
 import { WIRE_DARK, WIRE_HEX } from '../wiring/colors';
 import { noteHeight, noteLines } from '../utils/exporters';
 
@@ -26,7 +26,10 @@ export const ComponentView = memo(function ComponentView({ inst, selected }: { i
     <g transform={svgTransform(inst, def)} data-hit="comp" data-id={inst.id}>
       <g dangerouslySetInnerHTML={{ __html: html }} />
       {selected && (
-        <rect x={-5} y={-5} width={def.w + 10} height={def.h + 10} rx={5} fill="rgba(6,69,200,.05)" stroke="#0645C8" strokeWidth={1.6} strokeDasharray="6 4" vectorEffect="non-scaling-stroke" pointerEvents="none" />
+        <g pointerEvents="none">
+          <rect x={-3.5} y={-3.5} width={def.w + 7} height={def.h + 7} rx={4} fill="none" stroke="#4aa3f0" strokeOpacity={0.28} strokeWidth={5} vectorEffect="non-scaling-stroke" />
+          <rect x={-3.5} y={-3.5} width={def.w + 7} height={def.h + 7} rx={4} fill="none" stroke="#2f8fe5" strokeWidth={1.4} vectorEffect="non-scaling-stroke" />
+        </g>
       )}
     </g>
   );
@@ -55,11 +58,11 @@ const WireView = memo(function WireView({ wire, data, selected }: { wire: Wire; 
   const b = findWorldPin(data, wire.to.c, wire.to.p);
   if (!a || !b) return null;
   const pts = wirePoints(a, b, wire.points, wire.route);
-  const d = pointsToPath(pts);
+  const d = pointsToRoundedPath(pts);
   return (
     <g data-hit="wire" data-id={wire.id}>
       <path d={d} fill="none" stroke="transparent" strokeWidth={10} strokeLinecap="round" strokeLinejoin="round" />
-      {selected && <path d={d} fill="none" stroke="#FFC400" strokeOpacity={0.55} strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" />}
+      {selected && <path d={d} fill="none" stroke="#4aa3f0" strokeOpacity={0.4} strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" />}
       <path d={d} fill="none" stroke={WIRE_DARK[wire.color]} strokeWidth={3.9} strokeLinecap="round" strokeLinejoin="round" />
       <path d={d} fill="none" stroke={WIRE_HEX[wire.color]} strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round" />
       {endCap(a.x, a.y, wire, 'from')}

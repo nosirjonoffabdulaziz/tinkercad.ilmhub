@@ -4,6 +4,7 @@ import { useSettings } from './stores/settingsStore';
 import { htmlLang, useT } from './i18n';
 import { AppFooter, AppHeader } from './components/AppHeader';
 import { Toasts } from './components/ui';
+import { TooltipLayer } from './components/TooltipLayer';
 import { GlobalSvgDefs } from './library/CompThumb';
 import { Dashboard } from './pages/Dashboard';
 import { Templates } from './pages/Templates';
@@ -47,6 +48,7 @@ export function App() {
         </div>
       )}
       <Toasts />
+      <TooltipLayer />
     </>
   );
 }

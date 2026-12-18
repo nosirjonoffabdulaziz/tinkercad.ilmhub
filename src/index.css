@@ -18,7 +18,7 @@
   --fg: #0f1b33;
   --muted: #5b6b85;
   --hover: #eef3fd;
-  --canvas: #f1f4f9;
+  --canvas: #f3f4f6;
   --grid: #bcc7d8;
   color-scheme: light;
 }
@@ -79,40 +79,22 @@ body {
   outline-offset: 2px;
 }
 
-/* CSS tooltips for icon buttons (hover devices only; labels are also aria-labels) */
-@media (hover: hover) {
-  .tip:hover::after {
-    content: attr(data-tip);
-    position: absolute;
-    top: calc(100% + 6px);
-    left: 50%;
-    transform: translateX(-50%);
-    white-space: nowrap;
-    padding: 4px 8px;
-    border-radius: 6px;
-    background: #071b3d;
-    color: #fff;
-    font-size: 12px;
-    font-weight: 500;
-    pointer-events: none;
-    z-index: 70;
-    box-shadow: 0 6px 20px rgb(0 0 0 / 0.18);
-  }
-  .tip[data-tip-side='top']:hover::after {
-    top: auto;
-    bottom: calc(100% + 6px);
-  }
-  .tip[data-tip-side='left']:hover::after {
-    top: 50%;
-    left: auto;
-    right: calc(100% + 6px);
-    transform: translateY(-50%);
+@keyframes ih-tip-in {
+  from {
+    opacity: 0;
   }
 }
-
-.dark .tip:hover::after {
-  background: #ffc400;
-  color: #071b3d;
+.ih-tip {
+  animation: ih-tip-in 0.12s ease-out;
+}
+@keyframes ih-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+.ih-pop {
+  animation: ih-pop-in 0.16s ease-out;
 }
 
 /* thin scrollbars */

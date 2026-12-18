@@ -1,7 +1,7 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type DragEvent } from 'react';
 import { useT } from '../i18n';
 import { CATEGORIES, LIBRARY, type LibraryEntry } from './registry';
-import { CompThumb } from './CompThumb';
+import { CompThumb, thumbUrl } from './CompThumb';
 import { useEditor } from '../stores/editorStore';
 import { revealComponent, viewCenterWorld } from '../canvas/viewport';
 import { defaultProps, getDef } from './registry';
@@ -9,6 +9,28 @@ import { instanceBounds, pivotOf, rectsIntersect, snap } from '../utils/geometry
 import type { Point } from '../types';
 import { cx, inputCls } from '../components/ui';
 import { ChevronDown, Search } from '../components/icons';
+
+/** The library entry being dragged from the panel (dragover events cannot read the drag data). */
+export const panelDrag: { entry: LibraryEntry | null } = { entry: null };
+
+/** Use the part's own artwork, at the current zoom, as the drag image, so the part itself follows the cursor. */
+function setPartDragImage(ev: DragEvent<HTMLButtonElement>, e: LibraryEntry) {
+  const def = e.type ? getDef(e.type) : undefined;
+  const url = def ? thumbUrl(e) : '';
+  if (!def || !url || !ev.dataTransfer.setDragImage) return;
+  const zoom = useEditor.getState().view.zoom;
+  const w = (def.w + 12) * zoom;
+  const h = (def.h + 12) * zoom;
+  if (w > 900 || h > 900) return;
+  const img = document.createElement('img');
+  img.src = url;
+  img.width = w;
+  img.height = h;
+  img.style.cssText = `position:fixed;left:-2000px;top:-2000px;width:${w}px;height:${h}px;pointer-events:none`;
+  document.body.appendChild(img);
+  ev.dataTransfer.setDragImage(img, w / 2, h / 2);
+  window.setTimeout(() => img.remove(), 0);
+}
 
 export function addEntry(entry: LibraryEntry) {
   const st = useEditor.getState();
@@ -80,9 +102,9 @@ export function ComponentPanel({ onPicked }: { onPicked?: () => void }) {
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('panel.search')} aria-label={t('panel.search')} className={cx(inputCls, 'pl-8')} data-testid="component-search" />
         </div>
       </div>
-      <div className="min-h-0 flex-1 overflow-y-auto p-2 thin-scroll">
+      <div className="min-h-0 flex-1 overflow-y-auto px-2 pb-3 pt-2 thin-scroll">
         {!list.length && <p className="p-6 text-center text-sm text-muted">{t('panel.noResults')}</p>}
-        <ul className="grid grid-cols-2 gap-1.5">
+        <ul className="grid grid-cols-3 gap-1">
           {list.map((e) => (
             <li key={e.id}>
               <button
@@ -91,20 +113,25 @@ export function ComponentPanel({ onPicked }: { onPicked?: () => void }) {
                 onDragStart={(ev) => {
                   ev.dataTransfer.setData('text/x-ilmhub-entry', e.id);
                   ev.dataTransfer.effectAllowed = 'copy';
+                  panelDrag.entry = e;
+                  setPartDragImage(ev, e);
+                }}
+                onDragEnd={() => {
+                  panelDrag.entry = null;
                 }}
                 onClick={() => {
                   addEntry(e);
                   onPicked?.();
                 }}
-                title={`${t(`comp.${e.i18n}.name`)} — ${t('panel.dragHint')}`}
+                title={t(`comp.${e.i18n}.name`)}
                 data-testid={`lib-${e.id}`}
-                className="group relative flex w-full flex-col items-center rounded-xl px-1.5 pb-2 pt-2 text-center transition-colors hover:bg-hover focus-ring"
+                data-kit={e.kitNo}
+                className="group flex w-full flex-col items-center rounded-md border border-transparent px-1 pb-1.5 pt-2 text-center transition-colors hover:border-line hover:bg-hover focus-ring active:border-brand"
               >
-                <span className="absolute left-1.5 top-1.5 rounded bg-panel2 px-1 text-[9px] font-bold text-muted ring-1 ring-line">{e.kitNo}</span>
-                <span className="flex h-[72px] w-full items-center justify-center px-2 pt-3">
-                  <CompThumb entry={e} className="max-h-full" />
+                <span className="flex h-[52px] w-full items-center justify-center px-1.5">
+                  <CompThumb entry={e} className="max-h-full transition-transform duration-150 group-hover:scale-[1.04]" />
                 </span>
-                <span className="mt-1 line-clamp-2 text-[12px] font-medium leading-tight text-fg">{t(`comp.${e.i18n}.name`)}</span>
+                <span className="mt-1 line-clamp-2 min-h-[26px] text-[11px] leading-[13px] text-muted group-hover:text-fg">{t(`comp.${e.i18n}.name`)}</span>
               </button>
             </li>
           ))}

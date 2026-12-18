@@ -3,7 +3,7 @@ import { getDef } from '../library/registry';
 import { svgDefs } from '../library/art/defs';
 import { esc } from '../library/art/kit';
 import { instanceBounds, svgTransform, unionRect, type Rect } from './geometry';
-import { buildNetlist, findWorldPin, pointsToPath, wirePoints } from '../wiring/netlist';
+import { buildNetlist, findWorldPin, pointsToRoundedPath, wirePoints } from '../wiring/netlist';
 import { WIRE_HEX, WIRE_DARK } from '../wiring/colors';
 
 export function circuitBounds(data: CircuitData): Rect | null {
@@ -42,7 +42,7 @@ export function wireSvg(data: CircuitData, w: Wire, extra = ''): string {
   const b = findWorldPin(data, w.to.c, w.to.p);
   if (!a || !b) return '';
   const pts = wirePoints(a, b, w.points, w.route);
-  const d = pointsToPath(pts);
+  const d = pointsToRoundedPath(pts);
   const col = WIRE_HEX[w.color];
   return `<g ${extra}><path d="${d}" fill="none" stroke="${WIRE_DARK[w.color]}" stroke-width="3.9" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${col}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>${endCap(a.x, a.y, w, 'from')}${endCap(b.x, b.y, w, 'to')}</g>`;
 }

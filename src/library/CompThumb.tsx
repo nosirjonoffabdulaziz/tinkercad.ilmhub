@@ -42,7 +42,7 @@ function JumperArt({ kind }: { kind: WireKind }) {
 const urlCache = new Map<string, string>();
 
 /** The artwork as a cached image URL: an <img> is far lighter than hundreds of inline SVG nodes. */
-function thumbUrl(entry: LibraryEntry): string {
+export function thumbUrl(entry: LibraryEntry): string {
   const hit = urlCache.get(entry.id);
   if (hit !== undefined) return hit;
   const def = entry.type ? getDef(entry.type) : undefined;

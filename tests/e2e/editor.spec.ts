@@ -40,12 +40,51 @@ test.describe('desktop editor', () => {
     await freshEditor(page);
     const entries = page.locator('[data-testid^="lib-"]');
     await expect(entries).toHaveCount(43); // 33 kit numbers incl. variants / sub-components
-    const kitNumbers = await entries.evaluateAll((els) => [...new Set(els.map((e) => e.querySelector('span')?.textContent))].length);
+    const kitNumbers = await entries.evaluateAll((els) => [...new Set(els.map((e) => e.getAttribute('data-kit')))].length);
     expect(kitNumbers).toBe(33);
     const ids = await entries.evaluateAll((els) => els.map((e) => e.getAttribute('data-testid') as string));
     for (const id of ids.filter((i) => !i.startsWith('lib-jumper'))) await page.getByTestId(id).click();
     const p = await hooks(page);
     expect(p?.components.length).toBe(ids.length - 3);
+  });
+
+  test('LED legs snap into breadboard holes while dragging; parts move with the breadboard', async ({ page }) => {
+    await openTemplate(page, 'led');
+    const zoom = await page.evaluate(() => (window as unknown as { __ilmhub: { state: () => { view: { zoom: number } } } }).__ilmhub.state().view.zoom);
+    const led0 = (await hooks(page))!.components.find((c) => c.name === 'LED1')!;
+    const a = await pin(page, 'LED1', 'anode');
+    // grab the LED body (above its legs), drag by an amount that is not a multiple of the hole pitch
+    await page.mouse.move(a.x + 5 * zoom, a.y - 26 * zoom);
+    await page.mouse.down();
+    await page.mouse.move(a.x + 5 * zoom + 40, a.y - 26 * zoom - 7, { steps: 8 });
+    await page.mouse.move(a.x + 5 * zoom + 83, a.y - 26 * zoom - 3, { steps: 8 });
+    await page.mouse.up();
+    const p1 = (await hooks(page))!;
+    const bb = p1.components.find((c) => c.name === 'BB1')!;
+    const led = p1.components.find((c) => c.name === 'LED1')!;
+    // anode (local 10, 40) must sit exactly on a hole: columns every 10 from x 20, rows F–J at y 130…170
+    const ax = led.x + 10 - bb.x;
+    const ay = led.y + 40 - bb.y;
+    expect((ax - 20) % 10).toBe(0);
+    expect([60, 70, 80, 90, 100, 130, 140, 150, 160, 170]).toContain(ay);
+    expect(led.x).toBeGreaterThan(led0.x);
+
+    // drag the breadboard by its top edge: the LED and resistor travel with it
+    const r1 = p1.components.find((c) => c.name === 'R1')!;
+    const tp = await pin(page, 'BB1', 'TP1');
+    await page.mouse.move(tp.x - 10, tp.y - 9);
+    await page.mouse.down();
+    await page.mouse.move(tp.x + 20, tp.y + 10, { steps: 8 });
+    await page.mouse.move(tp.x + 50, tp.y + 30, { steps: 8 });
+    await page.mouse.up();
+    const p2 = (await hooks(page))!;
+    const bb2 = p2.components.find((c) => c.name === 'BB1')!;
+    const dx = bb2.x - bb.x;
+    const dy = bb2.y - bb.y;
+    expect(dx !== 0 || dy !== 0).toBe(true);
+    expect(p2.components.find((c) => c.name === 'LED1')!.x).toBe(led.x + dx);
+    expect(p2.components.find((c) => c.name === 'LED1')!.y).toBe(led.y + dy);
+    expect(p2.components.find((c) => c.name === 'R1')!.x).toBe(r1.x + dx);
   });
 
   test('wire connects exact pins and stays attached after move and rotate', async ({ page }) => {

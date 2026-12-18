@@ -164,3 +164,27 @@ export function wirePoints(from: Point, to: Point, bends: Point[], route: WireRo
 export function pointsToPath(pts: Point[]): string {
   return pts.map((p, i) => `${i ? 'L' : 'M'}${Math.round(p.x * 10) / 10} ${Math.round(p.y * 10) / 10}`).join('');
 }
+
+/** Polyline with rounded bends (like real flexible jumper wires). */
+export function pointsToRoundedPath(pts: Point[], radius = 7): string {
+  if (pts.length < 3) return pointsToPath(pts);
+  const f = (n: number) => Math.round(n * 10) / 10;
+  let d = `M${f(pts[0].x)} ${f(pts[0].y)}`;
+  for (let i = 1; i < pts.length - 1; i++) {
+    const p0 = pts[i - 1];
+    const p = pts[i];
+    const p1 = pts[i + 1];
+    const l0 = Math.hypot(p.x - p0.x, p.y - p0.y);
+    const l1 = Math.hypot(p1.x - p.x, p1.y - p.y);
+    const r = Math.min(radius, l0 / 2, l1 / 2);
+    if (r < 0.5 || !l0 || !l1) {
+      d += `L${f(p.x)} ${f(p.y)}`;
+      continue;
+    }
+    const a = { x: p.x + ((p0.x - p.x) / l0) * r, y: p.y + ((p0.y - p.y) / l0) * r };
+    const b = { x: p.x + ((p1.x - p.x) / l1) * r, y: p.y + ((p1.y - p.y) / l1) * r };
+    d += `L${f(a.x)} ${f(a.y)}Q${f(p.x)} ${f(p.y)} ${f(b.x)} ${f(b.y)}`;
+  }
+  const last = pts[pts.length - 1];
+  return d + `L${f(last.x)} ${f(last.y)}`;
+}

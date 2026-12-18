@@ -42,6 +42,11 @@ wires, plug parts into an 830-hole breadboard and check their wiring with basic 
 - **12 templates** — power from the Arduino POWER header (5V → +, GND → −) enters the bottom rails at the
   right end of the breadboard; the split MB102 rails are joined with short bridge wires. Templates: single LED, traffic light, button + LED, potentiometer, HC-SR04, HC-SR04 + buzzer,
   RGB LED, LCD I2C, servo, RFID RC522, keypad 4×4, TM1637. All pass the design checks (unit-tested).
+- **Tinkercad-like editing** — one clean toolbar row (rarely used tools in a "⋯" menu), plain canvas, a
+  small floating inspector (name + settings) for the selected part or wire, wires drawn live in their
+  colour with rounded bends and blue alignment guides, parts dragged from the panel follow the cursor as
+  themselves, legs snap into breadboard holes with the receiving 5-hole strips highlighted green, and
+  parts plugged into a breadboard travel with it. Tooltips are rendered in a portal, so toolbars never jump.
 - **Smooth input** — pointer moves are handled once per animation frame (high-rate gaming mice do not
   flood the app), net highlighting is computed off the drag path, library thumbnails are cached images,
   and toolbars do not re-render while panning. One plain arrow cursor everywhere.

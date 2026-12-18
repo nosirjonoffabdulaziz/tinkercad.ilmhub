@@ -3,10 +3,14 @@ import type { CircuitData, ComponentInstance, Point, SelectionItem, WorldPin } f
 import { useEditor } from '../stores/editorStore';
 import { getDef, LIBRARY } from '../library/registry';
 import { PinIndex } from '../wiring/pinIndex';
-import { buildNetlist, netMembers, pointsToPath, worldPins, findWorldPin } from '../wiring/netlist';
+import { buildNetlist, netMembers, pointsToRoundedPath, worldPins, findWorldPin } from '../wiring/netlist';
+import { WIRE_DARK, WIRE_HEX } from '../wiring/colors';
+import { pivotOf } from '../utils/geometry';
+import { panelDrag } from '../library/ComponentPanel';
+import { QuickInspector } from './QuickInspector';
 import { instanceBounds, normRect, rectsIntersect, snap, distToSegment } from '../utils/geometry';
 import { noteHeight } from '../utils/exporters';
-import { canvasSize, clampZoom, revealComponent, screenToWorld } from './viewport';
+import { canvasSize, clampZoom, fitToScreen, revealComponent, screenToWorld } from './viewport';
 import { ComponentsLayer, NotesLayer, WiresLayer, selectionSets } from './layers';
 import { PinTooltip } from './PinTooltip';
 import { useT } from '../i18n';
@@ -18,11 +22,36 @@ type Mode =
   | { kind: 'none' }
   | { kind: 'pan'; sx: number; sy: number; vx: number; vy: number }
   | { kind: 'pinpress'; pin: WorldPin; sx: number; sy: number; pointerType: string }
-  | { kind: 'drag'; start: Point; sx: number; sy: number; comps: Map<string, Point>; notes: Map<string, Point>; wires: Map<string, Point[]>; moved: boolean }
+  | { kind: 'drag'; start: Point; sx: number; sy: number; comps: Map<string, Point>; notes: Map<string, Point>; wires: Map<string, Point[]>; moved: boolean; magnet: { id: string; idx: PinIndex } | null }
   | { kind: 'marquee'; start: Point; sx: number; sy: number; additive: boolean }
   | { kind: 'empty'; sx: number; sy: number; world: Point; pointerType: string; vx: number; vy: number; panning: boolean }
   | { kind: 'bend'; wire: string; idx: number; moved: boolean }
   | { kind: 'pinch'; d0: number; mid0: Point; view0: { x: number; y: number; zoom: number } };
+
+/**
+ * Pull a part so its plug pins (legs, header pins) drop exactly into nearby sockets (breadboard holes,
+ * female headers). Returns the correction and the sockets that receive a pin.
+ */
+function socketSnap(inst: ComponentInstance, idx: PinIndex, r: number): { dx: number; dy: number; keys: string[] } | null {
+  const plugs = worldPins(inst).filter((p) => p.pin.mate === 'plug');
+  if (!plugs.length) return null;
+  const notSocket = (q: WorldPin) => q.pin.mate !== 'socket';
+  let best: { dx: number; dy: number; d: number } | null = null;
+  for (const wp of plugs) {
+    const s = idx.nearest(wp.x, wp.y, r, notSocket);
+    if (s) {
+      const d = Math.hypot(s.x - wp.x, s.y - wp.y);
+      if (!best || d < best.d) best = { dx: s.x - wp.x, dy: s.y - wp.y, d };
+    }
+  }
+  if (!best) return null;
+  const keys: string[] = [];
+  for (const wp of plugs) {
+    const s = idx.nearest(wp.x + best.dx, wp.y + best.dy, 0.8, notSocket);
+    if (s) keys.push(s.key);
+  }
+  return { dx: best.dx, dy: best.dy, keys };
+}
 
 const isTypingTarget = (el: EventTarget | null) => {
   const e = el as HTMLElement | null;
@@ -46,6 +75,16 @@ export function Canvas() {
   const [pinnedTip, setPinnedTip] = useState<WorldPin | null>(null);
   const [cursor, setCursor] = useState<Point | null>(null);
   const [marquee, setMarquee] = useState<{ a: Point; b: Point } | null>(null);
+  /** Breadboard holes that will receive the legs of the part being dragged / dropped. */
+  const [dropHoles, setDropHolesState] = useState<string[] | null>(null);
+  const dropKey = useRef('');
+  const setDropHoles = (k: string[] | null) => {
+    const key = k ? k.join('|') : '';
+    if (key === dropKey.current) return;
+    dropKey.current = key;
+    setDropHolesState(k && k.length ? k : null);
+  };
+  const [dragging, setDragging] = useState(false);
 
   const components = project?.components ?? EMPTY_C;
   const wires = project?.wires ?? EMPTY_W;
@@ -87,6 +126,29 @@ export function Canvas() {
     const p = localPoint(e);
     return screenToWorld(useEditor.getState().view, p.x, p.y);
   }, [localPoint]);
+
+  /** True when a socket pin (hole) holds a plug pin of component `compId` (then the hole is "its" pin). */
+  const isPlugOf = (p: WorldPin, compId: string) => {
+    if (p.pin.mate !== 'socket') return false;
+    const inst = useEditor.getState().project?.components.find((c) => c.id === compId);
+    return !!inst && worldPins(inst).some((q) => Math.abs(q.x - p.x) < 0.5 && Math.abs(q.y - p.y) < 0.5);
+  };
+
+  /** While drawing a wire: snap the free end level with / under the last point and report guide lines. */
+  const alignToLast = (w: Point): { p: Point; gx: number | null; gy: number | null } => {
+    const st = useEditor.getState();
+    const pd = st.pending;
+    if (!pd || !st.project) return { p: w, gx: null, gy: null };
+    const last = pd.points.length ? pd.points[pd.points.length - 1] : findWorldPin(st.project, pd.from.c, pd.from.p);
+    if (!last) return { p: w, gx: null, gy: null };
+    const tol = 6 / st.view.zoom;
+    const p = { ...w };
+    let gx: number | null = null;
+    let gy: number | null = null;
+    if (Math.abs(w.x - last.x) < tol) p.x = gx = last.x;
+    if (Math.abs(w.y - last.y) < tol) p.y = gy = last.y;
+    return { p, gx, gy };
+  };
 
   const pinAt = useCallback(
     (w: Point, pointerType: string) => {
@@ -145,11 +207,28 @@ export function Canvas() {
     const s = selectionSets(st.selection);
     const comps = new Map<string, Point>();
     for (const c of st.project.components) if (s.comps.has(c.id)) comps.set(c.id, { x: c.x, y: c.y });
+    // moving a breadboard carries the parts plugged into it (like lifting a real breadboard)
+    const boards = new Set([...comps.keys()].filter((id) => getDef(st.project!.components.find((c) => c.id === id)?.type ?? '')?.isBreadboard));
+    if (boards.size) {
+      const nl = buildNetlist(st.project);
+      for (const m of nl.matings) {
+        if (!boards.has(m.socket.split(':')[0])) continue;
+        const cid = m.plug.split(':')[0];
+        const inst = st.project.components.find((c) => c.id === cid);
+        if (inst && !comps.has(cid)) comps.set(cid, { x: inst.x, y: inst.y });
+      }
+    }
     const notesM = new Map<string, Point>();
     for (const n of st.project.notes) if (s.notes.has(n.id)) notesM.set(n.id, { x: n.x, y: n.y });
     const wiresM = new Map<string, Point[]>();
     for (const w of st.project.wires) if (comps.has(w.from.c) && comps.has(w.to.c)) wiresM.set(w.id, w.points.map((p) => ({ ...p })));
-    modeRef.current = { kind: 'drag', start, sx, sy, comps, notes: notesM, wires: wiresM, moved: false };
+    let magnet: { id: string; idx: PinIndex } | null = null;
+    if (comps.size === 1 && !notesM.size) {
+      const id = [...comps.keys()][0];
+      const inst = st.project.components.find((c) => c.id === id);
+      if (inst && worldPins(inst).some((p) => p.pin.mate === 'plug')) magnet = { id, idx: new PinIndex(st.project.components.filter((c) => c.id !== id)) };
+    }
+    modeRef.current = { kind: 'drag', start, sx, sy, comps, notes: notesM, wires: wiresM, moved: false, magnet };
   };
 
   const selectItem = (item: SelectionItem, additive: boolean) => {
@@ -189,7 +268,9 @@ export function Canvas() {
       modeRef.current = { kind: 'bend', wire: hitId, idx: Number(hitEl?.dataset.idx ?? 0), moved: false };
       return;
     }
-    const pin = hit !== 'note' ? pinAt(w, e.pointerType) : null;
+    // a pin under another part (e.g. breadboard holes under an LED body) does not count
+    const rawPin = hit !== 'note' ? pinAt(w, e.pointerType) : null;
+    const pin = rawPin && (hit !== 'comp' || rawPin.comp === hitId || isPlugOf(rawPin, hitId)) ? rawPin : null;
     if (pin) {
       modeRef.current = { kind: 'pinpress', pin, sx: lp.x, sy: lp.y, pointerType: e.pointerType };
       return;
@@ -281,12 +362,26 @@ export function Canvas() {
         if (Math.hypot(lp.x - m.sx, lp.y - m.sy) < 3) return;
         m.moved = true;
         st.beginTx();
+        setDragging(true);
       }
       let dx = w.x - m.start.x;
       let dy = w.y - m.start.y;
       if (st.snapGrid) {
         dx = snap(dx);
         dy = snap(dy);
+      }
+      // legs snap into breadboard holes while dragging (magnet), with the target holes highlighted
+      if (m.magnet) {
+        const o = m.comps.get(m.magnet.id);
+        const cur = st.project?.components.find((c) => c.id === m.magnet!.id);
+        if (o && cur) {
+          const res = socketSnap({ ...cur, x: o.x + dx, y: o.y + dy }, m.magnet.idx, 7);
+          if (res) {
+            dx += res.dx;
+            dy += res.dy;
+          }
+          setDropHoles(res?.keys ?? null);
+        }
       }
       st.live((d) => ({
         components: d.components.map((c) => {
@@ -316,7 +411,12 @@ export function Canvas() {
     }
     // idle hover
     if (e.pointerType === 'mouse') {
-      const pin = pinAt(w, 'mouse');
+      let pin = pinAt(w, 'mouse');
+      if (pin) {
+        const under = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('[data-hit]') as SVGElement | null;
+        const id = under?.dataset.hit === 'comp' ? under.dataset.id : undefined;
+        if (id && pin.comp !== id && !isPlugOf(pin, id)) pin = null;
+      }
       setHover((h) => (h?.key === pin?.key ? h : pin));
     }
     if (st.pending) setCursor(w);
@@ -334,6 +434,8 @@ export function Canvas() {
     }
     modeRef.current = { kind: 'none' };
     if (cancelled) {
+      setDragging(false);
+      setDropHoles(null);
       if (m.kind === 'drag' && m.moved) st.endTx(true);
       if (m.kind === 'bend') st.endTx(m.moved);
       setMarquee(null);
@@ -353,9 +455,11 @@ export function Canvas() {
     }
     if (m.kind === 'drag') {
       if (m.moved) {
-        if (!st.snapGrid && m.comps.size === 1) snapToSockets([...m.comps.keys()][0]);
+        if (!m.magnet && !st.snapGrid && m.comps.size === 1) snapToSockets([...m.comps.keys()][0]);
         st.endTx(true);
       }
+      setDragging(false);
+      setDropHoles(null);
       return;
     }
     if (m.kind === 'bend') {
@@ -393,7 +497,7 @@ export function Canvas() {
       if (m.panning) return;
       if (st.pending) {
         const w = screenToWorld(st.view, lp.x, lp.y);
-        st.addBend(st.snapGrid ? { x: snap(w.x, 5), y: snap(w.y, 5) } : w);
+        st.addBend(alignToLast(st.snapGrid ? { x: snap(w.x, 5), y: snap(w.y, 5) } : w).p);
       } else st.setSelection([]);
     }
   };
@@ -463,12 +567,26 @@ export function Canvas() {
   };
 
   /* -------------------------------------------------- drag & drop from the component panel */
+  /** Where a part dragged from the panel would land (its legs pulled into nearby holes). */
+  const dropTarget = (type: string, w: Point) => {
+    const st = useEditor.getState();
+    const def = getDef(type);
+    if (!def || !st.project) return null;
+    const pv = pivotOf(def);
+    const x = st.snapGrid ? snap(w.x - pv.x) : w.x - pv.x;
+    const y = st.snapGrid ? snap(w.y - pv.y) : w.y - pv.y;
+    const res = socketSnap({ id: '__drop', type, x, y, rot: 0, name: '', props: {} }, getPinIndex(), 7);
+    return { at: { x: x + (res?.dx ?? 0) + pv.x, y: y + (res?.dy ?? 0) + pv.y }, keys: res?.keys ?? null };
+  };
   const onDragOver = (e: RDragEvent) => {
     if (e.dataTransfer.types.includes('text/x-ilmhub-entry')) {
       e.preventDefault();
       e.dataTransfer.dropEffect = 'copy';
+      const entry = panelDrag.entry;
+      if (entry?.type) setDropHoles(dropTarget(entry.type, toWorld(e))?.keys ?? null);
     }
   };
+  const onDragLeave = () => setDropHoles(null);
   const onDrop = (e: RDragEvent) => {
     const id = e.dataTransfer.getData('text/x-ilmhub-entry');
     const entry = LIBRARY.find((x) => x.id === id);
@@ -480,7 +598,12 @@ export function Canvas() {
       st.setTool('wire');
       return;
     }
-    if (entry.type) revealComponent(st.addComponent(entry.type, toWorld(e), entry.props));
+    setDropHoles(null);
+    panelDrag.entry = null;
+    if (entry.type) {
+      const target = dropTarget(entry.type, toWorld(e));
+      revealComponent(st.addComponent(entry.type, target?.at ?? toWorld(e), entry.props));
+    }
   };
 
   /* -------------------------------------------------- escape cancels transient state */
@@ -529,13 +652,36 @@ export function Canvas() {
     return out;
   }, [netlist, deferredData]);
 
-  const pendingPath = useMemo(() => {
-    if (!pending) return '';
-    const a = findWorldPin(data, pending.from.c, pending.from.p);
-    if (!a) return '';
-    const end = hover ? { x: hover.x, y: hover.y } : cursor;
-    return pointsToPath([a, ...pending.points, ...(end ? [end] : [])]);
-  }, [pending, data, hover, cursor]);
+  const pendingStart = pending ? findWorldPin(data, pending.from.c, pending.from.p) : null;
+  const align = pending && cursor && !hover ? alignToLast(cursor) : null;
+  const pendingEnd = hover && pending ? { x: hover.x, y: hover.y } : align?.p ?? null;
+  const pendingPath = pendingStart ? pointsToRoundedPath([pendingStart, ...(pending?.points ?? []), ...(pendingEnd ? [pendingEnd] : [])]) : '';
+  const wireColor = useEditor((s) => s.wireColor);
+  const previewColor = wireColor === 'auto' ? 'green' : wireColor;
+
+  /** Holes that will receive legs, plus the other holes of the same 5-hole strip (Tinkercad-style). */
+  const holePts = useMemo(() => {
+    if (!dropHoles) return null;
+    const byKey = new Map<string, WorldPin>();
+    for (const c of components) if (getDef(c.type)?.isBreadboard) for (const wp of worldPins(c)) byKey.set(wp.key, wp);
+    const main: WorldPin[] = [];
+    const mates: WorldPin[] = [];
+    const seen = new Set<string>();
+    for (const k of dropHoles) {
+      const p = byKey.get(k);
+      if (!p) continue;
+      main.push(p);
+      seen.add(k);
+    }
+    for (const k of dropHoles)
+      for (const m of netMembers(netlist, k)) {
+        if (seen.has(m)) continue;
+        seen.add(m);
+        const p = byKey.get(m);
+        if (p) mates.push(p);
+      }
+    return { main, mates };
+  }, [dropHoles, components, netlist]);
 
   const gridStep = view.zoom * 10 < 7 ? 50 : 10;
   const gs = gridStep * view.zoom;
@@ -557,6 +703,7 @@ export function Canvas() {
       onDoubleClick={onDoubleClick}
       onContextMenu={(e) => e.preventDefault()}
       onDragOver={onDragOver}
+      onDragLeave={onDragLeave}
       onDrop={onDrop}
       tabIndex={0}
       aria-label="Circuit canvas"
@@ -588,9 +735,24 @@ export function Canvas() {
               <rect key={p.key} x={p.x - 3} y={p.y - 3} width={6} height={6} rx={1.2} fill="rgba(34,197,94,.35)" stroke="#16a34a" strokeWidth={1.1} />
             ))}
             {tipPin && <rect x={tipPin.x - 3.2} y={tipPin.y - 3.2} width={6.4} height={6.4} fill="#e5262b" stroke="#fff" strokeWidth={0.9} />}
-            {pendingPath && <path d={pendingPath} fill="none" stroke="#0645C8" strokeWidth={2.4} strokeDasharray="6 5" strokeLinecap="round" className="ih-marching" />}
-            {pending?.points.map((p, i) => (
-              <circle key={i} cx={p.x} cy={p.y} r={2.6} fill="#fff" stroke="#0645C8" strokeWidth={1.2} />
+            {align?.gx != null && <line x1={align.gx} y1={-1e5} x2={align.gx} y2={1e5} stroke="#4aa3f0" strokeWidth={1} vectorEffect="non-scaling-stroke" />}
+            {align?.gy != null && <line x1={-1e5} y1={align.gy} x2={1e5} y2={align.gy} stroke="#4aa3f0" strokeWidth={1} vectorEffect="non-scaling-stroke" />}
+            {pendingPath && (
+              <>
+                <path d={pendingPath} fill="none" stroke={WIRE_DARK[previewColor]} strokeWidth={3.9} strokeLinecap="round" strokeLinejoin="round" />
+                <path d={pendingPath} fill="none" stroke={WIRE_HEX[previewColor]} strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round" />
+              </>
+            )}
+            {pendingEnd && !hover && (
+              <g stroke="#f5b400" strokeWidth={1.3} strokeLinecap="round" vectorEffect="non-scaling-stroke">
+                <path d={`M${pendingEnd.x - 5} ${pendingEnd.y}H${pendingEnd.x - 2}M${pendingEnd.x + 2} ${pendingEnd.y}H${pendingEnd.x + 5}M${pendingEnd.x} ${pendingEnd.y - 5}V${pendingEnd.y - 2}M${pendingEnd.x} ${pendingEnd.y + 2}V${pendingEnd.y + 5}`} />
+              </g>
+            )}
+            {holePts?.mates.map((p) => (
+              <circle key={p.key} cx={p.x} cy={p.y} r={3.1} fill="rgba(34,197,94,.12)" stroke="#22c55e" strokeWidth={1.1} />
+            ))}
+            {holePts?.main.map((p) => (
+              <circle key={p.key} cx={p.x} cy={p.y} r={3.4} fill="rgba(34,197,94,.3)" stroke="#16a34a" strokeWidth={1.6} />
             ))}
             {marquee && (() => {
               const r = normRect(marquee.a, marquee.b);
@@ -602,8 +764,24 @@ export function Canvas() {
 
       {tipPin && <PinTooltip pin={tipPin} view={view} />}
 
+      <button
+        type="button"
+        onPointerDown={(e) => e.stopPropagation()}
+        onClick={fitToScreen}
+        data-tip={t('tool.fit')}
+        data-tip-side="bottom"
+        aria-label={t('tool.fit')}
+        className="absolute left-3 top-3 z-10 inline-flex h-8 w-8 items-center justify-center rounded-full border border-line bg-panel/90 text-muted shadow-sm backdrop-blur transition-colors hover:bg-hover hover:text-fg"
+        data-testid="canvas-fit"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3" />
+        </svg>
+      </button>
+      {!dragging && !pending && <QuickInspector />}
+
       {pending && (
-        <div className="pointer-events-none absolute left-1/2 top-3 -translate-x-1/2 rounded-full bg-navy/90 px-3.5 py-1.5 text-xs font-medium text-white shadow-lg" data-testid="wire-banner">
+        <div className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-[#2b3445]/85 px-3 py-1 text-[11px] font-medium text-white shadow-sm" data-testid="wire-banner">
           {t('wire.drawing')}
         </div>
       )}

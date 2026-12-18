@@ -1,17 +1,17 @@
 import { useEditor, useEditorExcept } from '../stores/editorStore';
 import { useT } from '../i18n';
+import type { ReactNode } from 'react';
 import { Divider, Dropdown, IconButton, cx } from '../components/ui';
 import {
   Check,
   ChevronDown,
   Copy,
+  Ellipsis,
   Grid3x3,
-  Hand,
   Keyboard,
   LocateFixed,
   Magnet,
   Maximize2,
-  MousePointer2,
   PanelRightClose,
   PanelRightOpen,
   Redo2,
@@ -19,7 +19,6 @@ import {
   RotateCw,
   ShieldCheck,
   SlidersHorizontal,
-  Spline,
   StickyNote,
   Trash2,
   Undo2,
@@ -205,32 +204,31 @@ function ZoomLabel() {
   );
 }
 
+function MenuItem({ icon, label, onClick, active, disabled, testId }: { icon: ReactNode; label: string; onClick: () => void; active?: boolean; disabled?: boolean; testId?: string }) {
+  return (
+    <button
+      type="button"
+      role="menuitemcheckbox"
+      aria-checked={active}
+      disabled={disabled}
+      onClick={onClick}
+      data-testid={testId}
+      className="flex w-full items-center gap-3 rounded-lg px-2.5 py-2 text-left text-sm hover:bg-hover disabled:pointer-events-none disabled:opacity-40"
+    >
+      <span className="text-muted">{icon}</span>
+      <span className="flex-1">{label}</span>
+      {active && <Check size={15} className="text-brand dark:text-accent" />}
+    </button>
+  );
+}
+
 export function Toolbar({ onCheck, onShortcuts, findings }: { onCheck: () => void; onShortcuts: () => void; findings: number }) {
   const t = useT();
   const st = useEditorExcept('view', 'project', 'revision', 'saveState');
   const hasSel = st.selection.length > 0;
   const hasComp = st.selection.some((s) => s.kind === 'comp');
   return (
-    <div className="flex h-12 shrink-0 items-center gap-0.5 overflow-x-auto border-b border-line bg-panel px-2 thin-scroll" role="toolbar" aria-label="Editor tools">
-      <IconButton label={t('tool.select')} active={st.tool === 'select'} onClick={() => st.setTool('select')} testId="tool-select">
-        <MousePointer2 size={18} />
-      </IconButton>
-      <IconButton label={t('tool.pan')} active={st.tool === 'pan'} onClick={() => st.setTool('pan')} testId="tool-pan">
-        <Hand size={18} />
-      </IconButton>
-      <IconButton label={t('tool.wire')} active={st.tool === 'wire'} onClick={() => st.setTool(st.tool === 'wire' ? 'select' : 'wire')} testId="tool-wire">
-        <Spline size={18} />
-      </IconButton>
-      <Divider />
-      <WireColorMenu />
-      <WireStyleMenu />
-      <Divider />
-      <IconButton label={t('tool.rotateLeft')} disabled={!hasComp} onClick={() => st.rotateSelection(-1)} testId="tool-rotl">
-        <RotateCcw size={18} />
-      </IconButton>
-      <IconButton label={t('tool.rotateRight')} disabled={!hasComp} onClick={() => st.rotateSelection(1)} testId="tool-rotr">
-        <RotateCw size={18} />
-      </IconButton>
+    <div className="flex h-12 shrink-0 items-center gap-0.5 border-b border-line bg-panel px-2" role="toolbar" aria-label="Editor tools">
       <IconButton label={t('tool.duplicate')} disabled={!hasSel} onClick={() => st.duplicateSelection()} testId="tool-dup">
         <Copy size={18} />
       </IconButton>
@@ -248,10 +246,21 @@ export function Toolbar({ onCheck, onShortcuts, findings }: { onCheck: () => voi
       <IconButton label={t('tool.note')} onClick={() => st.addNote(viewCenterWorld())} testId="tool-note">
         <StickyNote size={18} />
       </IconButton>
-      <IconButton label={t('props.title')} active={st.propsOpen && hasSel} disabled={!hasSel} onClick={() => st.setPropsOpen(!st.propsOpen)} testId="tool-props">
-        <SlidersHorizontal size={18} />
+      <Divider />
+      <WireColorMenu />
+      <WireStyleMenu />
+      <Divider />
+      <IconButton label={t('tool.rotateRight')} disabled={!hasComp} onClick={() => st.rotateSelection(1)} testId="tool-rotr">
+        <RotateCw size={18} />
       </IconButton>
       <div className="ml-auto flex items-center gap-0.5 pl-2">
+        <IconButton label={t('tool.check')} onClick={onCheck} testId="tool-check">
+          <span className="relative">
+            <ShieldCheck size={18} />
+            {findings > 0 && <span className="absolute -right-2 -top-1.5 min-w-4 rounded-full bg-[#f04438] px-1 text-[10px] font-bold leading-4 text-white">{findings}</span>}
+          </span>
+        </IconButton>
+        <Divider />
         <IconButton label={t('tool.zoomOut')} onClick={() => zoomBy(1 / 1.25)} testId="zoom-out">
           <ZoomOut size={18} />
         </IconButton>
@@ -262,25 +271,29 @@ export function Toolbar({ onCheck, onShortcuts, findings }: { onCheck: () => voi
         <IconButton label={t('tool.fit')} onClick={fitToScreen} testId="zoom-fit">
           <Maximize2 size={18} />
         </IconButton>
-        <IconButton label={t('tool.reset')} onClick={resetView}>
-          <LocateFixed size={18} />
-        </IconButton>
         <Divider />
-        <IconButton label={t('tool.grid')} active={st.showGrid} onClick={st.toggleGrid}>
-          <Grid3x3 size={18} />
-        </IconButton>
-        <IconButton label={t('tool.snap')} active={st.snapGrid} onClick={st.toggleSnap}>
-          <Magnet size={18} />
-        </IconButton>
-        <IconButton label={t('tool.check')} onClick={onCheck} testId="tool-check">
-          <span className="relative">
-            <ShieldCheck size={18} />
-            {findings > 0 && <span className="absolute -right-2 -top-1.5 min-w-4 rounded-full bg-[#f04438] px-1 text-[10px] font-bold leading-4 text-white">{findings}</span>}
-          </span>
-        </IconButton>
-        <IconButton label={t('tool.shortcuts')} onClick={onShortcuts}>
-          <Keyboard size={18} />
-        </IconButton>
+        <Dropdown
+          label={t('tool.more')}
+          testId="tool-more"
+          trigger={(open) => (
+            <span className={cx('inline-flex h-9 w-9 items-center justify-center rounded-lg transition-colors', open ? 'bg-hover' : 'hover:bg-hover')} data-tip={t('tool.more')}>
+              <Ellipsis size={18} />
+            </span>
+          )}
+        >
+          {(close) => (
+            <div className="w-60" data-testid="tool-more-menu">
+              <MenuItem icon={<RotateCcw size={16} />} label={t('tool.rotateLeft')} disabled={!hasComp} onClick={() => (st.rotateSelection(-1), close())} />
+              <MenuItem icon={<SlidersHorizontal size={16} />} label={t('props.title')} active={st.propsOpen && hasSel} disabled={!hasSel} onClick={() => (st.setPropsOpen(!st.propsOpen), close())} testId="tool-props" />
+              <div className="my-1 h-px bg-line" />
+              <MenuItem icon={<Grid3x3 size={16} />} label={t('tool.grid')} active={st.showGrid} onClick={() => (st.toggleGrid(), close())} testId="tool-grid" />
+              <MenuItem icon={<Magnet size={16} />} label={t('tool.snap')} active={st.snapGrid} onClick={() => (st.toggleSnap(), close())} />
+              <MenuItem icon={<LocateFixed size={16} />} label={t('tool.reset')} onClick={() => (resetView(), close())} />
+              <div className="my-1 h-px bg-line" />
+              <MenuItem icon={<Keyboard size={16} />} label={t('tool.shortcuts')} onClick={() => (onShortcuts(), close())} />
+            </div>
+          )}
+        </Dropdown>
         <IconButton label={st.sidebarOpen ? t('panel.collapse') : t('panel.expand')} onClick={() => st.setSidebar(!st.sidebarOpen)} tipSide="left" testId="toggle-sidebar">
           {st.sidebarOpen ? <PanelRightClose size={18} /> : <PanelRightOpen size={18} />}
         </IconButton>

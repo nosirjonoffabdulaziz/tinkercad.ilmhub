@@ -29,7 +29,7 @@ None of the stand-ins are part of the delivered source code.
 | Production bundle (esbuild + Tailwind) | ✅ built, 0 warnings (JS 517 kB minified, CSS 48 kB) |
 | TypeScript `strict` (all of `src/` and `tests/unit/`) | ✅ 0 errors (with React type stand-ins — see below) |
 | Unit tests (5 files) | ✅ **44 passed, 0 failed** |
-| End-to-end tests in Chrome (desktop 1440×900 + mobile 390×844 touch) | ✅ **12 passed, 0 failed** |
+| End-to-end tests in Chrome (desktop 1440×900 + mobile 390×844 touch) | ✅ **13 passed, 0 failed** |
 | Page errors / console errors in screenshot runs | ✅ none |
 
 ### Unit tests cover
@@ -51,6 +51,7 @@ None of the stand-ins are part of the delivered source code.
 ### End-to-end tests cover
 1. all 43 library items (33 kit numbers) listed; every component can be added;
 2. wire colour menu: 12 colours + Auto, recolours the selected wire;
+2c. LED legs snap into breadboard holes while dragging; parts plugged into a breadboard move with it;
 2a. a new part is fully visible; dragging the empty canvas pans; properties open only on double-click;
 2b. pin-to-pin wire with a bend point; stays attached after drag and keyboard rotation; rendered wire end
    coincides with the rotated pin (< 1 px);
@@ -70,7 +71,7 @@ npm install            # creates package-lock.json — commit it
 npm run typecheck      # with the real @types/react
 npm test               # with real Vitest
 npx playwright install chromium
-npm run test:e2e       # builds with Vite, serves on :4173, runs the same 12 tests
+npm run test:e2e       # builds with Vite, serves on :4173, runs the same 13 tests
 ```
 
 Not tested yet: Firefox and Safari engines, real iOS/Android devices (touch behaviour was tested with

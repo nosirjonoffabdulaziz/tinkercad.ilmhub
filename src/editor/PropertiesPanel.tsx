@@ -10,7 +10,7 @@ import { Button, Field, cx, inputCls } from '../components/ui';
 import { ColorSwatches } from './Toolbar';
 import { ChevronDown, Copy, Info, RotateCcw, RotateCw, Trash2, TriangleAlert } from '../components/icons';
 
-function PropControl({ def, value, onChange }: { def: PropDef; value: unknown; onChange: (v: string | number | boolean) => void }) {
+export function PropControl({ def, value, onChange }: { def: PropDef; value: unknown; onChange: (v: string | number | boolean) => void }) {
   const t = useT();
   const [draft, setDraft] = useState(String(value ?? ''));
   useEffect(() => setDraft(String(value ?? '')), [value]);

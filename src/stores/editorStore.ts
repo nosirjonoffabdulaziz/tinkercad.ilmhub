@@ -147,7 +147,7 @@ export const useEditor = create<EditorState>()((set, get) => {
     txOpen: false,
     revision: 0,
     saveState: 'saved',
-    showGrid: true,
+    showGrid: false,
     snapGrid: true,
     sidebarOpen: true,
     propsOpen: false,

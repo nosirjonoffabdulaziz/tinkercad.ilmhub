@@ -105,10 +105,16 @@ const CFG: Record<string, Cfg> = {
   arduino_uno_r3: {
     vector: (p) => p.board === 'dip',
     picture: (spec, p, f, orig) => (p.board === 'dip' ? `<g transform="translate(6 0)">${orig(p)}</g>` : photoImage(spec, f)),
+    // the SMD / CH340 board has a second 5 V pin where the classic UNO has IOREF
+    overlay: (_spec, p) =>
+      p.board === 'dip'
+        ? ''
+        : '<rect x="152.6" y="176.6" width="7.2" height="13.6" fill="#0f3b7c"/>' +
+          '<text x="157.9" y="183.4" font-family="Inter,Arial,Helvetica,sans-serif" font-size="4.3" font-weight="700" fill="#ffffff" text-anchor="middle" transform="rotate(-90 157.9 183.4)">5V</text>',
     pins: (pins, p) =>
       p.board === 'dip'
         ? pins.map((q) => (q.id === 'USB' ? { ...q, x: 14, y: 58 } : q.id === 'DC_POS' ? { ...q, x: 16, y: 162 } : q.id === 'DC_NEG' ? { ...q, x: 16, y: 176 } : q))
-        : pins,
+        : pins.map((q) => (q.id === 'IOREF' ? { ...q, label: '5V', kind: 'power_out' as const, voltage: 5, tags: ['second 5 V pin (SMD / CH340 board)'] } : q)),
   },
   battery_9v_connector: { legacy: (p) => p.end === 'leads' },
   lcd1602_i2c: {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ALL_DEFS, LIBRARY, defaultProps, getDef } from '../../src/library/registry';
+import { ALL_DEFS, LIBRARY, defaultProps, getDef, pinsOf } from '../../src/library/registry';
 import { BB_COLS, breadboardNets, breadboardPins } from '../../src/library/breadboard';
 import { resolvePins } from '../../src/utils/geometry';
 
@@ -53,8 +53,10 @@ const labels = (type: string, props: Record<string, string> = {}) => {
 describe('verified pin maps', () => {
   it('Arduino UNO R3 exposes every header pin', () => {
     const l = labels('arduino_uno_r3');
-    for (const x of ['D0/RX', 'D1/TX', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7', 'D8', 'D9', 'D10', 'D11', 'D12', 'D13', 'A0', 'A1', 'A2', 'A3', 'A4', 'A5', '3.3V', '5V', 'GND', 'VIN', 'RESET', 'AREF', 'SDA', 'SCL', 'IOREF']) expect(l).toContain(x);
+    for (const x of ['D0/RX', 'D1/TX', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7', 'D8', 'D9', 'D10', 'D11', 'D12', 'D13', 'A0', 'A1', 'A2', 'A3', 'A4', 'A5', '3.3V', '5V', 'GND', 'VIN', 'RESET', 'AREF', 'SDA', 'SCL']) expect(l).toContain(x);
     expect(l.filter((x) => x === 'GND').length).toBe(3);
+    // default SMD board: two 5 V pins (IOREF position); the classic DIP board keeps IOREF
+    expect(l.filter((x) => x === '5V').length).toBe(2);
   });
   it('Arduino D7→D8 header gap is 0.16"', () => {
     const def = getDef('arduino_uno_r3')!;
@@ -118,5 +120,15 @@ describe('MB102 breadboard', () => {
   it('rails are split (25 + 25) or continuous (50)', () => {
     expect(breadboardNets({ rails: 'split' }).filter((n) => n[0].startsWith('TP')).map((n) => n.length)).toEqual([25, 25]);
     expect(breadboardNets({ rails: 'continuous' }).filter((n) => n[0].startsWith('BN')).map((n) => n.length)).toEqual([50]);
+  });
+});
+
+describe('Arduino UNO variants', () => {
+  it('the SMD (CH340) board has a second 5 V pin; the classic board keeps IOREF', () => {
+    const smd = pinsOf('arduino_uno_r3', { board: 'smd' }).find((p) => p.id === 'IOREF')!;
+    const dip = pinsOf('arduino_uno_r3', { board: 'dip' }).find((p) => p.id === 'IOREF')!;
+    expect(smd.label).toBe('5V');
+    expect(smd.kind).toBe('power_out');
+    expect(dip.label).toBe('IOREF');
   });
 });

@@ -1,0 +1,57 @@
+{
+  "id": "LCD1602_I2C",
+  "name": "LCD 1602 · I²C",
+  "index": 10,
+  "image": "10_LCD1602_I2C.png",
+  "width": 3408,
+  "height": 1500,
+  "origin": "top-left",
+  "units": "px",
+  "view": "front",
+  "protocol": "I2C",
+  "display": {
+    "columns": 16,
+    "rows": 2,
+    "x": 660,
+    "y": 476,
+    "width": 2346,
+    "height": 570
+  },
+  "note": "I²C adapteri orqa tomonda. Old ko‘rinishda 4 pin chapda.",
+  "pitchPx": 108,
+  "pitchMm": 2.54,
+  "pins": [
+    {
+      "id": "GND",
+      "number": 1,
+      "x": 39,
+      "y": 540,
+      "role": "ground"
+    },
+    {
+      "id": "VCC",
+      "number": 2,
+      "x": 39,
+      "y": 648,
+      "role": "power"
+    },
+    {
+      "id": "SDA",
+      "number": 3,
+      "x": 39,
+      "y": 756,
+      "role": "io"
+    },
+    {
+      "id": "SCL",
+      "number": 4,
+      "x": 39,
+      "y": 864,
+      "role": "input"
+    }
+  ],
+  "sources": [
+    "https://docs.sunfounder.com/projects/sf-components/en/latest/component_i2c_lcd.html",
+    "https://m.media-amazon.com/images/I/B1RNcd1o6TL.pdf#page=1"
+  ]
+}

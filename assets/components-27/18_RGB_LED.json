@@ -1,0 +1,49 @@
+{
+  "id": "RGB_LED",
+  "name": "RGB LED · 5 mm",
+  "index": 18,
+  "image": "18_RGB_LED.png",
+  "width": 1576,
+  "height": 2728,
+  "origin": "top-left",
+  "units": "px",
+  "view": "front",
+  "variant": "common cathode",
+  "pitchPx": 320,
+  "pitchMm": 1.27,
+  "pins": [
+    {
+      "id": "R",
+      "number": 1,
+      "x": 308,
+      "y": 2352,
+      "role": "anode"
+    },
+    {
+      "id": "COM",
+      "number": 2,
+      "x": 628,
+      "y": 2652,
+      "role": "cathode"
+    },
+    {
+      "id": "G",
+      "number": 3,
+      "x": 948,
+      "y": 2228,
+      "role": "anode"
+    },
+    {
+      "id": "B",
+      "number": 4,
+      "x": 1268,
+      "y": 2080,
+      "role": "anode"
+    }
+  ],
+  "sources": [
+    "https://www.solarbotics.com/product/ubled-rgb",
+    "https://docs.sunfounder.com/projects/sf-components/en/latest/component_rgb_led.html",
+    "https://altronics.cl/uploads/5mm_RGB_led_common_cathode.pdf#page=2"
+  ]
+}

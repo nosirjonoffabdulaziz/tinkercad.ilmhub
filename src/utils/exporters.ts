@@ -106,6 +106,37 @@ export function svgDataUrl(svg: string): string {
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 }
 
+/* Part pictures are referenced as /parts/*.webp. An SVG shown through <img> or exported as a file cannot
+   load outside images, so they are embedded as data URLs first (fetched once, then cached). */
+const PART_HREF = /href="(\/parts\/[^"]+)"/g;
+const partCache = new Map<string, Promise<string>>();
+function partDataUrl(url: string): Promise<string> {
+  let p = partCache.get(url);
+  if (!p) {
+    p = fetch(url)
+      .then((r) => (r.ok ? r.blob() : Promise.reject(new Error(String(r.status)))))
+      .then(
+        (b) =>
+          new Promise<string>((resolve, reject) => {
+            const fr = new FileReader();
+            fr.onload = () => resolve(String(fr.result));
+            fr.onerror = () => reject(fr.error);
+            fr.readAsDataURL(b);
+          }),
+      )
+      .catch(() => url);
+    partCache.set(url, p);
+  }
+  return p;
+}
+
+export async function inlinePartImages(svg: string): Promise<string> {
+  const urls = [...new Set([...svg.matchAll(PART_HREF)].map((m) => m[1]))];
+  if (!urls.length || typeof fetch !== 'function') return svg;
+  const map = new Map(await Promise.all(urls.map(async (u) => [u, await partDataUrl(u)] as const)));
+  return svg.replace(PART_HREF, (_, u: string) => `href="${map.get(u) ?? u}"`);
+}
+
 export function downloadBlob(blob: Blob, filename: string) {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
@@ -130,7 +161,7 @@ export async function svgToPngBlob(svg: string, width: number, height: number, s
     img.onload = () => resolve();
     img.onerror = () => reject(new Error('image load failed'));
   });
-  img.src = svgDataUrl(svg);
+  img.src = svgDataUrl(await inlinePartImages(svg));
   await loaded;
   const canvas = document.createElement('canvas');
   canvas.width = Math.max(1, Math.round(width * s));

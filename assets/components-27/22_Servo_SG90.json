@@ -1,0 +1,50 @@
+{
+  "id": "Servo_SG90",
+  "name": "SG90 · Mikroservo",
+  "index": 22,
+  "image": "22_Servo_SG90.png",
+  "width": 1668,
+  "height": 3030,
+  "origin": "top-left",
+  "units": "px",
+  "view": "front",
+  "controls": [
+    {
+      "id": "horn",
+      "x": 834,
+      "y": 1755,
+      "r": 603
+    }
+  ],
+  "note": "Jigarrang GND, qizil VCC, to‘q sariq PWM.",
+  "pitchMm": 2.54,
+  "pitchPx": 156,
+  "pins": [
+    {
+      "id": "GND",
+      "number": 1,
+      "x": 678,
+      "y": 126,
+      "role": "ground"
+    },
+    {
+      "id": "VCC",
+      "number": 2,
+      "x": 834,
+      "y": 126,
+      "role": "power"
+    },
+    {
+      "id": "PWM",
+      "number": 3,
+      "x": 990,
+      "y": 126,
+      "role": "input"
+    }
+  ],
+  "sources": [
+    "https://www.nznelectronics.co.nz/apps/nzn/doc/sg90-micro-servo-9g/46760462090336#page=2",
+    "https://web.eece.maine.edu/~vweaver/classes/ece271_2022s/ece271_lab8.pdf#page=3",
+    "https://www.mantech.co.za/Datasheets/Products/SMY-SG90.pdf#page=1"
+  ]
+}

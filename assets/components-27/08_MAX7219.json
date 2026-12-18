@@ -1,0 +1,107 @@
+{
+  "id": "MAX7219",
+  "name": "MAX7219 · 8 × 8 LED matritsa",
+  "index": 8,
+  "image": "08_MAX7219.png",
+  "width": 3330,
+  "height": 1824,
+  "origin": "top-left",
+  "units": "px",
+  "view": "front",
+  "protocol": "SPI",
+  "matrix": {
+    "rows": 8,
+    "cols": 8,
+    "firstCenter": [
+      1335,
+      306
+    ],
+    "stepPx": 174
+  },
+  "pitchPx": 144,
+  "pitchMm": 2.54,
+  "pins": [
+    {
+      "id": "VCC",
+      "number": 1,
+      "x": 45,
+      "y": 624,
+      "role": "power",
+      "net": "VCC"
+    },
+    {
+      "id": "GND",
+      "number": 2,
+      "x": 45,
+      "y": 768,
+      "role": "ground",
+      "net": "GND"
+    },
+    {
+      "id": "DIN",
+      "number": 3,
+      "x": 45,
+      "y": 912,
+      "role": "input"
+    },
+    {
+      "id": "CS",
+      "number": 4,
+      "x": 45,
+      "y": 1056,
+      "role": "input",
+      "net": "CS"
+    },
+    {
+      "id": "CLK",
+      "number": 5,
+      "x": 45,
+      "y": 1200,
+      "role": "input",
+      "net": "CLK"
+    },
+    {
+      "id": "VCC2",
+      "number": 6,
+      "x": 3285,
+      "y": 624,
+      "role": "power",
+      "net": "VCC"
+    },
+    {
+      "id": "GND2",
+      "number": 7,
+      "x": 3285,
+      "y": 768,
+      "role": "ground",
+      "net": "GND"
+    },
+    {
+      "id": "DOUT",
+      "number": 8,
+      "x": 3285,
+      "y": 912,
+      "role": "output"
+    },
+    {
+      "id": "CS2",
+      "number": 9,
+      "x": 3285,
+      "y": 1056,
+      "role": "io",
+      "net": "CS"
+    },
+    {
+      "id": "CLK2",
+      "number": 10,
+      "x": 3285,
+      "y": 1200,
+      "role": "io",
+      "net": "CLK"
+    }
+  ],
+  "sources": [
+    "https://timelesslifeskills.org/wp-content/uploads/2022/06/KK-Advanced-Microbit-Instructor-Guide.pdf#page=74",
+    "https://components101.com/sites/default/files/component_datasheet/max7219-8x8-led-matrix-module-datasheet.pdf#page=1"
+  ]
+}

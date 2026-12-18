@@ -1,0 +1,71 @@
+{
+  "id": "Relay_5V",
+  "name": "Rele · 5 V · 1 kanal",
+  "index": 23,
+  "image": "23_Relay_5V.png",
+  "width": 2862,
+  "height": 1296,
+  "origin": "top-left",
+  "units": "px",
+  "view": "front",
+  "normallyClosed": [
+    "COM",
+    "NC"
+  ],
+  "energized": [
+    "COM",
+    "NO"
+  ],
+  "note": "Chizmada yuqoridan pastga NC, COM, NO. Haqiqiy platadagi belgini tekshiring.",
+  "pitchPx": 189,
+  "pitchMm": 2.54,
+  "pins": [
+    {
+      "id": "IN",
+      "number": 1,
+      "x": 2817,
+      "y": 459,
+      "role": "input"
+    },
+    {
+      "id": "GND",
+      "number": 2,
+      "x": 2817,
+      "y": 648,
+      "role": "ground"
+    },
+    {
+      "id": "VCC",
+      "number": 3,
+      "x": 2817,
+      "y": 837,
+      "role": "power"
+    },
+    {
+      "id": "NC",
+      "number": 4,
+      "x": 246,
+      "y": 330,
+      "role": "passive"
+    },
+    {
+      "id": "COM",
+      "number": 5,
+      "x": 246,
+      "y": 648,
+      "role": "passive"
+    },
+    {
+      "id": "NO",
+      "number": 6,
+      "x": 246,
+      "y": 966,
+      "role": "passive"
+    }
+  ],
+  "sources": [
+    "https://sist.sathyabama.ac.in/sist_naac/documents/1.3.4/1923-b.e-eee-batchno-interdis-3.pdf#page=28",
+    "https://uelectronics.com/wp-content/uploads/2022/01/1Ch-relay.pdf#page=3",
+    "https://www.allnet.de/fileadmin/products/images_global/142387_EN.pdf#page=7"
+  ]
+}

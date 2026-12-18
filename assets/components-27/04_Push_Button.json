@@ -1,0 +1,64 @@
+{
+  "id": "Push_Button",
+  "name": "Takt tugmasi · NO",
+  "index": 4,
+  "image": "04_Push_Button.png",
+  "width": 2550,
+  "height": 2360,
+  "origin": "top-left",
+  "units": "px",
+  "view": "top",
+  "normallyOpen": true,
+  "pressedConnects": [
+    "A",
+    "B"
+  ],
+  "controls": [
+    {
+      "id": "press",
+      "x": 1275,
+      "y": 1180,
+      "r": 680
+    }
+  ],
+  "note": "A1 va A2 doim tutash. B1 va B2 ham doim tutash. Tugma bosilganda A va B tutashadi.",
+  "pins": [
+    {
+      "id": "A1",
+      "number": 1,
+      "x": 575,
+      "y": 80,
+      "role": "passive",
+      "net": "A"
+    },
+    {
+      "id": "A2",
+      "number": 2,
+      "x": 575,
+      "y": 2280,
+      "role": "passive",
+      "net": "A"
+    },
+    {
+      "id": "B1",
+      "number": 3,
+      "x": 1975,
+      "y": 80,
+      "role": "passive",
+      "net": "B"
+    },
+    {
+      "id": "B2",
+      "number": 4,
+      "x": 1975,
+      "y": 2280,
+      "role": "passive",
+      "net": "B"
+    }
+  ],
+  "sources": [
+    "https://docs.wokwi.com/parts/wokwi-pushbutton",
+    "https://cnap.cnipbotics.com/docs/parts/push-button",
+    "https://www.mouser.com/pdfDocs/TactileSwitches101_CUIDevices.pdf#page=5"
+  ]
+}

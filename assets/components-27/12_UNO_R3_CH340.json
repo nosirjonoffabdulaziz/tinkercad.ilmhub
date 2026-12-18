@@ -1,0 +1,377 @@
+{
+  "id": "UNO_R3_CH340",
+  "name": "Arduino UNO R3 · CH340",
+  "index": 12,
+  "image": "12_UNO_R3_CH340.png",
+  "width": 3690,
+  "height": 2640,
+  "origin": "top-left",
+  "units": "px",
+  "view": "top",
+  "pitchPx": 120,
+  "pitchMm": 2.54,
+  "variant": "ATmega328P SMD / CH340G",
+  "pwm": [
+    3,
+    5,
+    6,
+    9,
+    10,
+    11
+  ],
+  "controls": [
+    {
+      "id": "reset",
+      "x": 642,
+      "y": 309,
+      "r": 90
+    }
+  ],
+  "note": "R3 tashqi qatorlari va ICSP. USB va DC ulagichlari alohida portlar sifatida berilgan.",
+  "ports": [
+    {
+      "id": "USB-B",
+      "x": 114,
+      "y": 870
+    },
+    {
+      "id": "DC",
+      "x": 279,
+      "y": 2124,
+      "type": "barrel",
+      "center": "VIN",
+      "sleeve": "GND"
+    }
+  ],
+  "pins": [
+    {
+      "id": "SCL",
+      "number": 1,
+      "x": 1278,
+      "y": 180,
+      "role": "io",
+      "net": "A5",
+      "label": "SCL"
+    },
+    {
+      "id": "SDA",
+      "number": 2,
+      "x": 1398,
+      "y": 180,
+      "role": "io",
+      "net": "A4",
+      "label": "SDA"
+    },
+    {
+      "id": "AREF",
+      "number": 3,
+      "x": 1518,
+      "y": 180,
+      "role": "reference",
+      "net": "AREF"
+    },
+    {
+      "id": "GND",
+      "number": 4,
+      "x": 1638,
+      "y": 180,
+      "role": "ground",
+      "net": "GND"
+    },
+    {
+      "id": "D13",
+      "number": 5,
+      "x": 1758,
+      "y": 180,
+      "role": "io",
+      "net": "D13",
+      "label": "13"
+    },
+    {
+      "id": "D12",
+      "number": 6,
+      "x": 1878,
+      "y": 180,
+      "role": "io",
+      "net": "D12",
+      "label": "12"
+    },
+    {
+      "id": "D11",
+      "number": 7,
+      "x": 1998,
+      "y": 180,
+      "role": "io",
+      "net": "D11",
+      "label": "~11"
+    },
+    {
+      "id": "D10",
+      "number": 8,
+      "x": 2118,
+      "y": 180,
+      "role": "io",
+      "net": "D10",
+      "label": "~10"
+    },
+    {
+      "id": "D9",
+      "number": 9,
+      "x": 2238,
+      "y": 180,
+      "role": "io",
+      "net": "D9",
+      "label": "~9"
+    },
+    {
+      "id": "D8",
+      "number": 10,
+      "x": 2358,
+      "y": 180,
+      "role": "io",
+      "net": "D8",
+      "label": "8"
+    },
+    {
+      "id": "D7",
+      "number": 11,
+      "x": 2550,
+      "y": 180,
+      "role": "io",
+      "net": "D7",
+      "label": "7"
+    },
+    {
+      "id": "D6",
+      "number": 12,
+      "x": 2670,
+      "y": 180,
+      "role": "io",
+      "net": "D6",
+      "label": "~6"
+    },
+    {
+      "id": "D5",
+      "number": 13,
+      "x": 2790,
+      "y": 180,
+      "role": "io",
+      "net": "D5",
+      "label": "~5"
+    },
+    {
+      "id": "D4",
+      "number": 14,
+      "x": 2910,
+      "y": 180,
+      "role": "io",
+      "net": "D4",
+      "label": "4"
+    },
+    {
+      "id": "D3",
+      "number": 15,
+      "x": 3030,
+      "y": 180,
+      "role": "io",
+      "net": "D3",
+      "label": "~3"
+    },
+    {
+      "id": "D2",
+      "number": 16,
+      "x": 3150,
+      "y": 180,
+      "role": "io",
+      "net": "D2",
+      "label": "2"
+    },
+    {
+      "id": "D1",
+      "number": 17,
+      "x": 3270,
+      "y": 180,
+      "role": "io",
+      "net": "D1",
+      "label": "TX 1"
+    },
+    {
+      "id": "D0",
+      "number": 18,
+      "x": 3390,
+      "y": 180,
+      "role": "io",
+      "net": "D0",
+      "label": "RX 0"
+    },
+    {
+      "id": "NC",
+      "number": 19,
+      "x": 1710,
+      "y": 2460,
+      "role": "nc",
+      "net": "NC"
+    },
+    {
+      "id": "IOREF",
+      "number": 20,
+      "x": 1830,
+      "y": 2460,
+      "role": "power",
+      "net": "5V",
+      "label": "IOREF"
+    },
+    {
+      "id": "RESET",
+      "number": 21,
+      "x": 1950,
+      "y": 2460,
+      "role": "input",
+      "net": "RESET"
+    },
+    {
+      "id": "3V3",
+      "number": 22,
+      "x": 2070,
+      "y": 2460,
+      "role": "power",
+      "net": "3V3",
+      "label": "3.3V"
+    },
+    {
+      "id": "5V",
+      "number": 23,
+      "x": 2190,
+      "y": 2460,
+      "role": "power",
+      "net": "5V"
+    },
+    {
+      "id": "GND1",
+      "number": 24,
+      "x": 2310,
+      "y": 2460,
+      "role": "ground",
+      "net": "GND",
+      "label": "GND"
+    },
+    {
+      "id": "GND2",
+      "number": 25,
+      "x": 2430,
+      "y": 2460,
+      "role": "ground",
+      "net": "GND",
+      "label": "GND"
+    },
+    {
+      "id": "VIN",
+      "number": 26,
+      "x": 2550,
+      "y": 2460,
+      "role": "power",
+      "net": "VIN"
+    },
+    {
+      "id": "A0",
+      "number": 27,
+      "x": 2790,
+      "y": 2460,
+      "role": "io",
+      "net": "A0"
+    },
+    {
+      "id": "A1",
+      "number": 28,
+      "x": 2910,
+      "y": 2460,
+      "role": "io",
+      "net": "A1"
+    },
+    {
+      "id": "A2",
+      "number": 29,
+      "x": 3030,
+      "y": 2460,
+      "role": "io",
+      "net": "A2"
+    },
+    {
+      "id": "A3",
+      "number": 30,
+      "x": 3150,
+      "y": 2460,
+      "role": "io",
+      "net": "A3"
+    },
+    {
+      "id": "A4",
+      "number": 31,
+      "x": 3270,
+      "y": 2460,
+      "role": "io",
+      "net": "A4"
+    },
+    {
+      "id": "A5",
+      "number": 32,
+      "x": 3390,
+      "y": 2460,
+      "role": "io",
+      "net": "A5"
+    },
+    {
+      "id": "ICSP_MISO",
+      "number": 33,
+      "x": 3420,
+      "y": 1230,
+      "role": "io",
+      "net": "D12"
+    },
+    {
+      "id": "ICSP_5V",
+      "number": 34,
+      "x": 3540,
+      "y": 1230,
+      "role": "power",
+      "net": "5V"
+    },
+    {
+      "id": "ICSP_SCK",
+      "number": 35,
+      "x": 3420,
+      "y": 1350,
+      "role": "io",
+      "net": "D13"
+    },
+    {
+      "id": "ICSP_MOSI",
+      "number": 36,
+      "x": 3540,
+      "y": 1350,
+      "role": "io",
+      "net": "D11"
+    },
+    {
+      "id": "ICSP_RESET",
+      "number": 37,
+      "x": 3420,
+      "y": 1470,
+      "role": "input",
+      "net": "RESET"
+    },
+    {
+      "id": "ICSP_GND",
+      "number": 38,
+      "x": 3540,
+      "y": 1470,
+      "role": "ground",
+      "net": "GND"
+    }
+  ],
+  "sources": [
+    "https://docs.arduino.cc/static/c57a658e0f7afad334f6f73e82dfd83d/A000066-full-pinout.pdf#page=1",
+    "https://content.arduino.cc/assets/A000066-full-pinout.pdf#page=1",
+    "https://www.phippselectronics.com/wp-content/uploads/2025/05/Arduino_UNO_labels_Phipps-1.pdf#page=1"
+  ]
+}

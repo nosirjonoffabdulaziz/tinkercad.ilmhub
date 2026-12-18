@@ -1,0 +1,172 @@
+{
+  "id": "KY-022_IR",
+  "name": "KY-022 · IR pult va qabul qilgich",
+  "index": 13,
+  "image": "13_KY-022_IR.png",
+  "width": 2370,
+  "height": 2292,
+  "origin": "top-left",
+  "units": "px",
+  "view": "front",
+  "controls": [
+    {
+      "id": "1",
+      "x": 300,
+      "y": 300,
+      "r": 123
+    },
+    {
+      "id": "2",
+      "x": 660,
+      "y": 300,
+      "r": 123
+    },
+    {
+      "id": "3",
+      "x": 1020,
+      "y": 300,
+      "r": 123
+    },
+    {
+      "id": "4",
+      "x": 300,
+      "y": 588,
+      "r": 123
+    },
+    {
+      "id": "5",
+      "x": 660,
+      "y": 588,
+      "r": 123
+    },
+    {
+      "id": "6",
+      "x": 1020,
+      "y": 588,
+      "r": 123
+    },
+    {
+      "id": "7",
+      "x": 300,
+      "y": 876,
+      "r": 123
+    },
+    {
+      "id": "8",
+      "x": 660,
+      "y": 876,
+      "r": 123
+    },
+    {
+      "id": "9",
+      "x": 1020,
+      "y": 876,
+      "r": 123
+    },
+    {
+      "id": "*",
+      "x": 300,
+      "y": 1164,
+      "r": 123
+    },
+    {
+      "id": "0",
+      "x": 660,
+      "y": 1164,
+      "r": 123
+    },
+    {
+      "id": "#",
+      "x": 1020,
+      "y": 1164,
+      "r": 123
+    },
+    {
+      "id": "▲",
+      "x": 660,
+      "y": 1452,
+      "r": 123
+    },
+    {
+      "id": "◀",
+      "x": 300,
+      "y": 1740,
+      "r": 123
+    },
+    {
+      "id": "OK",
+      "x": 660,
+      "y": 1740,
+      "r": 123
+    },
+    {
+      "id": "▶",
+      "x": 1020,
+      "y": 1740,
+      "r": 123
+    },
+    {
+      "id": "▼",
+      "x": 660,
+      "y": 2028,
+      "r": 123
+    }
+  ],
+  "note": "Pult tugmalari controls ichida. Sim ulanadigan uchta pin qabul qilgichda.",
+  "pitchPx": 216,
+  "pitchMm": 2.54,
+  "parts": [
+    {
+      "id": "remote",
+      "box": [
+        0,
+        0,
+        1332,
+        2292
+      ],
+      "pins": []
+    },
+    {
+      "id": "receiver",
+      "box": [
+        1332,
+        330,
+        1038,
+        1620
+      ],
+      "pins": [
+        "OUT",
+        "VCC",
+        "GND"
+      ]
+    }
+  ],
+  "pins": [
+    {
+      "id": "OUT",
+      "number": 1,
+      "x": 1656,
+      "y": 1905,
+      "role": "output"
+    },
+    {
+      "id": "VCC",
+      "number": 2,
+      "x": 1872,
+      "y": 1905,
+      "role": "power"
+    },
+    {
+      "id": "GND",
+      "number": 3,
+      "x": 2088,
+      "y": 1905,
+      "role": "ground"
+    }
+  ],
+  "sources": [
+    "https://fci.stafpu.bu.edu.eg/Computer%20Science/5869/crs-18472/Files/05%20Remote%20Car%20Prototype.pdf#page=43",
+    "https://wiki.elegoo.com/en/oshw-getting-started-%26-kits/irreceive",
+    "https://uelectronics.com/wp-content/uploads/2018/11/KY-022.pdf#page=2"
+  ]
+}

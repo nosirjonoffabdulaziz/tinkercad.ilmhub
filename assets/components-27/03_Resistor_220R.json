@@ -1,0 +1,39 @@
+{
+  "id": "Resistor_220R",
+  "name": "Rezistor · 220 Ω ±5%",
+  "index": 3,
+  "image": "03_Resistor_220R.png",
+  "width": 2640,
+  "height": 564,
+  "origin": "top-left",
+  "units": "px",
+  "view": "front",
+  "resistanceOhm": 220,
+  "tolerancePercent": 5,
+  "bands": [
+    "red",
+    "red",
+    "brown",
+    "gold"
+  ],
+  "pins": [
+    {
+      "id": "1",
+      "number": 1,
+      "x": 42,
+      "y": 282,
+      "role": "passive"
+    },
+    {
+      "id": "2",
+      "number": 2,
+      "x": 2598,
+      "y": 282,
+      "role": "passive"
+    }
+  ],
+  "sources": [
+    "https://resistorcolorcodes.com/220",
+    "https://www.resistorcolor.com/blog/220-ohm-resistor-color-code"
+  ]
+}

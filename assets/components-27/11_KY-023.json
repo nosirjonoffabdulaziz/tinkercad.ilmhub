@@ -1,0 +1,68 @@
+{
+  "id": "KY-023",
+  "name": "KY-023 · Joystik",
+  "index": 11,
+  "image": "11_KY-023.png",
+  "width": 3048,
+  "height": 2280,
+  "origin": "top-left",
+  "units": "px",
+  "view": "front",
+  "controls": [
+    {
+      "id": "stick",
+      "x": 1312,
+      "y": 1140,
+      "r": 744,
+      "axes": [
+        "VRx",
+        "VRy"
+      ],
+      "press": "SW"
+    }
+  ],
+  "pitchPx": 220,
+  "pitchMm": 2.54,
+  "pins": [
+    {
+      "id": "SW",
+      "number": 1,
+      "x": 2996,
+      "y": 700,
+      "role": "output"
+    },
+    {
+      "id": "VRy",
+      "number": 2,
+      "x": 2996,
+      "y": 920,
+      "role": "analog-output"
+    },
+    {
+      "id": "VRx",
+      "number": 3,
+      "x": 2996,
+      "y": 1140,
+      "role": "analog-output"
+    },
+    {
+      "id": "VCC",
+      "number": 4,
+      "x": 2996,
+      "y": 1360,
+      "role": "power"
+    },
+    {
+      "id": "GND",
+      "number": 5,
+      "x": 2996,
+      "y": 1580,
+      "role": "ground"
+    }
+  ],
+  "sources": [
+    "https://mschoeffler.com/2017/01/06/how-to-use-an-analog-joystick-ky-023-with-an-arduino-uno/",
+    "https://atrinelec.com/download/datasheet/joystick_module%28Atrinelec.com%29.pdf#page=3",
+    "https://www.joy-it.net/files/files/Produkte/COM-KY023JM/COM-KY023JM_Manual_2024-05-07.pdf#page=2"
+  ]
+}

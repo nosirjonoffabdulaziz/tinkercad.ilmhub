@@ -1,0 +1,43 @@
+{
+  "id": "DHT11",
+  "name": "DHT11 · 3 pin",
+  "index": 25,
+  "image": "25_DHT11.png",
+  "width": 2364,
+  "height": 1362,
+  "origin": "top-left",
+  "units": "px",
+  "view": "front",
+  "protocol": "DHT11",
+  "variant": "DOUT / GND / VCC",
+  "pitchPx": 198,
+  "pitchMm": 2.54,
+  "pins": [
+    {
+      "id": "DOUT",
+      "number": 1,
+      "x": 2319,
+      "y": 480,
+      "role": "io"
+    },
+    {
+      "id": "GND",
+      "number": 2,
+      "x": 2319,
+      "y": 678,
+      "role": "ground"
+    },
+    {
+      "id": "VCC",
+      "number": 3,
+      "x": 2319,
+      "y": 876,
+      "role": "power"
+    }
+  ],
+  "sources": [
+    "https://www.olimex.com/Products/Components/Sensors/Temperature/SNS-DHT11/",
+    "https://docs.sunfounder.com/projects/umsk/en/latest/01_components_basic/19-component_dht11.html",
+    "https://openlab.citytech.cuny.edu/cet4711/dht11/"
+  ]
+}

@@ -39,7 +39,7 @@ test.describe('desktop editor', () => {
   test('all 33 kit entries are listed and every component can be added', async ({ page }) => {
     await freshEditor(page);
     const entries = page.locator('[data-testid^="lib-"]');
-    await expect(entries).toHaveCount(43); // 33 kit numbers incl. variants / sub-components
+    await expect(entries).toHaveCount(42); // 33 kit numbers incl. variants / sub-components
     const kitNumbers = await entries.evaluateAll((els) => [...new Set(els.map((e) => e.getAttribute('data-kit')))].length);
     expect(kitNumbers).toBe(33);
     const ids = await entries.evaluateAll((els) => els.map((e) => e.getAttribute('data-testid') as string));
@@ -62,10 +62,10 @@ test.describe('desktop editor', () => {
     const p1 = (await hooks(page))!;
     const bb = p1.components.find((c) => c.name === 'BB1')!;
     const led = p1.components.find((c) => c.name === 'LED1')!;
-    // anode (local 10, 40) must sit exactly on a hole: columns every 10 from x 20, rows F–J at y 130…170
+    // anode (local 10, 50) must sit exactly on a hole: columns every 10 from x 40, rows j…f / e…a
     const ax = led.x + 10 - bb.x;
-    const ay = led.y + 40 - bb.y;
-    expect((ax - 20) % 10).toBe(0);
+    const ay = led.y + 50 - bb.y;
+    expect((ax - 40) % 10).toBe(0);
     expect([60, 70, 80, 90, 100, 130, 140, 150, 160, 170]).toContain(ay);
     expect(led.x).toBeGreaterThan(led0.x);
 
@@ -171,7 +171,8 @@ test.describe('desktop editor', () => {
     expect(Math.round(v1.y - v0.y)).toBe(-60);
 
     const moved = (await page.locator('[data-hit="comp"]').first().boundingBox())!;
-    await page.mouse.dblclick(moved.x + moved.width / 2, moved.y + 8);
+    // the centre channel of the breadboard has no holes, so a double-click there hits the board itself
+    await page.mouse.dblclick(moved.x + moved.width / 2 + 3, moved.y + moved.height * 0.49);
     await expect(page.getByTestId('props-section')).toBeVisible();
     await page.getByTestId('props-close').click();
     await expect(page.getByTestId('props-section')).toHaveCount(0);
@@ -215,7 +216,7 @@ test.describe('desktop editor', () => {
 
   test('breadboard holes connect inserted parts (template) and hover shows pin info', async ({ page }) => {
     await openTemplate(page, 'led');
-    // LED anode (F16) and resistor pin 1 (H16) share breadboard strip 16 F–J
+    // LED anode (E16) and resistor pin 1 (C16) share breadboard strip 16 A–E
     expect(await connected(page, 'LED1', 'anode', 'R1', '1')).toBe(true);
     expect(await connected(page, 'LED1', 'cathode', 'UNO1', 'GND_T')).toBe(true);
     expect(await connected(page, 'R1', '2', 'UNO1', 'D13')).toBe(true);

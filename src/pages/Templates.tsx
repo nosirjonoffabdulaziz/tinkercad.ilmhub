@@ -2,7 +2,8 @@ import { useMemo } from 'react';
 import { useT } from '../i18n';
 import { TEMPLATES } from '../templates';
 import { getDef } from '../library/registry';
-import { buildCircuitSVG, svgDataUrl } from '../utils/exporters';
+import { buildCircuitSVG } from '../utils/exporters';
+import { useSvgPreview } from '../hooks/useSvgPreview';
 import { newProject } from '../utils/project';
 import { saveProject } from '../stores/projectsRepo';
 import { navigate } from '../hooks/useHashRoute';
@@ -21,7 +22,7 @@ export function Templates() {
           if (!d) continue;
           counts.set(d.i18n, (counts.get(d.i18n) ?? 0) + 1);
         }
-        return { tpl, data, counts, url: svgDataUrl(buildCircuitSVG(data, { padding: 20 }).svg) };
+        return { tpl, data, counts, svg: buildCircuitSVG(data, { padding: 20 }).svg };
       }),
     [],
   );
@@ -41,11 +42,11 @@ export function Templates() {
         <h1 className="text-2xl font-extrabold tracking-tight">{t('templates.title')}</h1>
       </div>
       <ul className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-        {items.map(({ tpl, data, counts, url }, i) => (
+        {items.map(({ tpl, data, counts, svg }, i) => (
           <li key={tpl.id} className="flex flex-col overflow-hidden rounded-xl border border-line bg-panel shadow-sm" data-testid={`tpl-${tpl.id}`}>
             <div className="relative aspect-[16/10] bg-canvas bg-[radial-gradient(var(--grid)_1px,transparent_1px)] [background-size:14px_14px]">
               <span className="absolute left-3 top-3 rounded-full bg-navy px-2 py-0.5 text-xs font-bold text-accent">{String(i + 1).padStart(2, '0')}</span>
-              <img src={url} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-contain p-4" draggable={false} />
+              <Preview svg={svg} />
             </div>
             <div className="flex flex-1 flex-col border-t border-line p-4">
               <h2 className="font-bold">{t(`tpl.${tpl.id}.name`)}</h2>
@@ -73,4 +74,9 @@ export function Templates() {
       </ul>
     </main>
   );
+}
+
+function Preview({ svg }: { svg: string }) {
+  const url = useSvgPreview(svg);
+  return url ? <img src={url} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-contain p-4" draggable={false} /> : null;
 }

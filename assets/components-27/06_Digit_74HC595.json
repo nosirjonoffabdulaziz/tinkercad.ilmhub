@@ -1,0 +1,100 @@
+{
+  "id": "Digit_74HC595",
+  "name": "1 xonali displey · 74HC595",
+  "index": 6,
+  "image": "06_Digit_74HC595.png",
+  "width": 1200,
+  "height": 2400,
+  "origin": "top-left",
+  "units": "px",
+  "view": "front",
+  "variant": "74HC595 cascade, simulator layout",
+  "note": "Rasmda pin belgilari ko‘rinmaydi. Bu simulyator uchun tanlangan tartib. Pastki qator kirish, yuqori qator kaskad chiqishi. Haqiqiy moduldagi yozuvlar bilan solishtiring.",
+  "pitchPx": 192,
+  "pitchMm": 2.54,
+  "pins": [
+    {
+      "id": "VCC",
+      "number": 1,
+      "x": 216,
+      "y": 2349,
+      "role": "power",
+      "net": "VCC"
+    },
+    {
+      "id": "GND",
+      "number": 2,
+      "x": 408,
+      "y": 2349,
+      "role": "ground",
+      "net": "GND"
+    },
+    {
+      "id": "DIN",
+      "number": 3,
+      "x": 600,
+      "y": 2349,
+      "role": "input"
+    },
+    {
+      "id": "SCLK",
+      "number": 4,
+      "x": 792,
+      "y": 2349,
+      "role": "input",
+      "net": "SCLK"
+    },
+    {
+      "id": "RCLK",
+      "number": 5,
+      "x": 984,
+      "y": 2349,
+      "role": "input",
+      "net": "RCLK"
+    },
+    {
+      "id": "VCC2",
+      "number": 6,
+      "x": 216,
+      "y": 51,
+      "role": "power",
+      "net": "VCC"
+    },
+    {
+      "id": "GND2",
+      "number": 7,
+      "x": 408,
+      "y": 51,
+      "role": "ground",
+      "net": "GND"
+    },
+    {
+      "id": "DOUT",
+      "number": 8,
+      "x": 600,
+      "y": 51,
+      "role": "output"
+    },
+    {
+      "id": "SCLK2",
+      "number": 9,
+      "x": 792,
+      "y": 51,
+      "role": "io",
+      "net": "SCLK"
+    },
+    {
+      "id": "RCLK2",
+      "number": 10,
+      "x": 984,
+      "y": 51,
+      "role": "io",
+      "net": "RCLK"
+    }
+  ],
+  "sources": [
+    "https://learn.lonelybinary.com/manuals/seven-segment",
+    "https://www.ti.com/lit/ug/tiduc25/tiduc25.pdf?ts=1796953833716#page=7",
+    "https://download.mikroe.com/documents/add-on-boards/click/big-7-seg-r/big-7-seg-r-click-schematic.pdf"
+  ]
+}

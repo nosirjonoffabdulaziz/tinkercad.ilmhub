@@ -1,0 +1,56 @@
+{
+  "id": "KY-038",
+  "name": "KY-038 · Ovoz sensori",
+  "index": 17,
+  "image": "17_KY-038.png",
+  "width": 2760,
+  "height": 1170,
+  "origin": "top-left",
+  "units": "px",
+  "view": "front",
+  "controls": [
+    {
+      "id": "threshold",
+      "x": 1275,
+      "y": 336,
+      "r": 80
+    }
+  ],
+  "pitchPx": 174,
+  "pitchMm": 2.54,
+  "pins": [
+    {
+      "id": "AO",
+      "number": 1,
+      "x": 45,
+      "y": 324,
+      "role": "analog-output"
+    },
+    {
+      "id": "GND",
+      "number": 2,
+      "x": 45,
+      "y": 498,
+      "role": "ground"
+    },
+    {
+      "id": "VCC",
+      "number": 3,
+      "x": 45,
+      "y": 672,
+      "role": "power"
+    },
+    {
+      "id": "DO",
+      "number": 4,
+      "x": 45,
+      "y": 846,
+      "role": "output"
+    }
+  ],
+  "sources": [
+    "https://d.otto.de/files/145209d9-b645-548a-a8e6-ee8b77f25083.pdf#page=182",
+    "https://arduwiki.com/wiki/Microphone_Sound_Sensor%28KY-038%29",
+    "https://store.createunsw.com.au/microphone-sound-sensor"
+  ]
+}

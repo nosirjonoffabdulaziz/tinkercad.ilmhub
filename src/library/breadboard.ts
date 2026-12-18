@@ -9,23 +9,25 @@ import { path, rect, text } from './art/kit';
  */
 export const BB_COLS = 63;
 export const BB_ROWS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J'] as const;
-export const BB_W = 660;
-export const BB_H = 230;
+export const BB_W = 700;
+export const BB_H = 234;
 
-const colX = (c: number) => 20 + (c - 1) * 10;
-const ROW_Y: Record<string, number> = { A: 60, B: 70, C: 80, D: 90, E: 100, F: 130, G: 140, H: 150, I: 160, J: 170 };
-/** Rail rows: top + (outer, red), top − (inner, blue), bottom + (inner, red), bottom − (outer, blue) */
+/* Geometry of the MB102 picture (assets/components-27/01_MB102.json, 48 px pitch → 10 units):
+   rows j…f on the top half, e…a on the bottom half (as printed on the board), columns 1–63. */
+const colX = (c: number) => 40 + (c - 1) * 10;
+const ROW_Y: Record<string, number> = { J: 60, I: 70, H: 80, G: 90, F: 100, E: 130, D: 140, C: 150, B: 160, A: 170 };
+/** Rail rows as on the picture: top − (outer), top +, bottom −, bottom + (outer) */
 export const RAILS = [
-  { id: 'TP', y: 20, sign: '+', label: '+ (top)' },
-  { id: 'TN', y: 30, sign: '−', label: '− (top)' },
-  { id: 'BP', y: 200, sign: '+', label: '+ (bottom)' },
-  { id: 'BN', y: 210, sign: '−', label: '− (bottom)' },
+  { id: 'TN', y: 15, sign: '−', label: '− (top)' },
+  { id: 'TP', y: 27.5, sign: '+', label: '+ (top)' },
+  { id: 'BN', y: 202.5, sign: '−', label: '− (bottom)' },
+  { id: 'BP', y: 215, sign: '+', label: '+ (bottom)' },
 ] as const;
 
 /** x positions of the 50 rail holes (10 groups of 5 with one-pitch gaps). */
 export const RAIL_X: number[] = (() => {
   const xs: number[] = [];
-  for (let k = 0; k < 59; k++) if (k % 6 !== 5) xs.push(40 + k * 10);
+  for (let k = 0; k < 59; k++) if (k % 6 !== 5) xs.push(60 + k * 10);
   return xs;
 })();
 
@@ -135,7 +137,7 @@ export const breadboardDef: ComponentDef = {
       key: 'rails',
       label: 'prop.rails',
       type: 'select',
-      default: 'split',
+      default: 'continuous',
       options: [
         { value: 'split', label: 'prop.rails.split' },
         { value: 'continuous', label: 'prop.rails.continuous' },

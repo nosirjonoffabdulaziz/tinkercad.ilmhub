@@ -53,7 +53,7 @@ export class CircuitBuilder {
   }
 
   static colX(col: number): number {
-    return 20 + (col - 1) * 10;
+    return 40 + (col - 1) * 10; // MB102 picture: column 1 at x = 40
   }
 
   data(): CircuitData {

@@ -1,0 +1,46 @@
+{
+  "id": "Krona_9V",
+  "name": "9 V Krona · DC ulagich",
+  "index": 24,
+  "image": "24_Krona_9V.png",
+  "width": 3168,
+  "height": 1524,
+  "origin": "top-left",
+  "units": "px",
+  "view": "front",
+  "voltage": 9,
+  "variant": "5.5 × 2.1 mm, center positive",
+  "note": "Qizil sim va markaz musbat, qora sim va tashqi gilza manfiy. Kontaktlar chizmada sim uchlarida.",
+  "ports": [
+    {
+      "id": "DC",
+      "x": 3090,
+      "y": 762,
+      "center": "POS",
+      "sleeve": "NEG"
+    }
+  ],
+  "pins": [
+    {
+      "id": "POS",
+      "number": 1,
+      "x": 1707,
+      "y": 528,
+      "role": "power",
+      "net": "center"
+    },
+    {
+      "id": "NEG",
+      "number": 2,
+      "x": 1707,
+      "y": 996,
+      "role": "ground",
+      "net": "sleeve"
+    }
+  ],
+  "sources": [
+    "https://www.cytron.io/c-robotics-electronics/p-9v-battery-connector-to-dc-jack-arduino",
+    "https://bc-robotics.com/shop/9v-battery-connector-barrel-plug-basic/",
+    "https://www.artekit.eu/products/prototyping/wires/9v-battery-snap-with-5-52-1mm-dc-plug/"
+  ]
+}

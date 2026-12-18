@@ -1,7 +1,7 @@
 import { useEditor } from '../stores/editorStore';
 import { saveProject } from '../stores/projectsRepo';
 import type { TFn } from '../i18n';
-import { buildCircuitSVG, downloadBlob, projectJSON, safeFileName, svgToPngBlob } from '../utils/exporters';
+import { buildCircuitSVG, downloadBlob, inlinePartImages, projectJSON, safeFileName, svgToPngBlob } from '../utils/exporters';
 import { bomHTML, connectionsCSV, connectionsHTML, openPrintable } from './reports';
 import { toast } from '../components/ui';
 
@@ -35,7 +35,7 @@ export async function exportAs(kind: 'png' | 'svg' | 'json' | 'bom' | 'connectio
     }
     if (kind === 'svg') {
       const { svg } = buildCircuitSVG(p, { background: '#ffffff', title: p.name });
-      downloadBlob(new Blob([svg], { type: 'image/svg+xml' }), `${base}.svg`);
+      downloadBlob(new Blob([await inlinePartImages(svg)], { type: 'image/svg+xml' }), `${base}.svg`);
     } else if (kind === 'png') {
       const { svg, width, height } = buildCircuitSVG(p, { background: '#ffffff', title: p.name });
       downloadBlob(await svgToPngBlob(svg, width, height, 2), `${base}.png`);

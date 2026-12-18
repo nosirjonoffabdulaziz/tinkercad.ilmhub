@@ -4,7 +4,8 @@ import { useT, type TFn } from '../i18n';
 import { deleteProject, listProjects, saveProject, storageAvailable } from '../stores/projectsRepo';
 import { newProject } from '../utils/project';
 import { uid } from '../utils/id';
-import { buildCircuitSVG, svgDataUrl } from '../utils/exporters';
+import { buildCircuitSVG } from '../utils/exporters';
+import { useSvgPreview } from '../hooks/useSvgPreview';
 import { ImportError, MAX_IMPORT_BYTES, parseProject } from '../utils/importer';
 import { navigate } from '../hooks/useHashRoute';
 import { Button, Modal, inputCls, toast, cx } from '../components/ui';
@@ -37,10 +38,12 @@ export async function importFromFile(file: File, t: TFn): Promise<Project | null
 }
 
 function Thumb({ p }: { p: Project }) {
-  const url = useMemo(() => (p.components.length || p.notes.length ? svgDataUrl(buildCircuitSVG(p, { padding: 24 }).svg) : ''), [p]);
+  const svg = useMemo(() => (p.components.length || p.notes.length ? buildCircuitSVG(p, { padding: 24 }).svg : ''), [p]);
+  const url = useSvgPreview(svg);
+  const empty = !svg;
   return (
     <div className="relative aspect-[16/10] overflow-hidden rounded-t-xl bg-[radial-gradient(var(--grid)_1px,transparent_1px)] [background-size:14px_14px] bg-canvas">
-      {url ? <img src={url} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-contain p-3" draggable={false} /> : <Cpu className="absolute inset-0 m-auto text-muted/40" size={42} />}
+      {!empty ? url && <img src={url} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-contain p-3" draggable={false} /> : <Cpu className="absolute inset-0 m-auto text-muted/40" size={42} />}
     </div>
   );
 }

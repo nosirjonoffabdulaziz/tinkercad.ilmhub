@@ -49,7 +49,7 @@ None of the stand-ins are part of the delivered source code.
 - all four dictionaries have identical keys; new-alphabet conversion and Cyrillic transliteration.
 
 ### End-to-end tests cover
-1. all 43 library items (33 kit numbers) listed; every component can be added;
+1. all 42 library items (33 kit numbers) listed; every component can be added;
 2. wire colour menu: 12 colours + Auto, recolours the selected wire;
 2c. LED legs snap into breadboard holes while dragging; parts plugged into a breadboard move with it;
 2a. a new part is fully visible; dragging the empty canvas pans; properties open only on double-click;

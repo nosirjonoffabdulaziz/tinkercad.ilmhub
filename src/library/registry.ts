@@ -7,6 +7,7 @@ import { dht11Def, ds3231Def, hcsr04Def, ky022Def, ky038Def, waterDef } from './
 import { irRemoteDef, joystickDef, keypadMembraneDef, keypadPcbDef, rc522Def, rfidCardDef, rfidFobDef } from './parts/input';
 import { batteryDef, relayDef, servoDef, stepperDef, uln2003Def } from './parts/actuators';
 import { resolvePins } from '../utils/geometry';
+import { withPhoto } from './photo';
 
 export const ALL_DEFS: ComponentDef[] = [
   breadboardDef,
@@ -45,7 +46,7 @@ export const ALL_DEFS: ComponentDef[] = [
   keypadPcbDef,
   vs1838bDef,
   usbCableDef,
-];
+].map((d) => withPhoto(d));
 
 const BY_TYPE = new Map(ALL_DEFS.map((d) => [d.type, d]));
 
@@ -113,7 +114,6 @@ export const LIBRARY: LibraryEntry[] = [
   { id: 'arduino', kitNo: 12, category: 'boards', i18n: 'arduino', type: 'arduino_uno_r3' },
   { id: 'ir-remote', kitNo: 13, category: 'input', i18n: 'irRemote', type: 'ir_remote_17key', badge: 'accessory' },
   { id: 'ky022', kitNo: 13, category: 'sensors', i18n: 'ky022', type: 'ky022_ir_receiver' },
-  { id: 'stepper', kitNo: 14, category: 'actuators', i18n: 'stepper', type: 'stepper_28byj48' },
   { id: 'uln2003', kitNo: 14, category: 'actuators', i18n: 'uln2003', type: 'uln2003_driver', badge: 'driver' },
   { id: 'water', kitNo: 15, category: 'sensors', i18n: 'water', type: 'water_level_hw038' },
   { id: 'jumper-mm', kitNo: 16, category: 'wiring', i18n: 'jumperMM', wireKind: 'mm' },

@@ -1,4 +1,4 @@
-import type { CircuitData, Point } from '../types';
+import type { CircuitData, Point, WireColor } from '../types';
 import { CircuitBuilder as B } from './builder';
 
 export interface TemplateDef {
@@ -8,7 +8,8 @@ export interface TemplateDef {
 }
 
 const col = B.colX;
-const ROW: Record<string, number> = { A: 60, B: 70, C: 80, D: 90, E: 100, F: 130, G: 140, H: 150, I: 160, J: 170 };
+/** Breadboard rows as printed on the MB102: j…f on the top half, e…a on the bottom half. */
+const ROW: Record<string, number> = { J: 60, I: 70, H: 80, G: 90, F: 100, E: 130, D: 140, C: 150, B: 160, A: 170 };
 const hole = (r: keyof typeof ROW, c: number): Point => ({ x: col(c), y: ROW[r] });
 /** orthogonal-looking route through a horizontal channel at y */
 const via = (a: Point, b: Point, y: number): Point[] => [
@@ -16,11 +17,22 @@ const via = (a: Point, b: Point, y: number): Point[] => [
   { x: b.x, y },
 ];
 
+/** Wire from a breadboard hole down/up to the nearest hole of a power rail, with square bends. */
+function toRail(b: B, bb: string, id: string, rail: 'BP' | 'BN' | 'TP' | 'TN', color: WireColor, fromRail = false) {
+  const h = b.pin(bb, id);
+  const rid = B.railHole(rail, h.x);
+  const r = b.pin(bb, rid);
+  const midY = rail[0] === 'B' ? 186 : 44; // channel between row a and the lower rails (or row j and the upper rails)
+  const pts = Math.abs(r.x - h.x) < 0.5 ? [] : [{ x: h.x, y: midY }, { x: r.x, y: midY }];
+  if (fromRail) b.wire(bb, rid, bb, id, color, [...pts].reverse());
+  else b.wire(bb, id, bb, rid, color, pts);
+}
+
 /**
  * Breadboard at the origin, UNO below it, USB cable plugged in.
  * Power: UNO POWER header 5V → bottom + rail and GND → bottom − rail, both at the RIGHT end of the
  * breadboard (short, tidy route that does not cross the Arduino or the USB cable).
- * MB102 rails are split in the middle, so both halves are joined with short bridge wires.
+ * The MB102 power rails run the full length of the board (as on the picture).
  */
 function bbWithUno(b: B) {
   const bb = b.add('breadboard_mb102', 0, 0);
@@ -40,9 +52,6 @@ function bbWithUno(b: B) {
     { x: bn.x + 20, y: g.y + 22 },
     { x: bn.x + 20, y: bn.y },
   ]);
-  // join the two halves of the split rails
-  b.wire(bb, 'BP25', bb, 'BP26', 'red');
-  b.wire(bb, 'BN25', bb, 'BN26', 'black');
   return { bb, uno };
 }
 
@@ -58,10 +67,10 @@ export const TEMPLATES: TemplateDef[] = [
     build: () => {
       const b = new B();
       const { bb, uno } = bbWithUno(b);
-      b.addAt('led_5mm', 'anode', hole('F', 16), { color: 'red' });
-      b.addAt('resistor', '1', hole('H', 16), { resistance: 220 });
-      b.wire(uno, 'D13', bb, 'J20', 'green', via(b.pin(uno, 'D13'), hole('J', 20), 255));
-      b.wire(bb, 'J17', bb, B.railHole('BN', col(17)), 'black');
+      b.addAt('led_5mm', 'anode', hole('E', 16), { color: 'red' });
+      b.addAt('resistor', '1', hole('C', 16), { resistance: 220 });
+      b.wire(uno, 'D13', bb, 'A20', 'green', via(b.pin(uno, 'D13'), hole('A', 20), 255));
+      toRail(b, bb, 'A17', 'BN', 'black');
       return b.data();
     },
   },
@@ -76,10 +85,10 @@ export const TEMPLATES: TemplateDef[] = [
         [35, 'green', 'D9', 240],
       ];
       for (const [c, color, pin, y] of sets) {
-        b.addAt('led_5mm', 'anode', hole('F', c + 1), { color });
-        b.addAt('resistor', '1', hole('H', c + 1), { resistance: 220 });
-        b.wire(uno, pin, bb, `J${c + 5}`, color === 'yellow' ? 'yellow' : color === 'red' ? 'orange' : 'green', via(b.pin(uno, pin), hole('J', c + 5), y));
-        b.wire(bb, `J${c + 2}`, bb, B.railHole('BN', col(c + 2)), 'black');
+        b.addAt('led_5mm', 'anode', hole('E', c + 1), { color });
+        b.addAt('resistor', '1', hole('C', c + 1), { resistance: 220 });
+        b.wire(uno, pin, bb, `A${c + 5}`, color === 'yellow' ? 'yellow' : color === 'red' ? 'orange' : 'green', via(b.pin(uno, pin), hole('A', c + 5), y));
+        toRail(b, bb, `A${c + 2}`, 'BN', 'black');
       }
       return b.data();
     },
@@ -89,15 +98,15 @@ export const TEMPLATES: TemplateDef[] = [
     build: () => {
       const b = new B();
       const { bb, uno } = bbWithUno(b);
-      b.addAt('push_button', '1a', hole('E', 10), { cap: 'blue' });
-      b.addAt('resistor', '1', hole('I', 12), { resistance: 10000 });
-      b.wire(bb, B.railHole('BP', col(10)), bb, 'J10', 'red');
-      b.wire(bb, 'J16', bb, B.railHole('BN', col(16)), 'black');
-      b.wire(uno, 'D2', bb, 'J12', 'yellow', via(b.pin(uno, 'D2'), hole('J', 12), 280));
-      b.addAt('led_5mm', 'anode', hole('F', 26), { color: 'green' });
-      b.addAt('resistor', '1', hole('H', 26), { resistance: 220 });
-      b.wire(uno, 'D13', bb, 'J30', 'green', via(b.pin(uno, 'D13'), hole('J', 30), 255));
-      b.wire(bb, 'J27', bb, B.railHole('BN', col(27)), 'black');
+      b.addAt('push_button', '1a', hole('F', 10), { cap: 'blue' });
+      b.addAt('resistor', '1', hole('B', 12), { resistance: 10000 });
+      toRail(b, bb, 'A10', 'BP', 'red', true);
+      toRail(b, bb, 'A16', 'BN', 'black');
+      b.wire(uno, 'D2', bb, 'A12', 'yellow', via(b.pin(uno, 'D2'), hole('A', 12), 280));
+      b.addAt('led_5mm', 'anode', hole('E', 26), { color: 'green' });
+      b.addAt('resistor', '1', hole('C', 26), { resistance: 220 });
+      b.wire(uno, 'D13', bb, 'A30', 'green', via(b.pin(uno, 'D13'), hole('A', 30), 255));
+      toRail(b, bb, 'A27', 'BN', 'black');
       return b.data();
     },
   },
@@ -106,15 +115,15 @@ export const TEMPLATES: TemplateDef[] = [
     build: () => {
       const b = new B();
       const { bb, uno } = bbWithUno(b);
-      b.addAt('potentiometer', '1', hole('F', 20));
-      b.wire(bb, 'J20', bb, B.railHole('BP', col(20)), 'red');
-      b.wire(bb, 'J24', bb, B.railHole('BN', col(24)), 'black');
+      b.addAt('potentiometer', '1', hole('E', 20));
+      toRail(b, bb, 'A20', 'BP', 'red');
+      toRail(b, bb, 'A24', 'BN', 'black');
       const a0 = b.pin(uno, 'A0');
-      b.wire(uno, 'A0', bb, 'J22', 'blue', [
-        { x: a0.x, y: a0.y + 22 },
-        { x: 380, y: a0.y + 22 },
-        { x: 380, y: 250 },
-        { x: col(22), y: 250 },
+      b.wire(uno, 'A0', bb, 'A22', 'blue', [
+        { x: a0.x, y: a0.y + 10 },
+        { x: 380, y: a0.y + 10 },
+        { x: 380, y: 252 },
+        { x: col(22), y: 252 },
       ]);
       return b.data();
     },
@@ -139,15 +148,16 @@ export const TEMPLATES: TemplateDef[] = [
     build: () => {
       const b = new B();
       const { bb, uno } = bbWithUno(b);
-      const us = b.add('hc_sr04', 430, 360);
+      const us = b.add('hc_sr04', 420, 330);
       const P = (id: string) => b.pin(us, id);
-      b.wire(us, 'VCC', bb, B.railHole('BP', 420), 'red', [{ x: P('VCC').x, y: 485 }, { x: 420, y: 485 }], 'mf');
-      b.wire(us, 'GND', bb, 'BN50', 'black', [{ x: P('GND').x, y: 470 }, { x: 620, y: 470 }], 'mf');
-      b.wire(us, 'TRIG', uno, 'D9', 'yellow', [{ x: P('TRIG').x, y: 495 }, { x: 390, y: 495 }, { x: 390, y: 285 }, { x: b.pin(uno, 'D9').x, y: 285 }], 'mf');
-      b.wire(us, 'ECHO', uno, 'D10', 'green', [{ x: P('ECHO').x, y: 505 }, { x: 380, y: 505 }, { x: 380, y: 275 }, { x: b.pin(uno, 'D10').x, y: 275 }], 'mf');
-      b.addAt('buzzer', 'pos', hole('F', 36), { type: 'active' });
-      b.wire(uno, 'D8', bb, 'J36', 'orange', via(b.pin(uno, 'D8'), hole('J', 36), 245));
-      b.wire(bb, 'J39', bb, B.railHole('BN', col(39)), 'black');
+      // VCC → + rail on the left of the sensor, GND → − rail on its right (no crossings)
+      b.wire(us, 'VCC', bb, B.railHole('BP', 400), 'red', [{ x: P('VCC').x, y: P('VCC').y + 22 }, { x: 400, y: P('VCC').y + 22 }], 'mf');
+      b.wire(us, 'GND', bb, B.railHole('BN', 620), 'black', [{ x: P('GND').x, y: P('GND').y + 12 }, { x: 620, y: P('GND').y + 12 }], 'mf');
+      b.wire(us, 'TRIG', uno, 'D9', 'yellow', [{ x: P('TRIG').x, y: P('TRIG').y + 32 }, { x: 380, y: P('TRIG').y + 32 }, { x: 380, y: 285 }, { x: b.pin(uno, 'D9').x, y: 285 }], 'mf');
+      b.wire(us, 'ECHO', uno, 'D10', 'green', [{ x: P('ECHO').x, y: P('ECHO').y + 42 }, { x: 370, y: P('ECHO').y + 42 }, { x: 370, y: 275 }, { x: b.pin(uno, 'D10').x, y: 275 }], 'mf');
+      b.addAt('buzzer', 'pos', hole('E', 36), { type: 'active' });
+      b.wire(uno, 'D8', bb, 'A36', 'orange', via(b.pin(uno, 'D8'), hole('A', 36), 245));
+      toRail(b, bb, 'A39', 'BN', 'black');
       return b.data();
     },
   },
@@ -156,14 +166,14 @@ export const TEMPLATES: TemplateDef[] = [
     build: () => {
       const b = new B();
       const { bb, uno } = bbWithUno(b);
-      b.addAt('rgb_led', 'r', hole('F', 20), { common: 'cathode' });
-      b.addAt('resistor', '1', hole('H', 20), { resistance: 220 }, 180);
-      b.addAt('resistor', '1', hole('I', 22), { resistance: 220 });
-      b.addAt('resistor', '1', hole('J', 23), { resistance: 220 });
-      b.wire(uno, 'D11', bb, 'J16', 'red', via(b.pin(uno, 'D11'), hole('J', 16), 245));
-      b.wire(uno, 'D10', bb, 'J26', 'green', via(b.pin(uno, 'D10'), hole('J', 26), 258));
-      b.wire(uno, 'D9', bb, 'G27', 'blue', [{ x: b.pin(uno, 'D9').x, y: 271 }, { x: 300, y: 271 }, { x: 300, y: 185 }, { x: col(27) + 5, y: 185 }, { x: col(27) + 5, y: 145 }]);
-      b.wire(bb, 'J21', bb, B.railHole('BN', col(21)), 'black');
+      b.addAt('rgb_led', 'r', hole('E', 20), { common: 'cathode' });
+      b.addAt('resistor', '1', hole('C', 20), { resistance: 220 }, 180);
+      b.addAt('resistor', '1', hole('B', 22), { resistance: 220 });
+      b.addAt('resistor', '1', hole('A', 23), { resistance: 220 });
+      b.wire(uno, 'D11', bb, 'A16', 'red', via(b.pin(uno, 'D11'), hole('A', 16), 245));
+      b.wire(uno, 'D10', bb, 'A26', 'green', via(b.pin(uno, 'D10'), hole('A', 26), 258));
+      b.wire(uno, 'D9', bb, 'D27', 'blue', [{ x: b.pin(uno, 'D9').x, y: 271 }, { x: 300, y: 271 }, { x: 300, y: 185 }, { x: col(27) + 5, y: 185 }, { x: col(27) + 5, y: 145 }]);
+      toRail(b, bb, 'A21', 'BN', 'black');
       return b.data();
     },
   },
@@ -198,24 +208,27 @@ export const TEMPLATES: TemplateDef[] = [
     build: () => {
       const b = new B();
       const uno = unoAlone(b);
-      const rf = b.add('rfid_rc522', 30, -40);
-      const map: [string, string, string, number][] = [
-        ['SDA', 'D10', 'yellow', 40],
-        ['SCK', 'D13', 'blue', 70],
-        ['MOSI', 'D11', 'green', 60],
-        ['MISO', 'D12', 'purple', 50],
-        ['RST', 'D9', 'white', 30],
+      const rf = b.add('rfid_rc522', 260, -10);
+      // pins are on the module's left edge: nested L-shaped routes into the top header
+      const map: [string, string, WireColor][] = [
+        ['RST', 'D9', 'white'],
+        ['GND', 'GND_T', 'black'],
+        ['MISO', 'D12', 'purple'],
+        ['MOSI', 'D11', 'green'],
+        ['SCK', 'D13', 'blue'],
+        ['SDA', 'D10', 'yellow'],
       ];
-      for (const [rp, ap, color, off] of map) {
+      map.forEach(([rp, ap, color], k) => {
         const a = b.pin(rf, rp);
         const t = b.pin(uno, ap);
-        b.wire(rf, rp, uno, ap, color as 'yellow', [{ x: a.x + off, y: a.y }, { x: a.x + off, y: 150 + off / 2 }, { x: t.x, y: 150 + off / 2 }], 'mf');
-      }
-      const g = b.pin(rf, 'GND');
-      b.wire(rf, 'GND', uno, 'GND_T', 'black', [{ x: g.x + 20, y: g.y }, { x: g.x + 20, y: 135 }, { x: b.pin(uno, 'GND_T').x, y: 135 }], 'mf');
+        const xc = 252 - k * 7;
+        const yh = 194 - k * 4;
+        b.wire(rf, rp, uno, ap, color, [{ x: xc, y: a.y }, { x: xc, y: yh }, { x: t.x, y: yh }], 'mf');
+      });
+      // 3.3 V goes under the module and round the right side of the UNO to the POWER header
       const v = b.pin(rf, '3V3');
       const v3 = b.pin(uno, '3V3');
-      b.wire(rf, '3V3', uno, '3V3', 'red', [{ x: v.x + 80, y: v.y }, { x: v.x + 80, y: v3.y + 30 }, { x: v3.x, y: v3.y + 30 }], 'mf');
+      b.wire(rf, '3V3', uno, '3V3', 'red', [{ x: v.x, y: v.y + 22 }, { x: 330, y: v.y + 22 }, { x: 330, y: v3.y + 24 }, { x: v3.x, y: v3.y + 24 }], 'mf');
       return b.data();
     },
   },

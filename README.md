@@ -16,7 +16,7 @@ wires, plug parts into an 830-hole breadboard and check their wiring with basic 
 
 - **Circuit editor** — infinite canvas, dot grid, zoom (wheel, pinch) and pan (drag the empty canvas,
   Space+drag), Shift+drag box selection, multi-selection, group move, 90° rotation, duplicate, delete, notes, undo/redo (full state incl. wires).
-- **33 kit entries** (43 selectable items incl. sub-components/variants, LEDs in red, green, yellow and blue) with original SVG artwork and
+- **33 kit entries** (42 selectable items incl. sub-components/variants, LEDs in red, green, yellow and blue) drawn from the IlmHub 27-part photo pack (`assets/components-27`, converted by `scripts/build-parts.py` into `public/parts/*.webp` + pin maps) and
   structured definitions: id, name, category, artwork, size, pin list (local coordinates, electrical role,
   label, mating type), configurable properties and explicitly identified hardware variant + pinout source.
 - **Pin system** — every real pin is interactive: hover (desktop) or tap (touch) shows a small label with
@@ -127,6 +127,13 @@ Each definition carries its source (shown in the app under *Pinout source*). Hig
 
 Projects are stored only in the current browser (IndexedDB). Clearing site data deletes them — export
 JSON for backups. No accounts, no backend, no external APIs, no tracking.
+
+## Component artwork
+
+Part pictures and pin positions come from `assets/components-27/*.png` + `*.json`. After changing that pack run
+`python3 scripts/build-parts.py` — it regenerates `public/parts/*.webp` and `src/library/photoSpecs.ts`.
+The breadboard is labelled as on the picture: rows **j…f** on the top half, **e…a** on the bottom half; the
+power rails run along the whole board.
 
 ## Testing
 

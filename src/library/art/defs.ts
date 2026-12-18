@@ -1,3 +1,4 @@
+import { tintFilterDefs } from '../photo';
 /**
  * Shared SVG <defs> (gradients/patterns) referenced by component art as url(#ih-*).
  * Injected once into the document and into every exported SVG.
@@ -30,7 +31,7 @@ export const CAP_COLORS: Record<string, string> = {
 };
 
 export function svgDefs(): string {
-  let s = '';
+  let s = tintFilterDefs();
   s += linear('ih-metal', [[0, '#f5f6f8'], [0.45, '#c3c8cf'], [0.55, '#aeb4bd'], [1, '#eef0f3']], '1', '1');
   s += linear('ih-gold', [[0, '#fff1b8'], [0.5, '#d4a72c'], [1, '#f6dc7a']], '1', '1');
   s += linear('ih-plastic', [[0, '#3a3b40'], [1, '#141416']]);

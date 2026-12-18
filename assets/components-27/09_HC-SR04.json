@@ -1,0 +1,55 @@
+{
+  "id": "HC-SR04",
+  "name": "HC-SR04 · Ultrasonik sensor",
+  "index": 9,
+  "image": "09_HC-SR04.png",
+  "width": 2304,
+  "height": 1300,
+  "origin": "top-left",
+  "units": "px",
+  "view": "front",
+  "pins": [
+    {
+      "id": "VCC",
+      "number": 1,
+      "x": 961.5,
+      "y": 1279,
+      "role": "power"
+    },
+    {
+      "id": "TRIG",
+      "number": 2,
+      "x": 1088.5,
+      "y": 1279,
+      "role": "input"
+    },
+    {
+      "id": "ECHO",
+      "number": 3,
+      "x": 1215.5,
+      "y": 1279,
+      "role": "output"
+    },
+    {
+      "id": "GND",
+      "number": 4,
+      "x": 1342.5,
+      "y": 1279,
+      "role": "ground"
+    }
+  ],
+  "sources": [
+    "https://www.sparkfun.com/ultrasonic-distance-sensor-hc-sr04.html",
+    "https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf?file=HCSR04.pdf#page=2",
+    "https://docs.wokwi.com/parts/wokwi-hc-sr04"
+  ],
+  "pxPerMm": 50,
+  "board": {
+    "x": 27,
+    "y": 20,
+    "width": 2250,
+    "height": 1000
+  },
+  "pitchMm": 2.54,
+  "pitchPx": 127
+}

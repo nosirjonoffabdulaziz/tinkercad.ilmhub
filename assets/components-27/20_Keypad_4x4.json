@@ -1,0 +1,229 @@
+{
+  "id": "Keypad_4x4",
+  "name": "Membranali klaviatura · 4 × 4",
+  "index": 20,
+  "image": "20_Keypad_4x4.png",
+  "width": 2040,
+  "height": 3030,
+  "origin": "top-left",
+  "units": "px",
+  "view": "front",
+  "controls": [
+    {
+      "id": "1",
+      "x": 402,
+      "y": 447,
+      "width": 348,
+      "height": 366,
+      "row": "R1",
+      "column": "C1"
+    },
+    {
+      "id": "2",
+      "x": 813,
+      "y": 447,
+      "width": 348,
+      "height": 366,
+      "row": "R1",
+      "column": "C2"
+    },
+    {
+      "id": "3",
+      "x": 1224,
+      "y": 447,
+      "width": 348,
+      "height": 366,
+      "row": "R1",
+      "column": "C3"
+    },
+    {
+      "id": "A",
+      "x": 1635,
+      "y": 447,
+      "width": 348,
+      "height": 366,
+      "row": "R1",
+      "column": "C4"
+    },
+    {
+      "id": "4",
+      "x": 402,
+      "y": 897,
+      "width": 348,
+      "height": 366,
+      "row": "R2",
+      "column": "C1"
+    },
+    {
+      "id": "5",
+      "x": 813,
+      "y": 897,
+      "width": 348,
+      "height": 366,
+      "row": "R2",
+      "column": "C2"
+    },
+    {
+      "id": "6",
+      "x": 1224,
+      "y": 897,
+      "width": 348,
+      "height": 366,
+      "row": "R2",
+      "column": "C3"
+    },
+    {
+      "id": "B",
+      "x": 1635,
+      "y": 897,
+      "width": 348,
+      "height": 366,
+      "row": "R2",
+      "column": "C4"
+    },
+    {
+      "id": "7",
+      "x": 402,
+      "y": 1347,
+      "width": 348,
+      "height": 366,
+      "row": "R3",
+      "column": "C1"
+    },
+    {
+      "id": "8",
+      "x": 813,
+      "y": 1347,
+      "width": 348,
+      "height": 366,
+      "row": "R3",
+      "column": "C2"
+    },
+    {
+      "id": "9",
+      "x": 1224,
+      "y": 1347,
+      "width": 348,
+      "height": 366,
+      "row": "R3",
+      "column": "C3"
+    },
+    {
+      "id": "C",
+      "x": 1635,
+      "y": 1347,
+      "width": 348,
+      "height": 366,
+      "row": "R3",
+      "column": "C4"
+    },
+    {
+      "id": "*",
+      "x": 402,
+      "y": 1797,
+      "width": 348,
+      "height": 366,
+      "row": "R4",
+      "column": "C1"
+    },
+    {
+      "id": "0",
+      "x": 813,
+      "y": 1797,
+      "width": 348,
+      "height": 366,
+      "row": "R4",
+      "column": "C2"
+    },
+    {
+      "id": "#",
+      "x": 1224,
+      "y": 1797,
+      "width": 348,
+      "height": 366,
+      "row": "R4",
+      "column": "C3"
+    },
+    {
+      "id": "D",
+      "x": 1635,
+      "y": 1797,
+      "width": 348,
+      "height": 366,
+      "row": "R4",
+      "column": "C4"
+    }
+  ],
+  "layout": [
+    "123A",
+    "456B",
+    "789C",
+    "*0#D"
+  ],
+  "note": "Tugmalar yuqoriga qaragan holatda chapdan o‘ngga R1–R4, C1–C4.",
+  "pitchPx": 126,
+  "pitchMm": 2.54,
+  "pins": [
+    {
+      "id": "R1",
+      "number": 1,
+      "x": 579,
+      "y": 2901,
+      "role": "passive"
+    },
+    {
+      "id": "R2",
+      "number": 2,
+      "x": 705,
+      "y": 2901,
+      "role": "passive"
+    },
+    {
+      "id": "R3",
+      "number": 3,
+      "x": 831,
+      "y": 2901,
+      "role": "passive"
+    },
+    {
+      "id": "R4",
+      "number": 4,
+      "x": 957,
+      "y": 2901,
+      "role": "passive"
+    },
+    {
+      "id": "C1",
+      "number": 5,
+      "x": 1083,
+      "y": 2901,
+      "role": "passive"
+    },
+    {
+      "id": "C2",
+      "number": 6,
+      "x": 1209,
+      "y": 2901,
+      "role": "passive"
+    },
+    {
+      "id": "C3",
+      "number": 7,
+      "x": 1335,
+      "y": 2901,
+      "role": "passive"
+    },
+    {
+      "id": "C4",
+      "number": 8,
+      "x": 1461,
+      "y": 2901,
+      "role": "passive"
+    }
+  ],
+  "sources": [
+    "https://robu-prod-media.s3.ap-south-1.amazonaws.com/uploads/2017/04/27899-4x4-Matrix-Membrane-Keypad-v1.2-1.pdf.pdf#page=2",
+    "https://www.phippselectronics.com/support/4x4-16-key-matrix-membrane-keypad-support-documentation/",
+    "https://www.ece.ucf.edu/seniordesign/fa2019sp2020/g16/Final_Toaster_Presentation.pdf#page=27"
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "id": "TM1637",
+  "name": "TM1637 · 4 xonali displey",
+  "index": 7,
+  "image": "07_TM1637.png",
+  "width": 3072,
+  "height": 1608,
+  "origin": "top-left",
+  "units": "px",
+  "view": "front",
+  "protocol": "TM1637",
+  "pitchPx": 192,
+  "pitchMm": 2.54,
+  "pins": [
+    {
+      "id": "CLK",
+      "number": 1,
+      "x": 3020,
+      "y": 516,
+      "role": "input"
+    },
+    {
+      "id": "DIO",
+      "number": 2,
+      "x": 3020,
+      "y": 708,
+      "role": "io"
+    },
+    {
+      "id": "VCC",
+      "number": 3,
+      "x": 3020,
+      "y": 900,
+      "role": "power"
+    },
+    {
+      "id": "GND",
+      "number": 4,
+      "x": 3020,
+      "y": 1092,
+      "role": "ground"
+    }
+  ],
+  "sources": [
+    "https://mschoeffler.com/2021/04/28/tutorial-arduino-catalex-4-digit-display-v1-0-tm1637/",
+    "https://people.vts.su.ac.rs/~pmiki/DALJINSKA_NASTAVA_MIKROKONTROLERI/19.05/TM1637_display_manual.pdf#page=1",
+    "https://circuitdigest.com/microcontroller-projects/interfacing-tm1637-seven-segment-display-with-arduino"
+  ]
+}

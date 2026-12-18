@@ -1,0 +1,75 @@
+{
+  "id": "Buzzer_5V",
+  "name": "5 V buzzer · Aktiv va passiv",
+  "index": 26,
+  "image": "26_Buzzer_5V.png",
+  "width": 3120,
+  "height": 1824,
+  "origin": "top-left",
+  "units": "px",
+  "view": "front",
+  "note": "Chapda aktiv, o‘ngda passiv buzzer. Har biri alohida juft kontaktga ega.",
+  "parts": [
+    {
+      "id": "ACTIVE",
+      "box": [
+        0,
+        0,
+        1560,
+        1824
+      ],
+      "pins": [
+        "ACTIVE_POS",
+        "ACTIVE_NEG"
+      ]
+    },
+    {
+      "id": "PASSIVE",
+      "box": [
+        1560,
+        0,
+        1560,
+        1824
+      ],
+      "pins": [
+        "PASSIVE_POS",
+        "PASSIVE_NEG"
+      ]
+    }
+  ],
+  "pins": [
+    {
+      "id": "ACTIVE_POS",
+      "number": 1,
+      "x": 492,
+      "y": 1770,
+      "role": "positive"
+    },
+    {
+      "id": "ACTIVE_NEG",
+      "number": 2,
+      "x": 1092,
+      "y": 1680,
+      "role": "negative"
+    },
+    {
+      "id": "PASSIVE_POS",
+      "number": 3,
+      "x": 2028,
+      "y": 1770,
+      "role": "positive"
+    },
+    {
+      "id": "PASSIVE_NEG",
+      "number": 4,
+      "x": 2628,
+      "y": 1680,
+      "role": "negative"
+    }
+  ],
+  "sources": [
+    "https://www.auselectronicsdirect.com.au/assets/files/TA0010%20Instruction%20Manual%20compressed.pdf#page=17",
+    "https://cdn.robotshop.com/media/e/ecw/rb-ecw-03/pdf/starter-kit-raspberry-pi-arduino-datasheet2.pdf#page=15",
+    "https://startingelectronics.org/pinout/geekcreit-active-buzzer-module-pinout/"
+  ]
+}

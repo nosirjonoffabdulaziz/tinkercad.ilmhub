@@ -1,0 +1,72 @@
+{
+  "id": "28BYJ-48_ULN2003",
+  "name": "28BYJ-48 · ULN2003 drayveri",
+  "index": 14,
+  "image": "14_28BYJ-48_ULN2003.png",
+  "width": 2600,
+  "height": 1560,
+  "origin": "top-left",
+  "units": "px",
+  "view": "front",
+  "variant": "5V",
+  "note": "Motor va drayver o‘zaro ulangan. Tashqi kontaktlar IN1–IN4, GND va VCC.",
+  "controls": [
+    {
+      "id": "shaft",
+      "x": 1970,
+      "y": 500,
+      "r": 96
+    }
+  ],
+  "pitchPx": 98,
+  "pitchMm": 2.54,
+  "pins": [
+    {
+      "id": "IN1",
+      "number": 1,
+      "x": 30,
+      "y": 345,
+      "role": "input"
+    },
+    {
+      "id": "IN2",
+      "number": 2,
+      "x": 30,
+      "y": 443,
+      "role": "input"
+    },
+    {
+      "id": "IN3",
+      "number": 3,
+      "x": 30,
+      "y": 541,
+      "role": "input"
+    },
+    {
+      "id": "IN4",
+      "number": 4,
+      "x": 30,
+      "y": 639,
+      "role": "input"
+    },
+    {
+      "id": "GND",
+      "number": 5,
+      "x": 403,
+      "y": 1318,
+      "role": "ground"
+    },
+    {
+      "id": "VCC",
+      "number": 6,
+      "x": 501,
+      "y": 1318,
+      "role": "power"
+    }
+  ],
+  "sources": [
+    "https://www.nznelectronics.co.nz/apps/nzn/doc/28byj-48-stepper-motor-kit/46628889886816#page=2",
+    "https://voltdocs.dev/components/actuator.stepper.28byj48/",
+    "https://rrzk.uni-koeln.de/sites/rrzk/Download/RasPiKurs/RasPiKurs_Teil3_Folien_20190311.pdf#page=87"
+  ]
+}

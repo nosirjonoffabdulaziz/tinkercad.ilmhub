@@ -1,0 +1,80 @@
+{
+  "id": "RFID_RC522",
+  "name": "RFID RC522 · SPI",
+  "index": 21,
+  "image": "21_RFID_RC522.png",
+  "width": 3282,
+  "height": 1977,
+  "origin": "top-left",
+  "units": "px",
+  "view": "front",
+  "protocol": "SPI",
+  "voltage": 3.3,
+  "note": "SPI rejimida SDA kontakti SS vazifasini bajaradi.",
+  "pitchPx": 183,
+  "pitchMm": 2.54,
+  "pins": [
+    {
+      "id": "SDA",
+      "number": 1,
+      "x": 45,
+      "y": 348,
+      "role": "input",
+      "alias": "SS"
+    },
+    {
+      "id": "SCK",
+      "number": 2,
+      "x": 45,
+      "y": 531,
+      "role": "input"
+    },
+    {
+      "id": "MOSI",
+      "number": 3,
+      "x": 45,
+      "y": 714,
+      "role": "input"
+    },
+    {
+      "id": "MISO",
+      "number": 4,
+      "x": 45,
+      "y": 897,
+      "role": "output"
+    },
+    {
+      "id": "IRQ",
+      "number": 5,
+      "x": 45,
+      "y": 1080,
+      "role": "output"
+    },
+    {
+      "id": "GND",
+      "number": 6,
+      "x": 45,
+      "y": 1263,
+      "role": "ground"
+    },
+    {
+      "id": "RST",
+      "number": 7,
+      "x": 45,
+      "y": 1446,
+      "role": "input"
+    },
+    {
+      "id": "3.3V",
+      "number": 8,
+      "x": 45,
+      "y": 1629,
+      "role": "power"
+    }
+  ],
+  "sources": [
+    "https://smoothieware.org/images/extensions/rfid-reader/datasheets/rc522.pdf#page=2",
+    "https://store.click-it.nz/wp-content/uploads/datasheets/260dbc6635-RC522-RFID-Reader-Kit-QuickStart.pdf#page=1",
+    "https://www.nznelectronics.co.nz/apps/nzn/doc/rc522-rfid-reader-kit/46772388790368#page=3"
+  ]
+}

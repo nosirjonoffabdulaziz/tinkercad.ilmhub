@@ -1,0 +1,114 @@
+{
+  "id": "Dupont",
+  "name": "Dupont · M–M, M–F, F–F",
+  "index": 16,
+  "image": "16_Dupont.png",
+  "width": 3000,
+  "height": 1440,
+  "origin": "top-left",
+  "units": "px",
+  "view": "front",
+  "note": "Uchta mustaqil sim. Har juftning net qiymati bir xil.",
+  "parts": [
+    {
+      "id": "MM",
+      "box": [
+        0,
+        45,
+        3000,
+        450
+      ],
+      "pins": [
+        "MM_A",
+        "MM_B"
+      ]
+    },
+    {
+      "id": "MF",
+      "box": [
+        0,
+        495,
+        3000,
+        450
+      ],
+      "pins": [
+        "MF_A",
+        "MF_B"
+      ]
+    },
+    {
+      "id": "FF",
+      "box": [
+        0,
+        945,
+        3000,
+        450
+      ],
+      "pins": [
+        "FF_A",
+        "FF_B"
+      ]
+    }
+  ],
+  "pins": [
+    {
+      "id": "MM_A",
+      "number": 1,
+      "x": 66,
+      "y": 270,
+      "role": "passive",
+      "net": "MM",
+      "connector": "male"
+    },
+    {
+      "id": "MM_B",
+      "number": 2,
+      "x": 2934,
+      "y": 270,
+      "role": "passive",
+      "net": "MM",
+      "connector": "male"
+    },
+    {
+      "id": "MF_A",
+      "number": 3,
+      "x": 66,
+      "y": 720,
+      "role": "passive",
+      "net": "MF",
+      "connector": "male"
+    },
+    {
+      "id": "MF_B",
+      "number": 4,
+      "x": 2868,
+      "y": 720,
+      "role": "passive",
+      "net": "MF",
+      "connector": "female"
+    },
+    {
+      "id": "FF_A",
+      "number": 5,
+      "x": 132,
+      "y": 1170,
+      "role": "passive",
+      "net": "FF",
+      "connector": "female"
+    },
+    {
+      "id": "FF_B",
+      "number": 6,
+      "x": 2868,
+      "y": 1170,
+      "role": "passive",
+      "net": "FF",
+      "connector": "female"
+    }
+  ],
+  "sources": [
+    "https://www.cytron.io/c-wire-cable/c-jumper-wire/p-40-way-10cm-dupont-jumper-wire",
+    "https://www.rapidonline.com/rapid-jw-d1-mf-jumper-wires-dupont-cable-m-f-26awg-1-pin-2-54mm-pitch-15cm-pk10-34-0679",
+    "https://www.rapidonline.com/rapid-jw-d1-ff-jumper-wires-dupont-cable-f-f-26awg-1-pin-2-54mm-pitch-15cm-pk10-34-0681"
+  ]
+}

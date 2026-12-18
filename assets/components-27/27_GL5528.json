@@ -1,0 +1,33 @@
+{
+  "id": "GL5528",
+  "name": "GL5528 · Fotorezistor",
+  "index": 27,
+  "image": "27_GL5528.png",
+  "width": 1920,
+  "height": 2880,
+  "origin": "top-left",
+  "units": "px",
+  "view": "front",
+  "polarized": false,
+  "pins": [
+    {
+      "id": "1",
+      "number": 1,
+      "x": 544,
+      "y": 2804,
+      "role": "passive"
+    },
+    {
+      "id": "2",
+      "number": 2,
+      "x": 1376,
+      "y": 2804,
+      "role": "passive"
+    }
+  ],
+  "sources": [
+    "https://www.handsontec.com/dataspecs/sensor/GL55-LDR.pdf#page=2",
+    "https://www.rapidonline.com/truopto-gl5528-light-dependent-photoresistor-58-0134",
+    "https://www.sunrom.com/download/628.pdf#page=1"
+  ]
+}

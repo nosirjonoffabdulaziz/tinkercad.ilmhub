@@ -1,0 +1,100 @@
+{
+  "id": "DS3231",
+  "name": "RTC DS3231 · ZS-042",
+  "index": 19,
+  "image": "19_DS3231.png",
+  "width": 2574,
+  "height": 1434,
+  "origin": "top-left",
+  "units": "px",
+  "view": "front",
+  "protocol": "I2C",
+  "address": "0x68",
+  "pitchPx": 162,
+  "pitchMm": 2.54,
+  "pins": [
+    {
+      "id": "32K",
+      "number": 1,
+      "x": 45,
+      "y": 312,
+      "role": "output"
+    },
+    {
+      "id": "SQW",
+      "number": 2,
+      "x": 45,
+      "y": 474,
+      "role": "io"
+    },
+    {
+      "id": "SCL",
+      "number": 3,
+      "x": 45,
+      "y": 636,
+      "role": "input",
+      "net": "SCL"
+    },
+    {
+      "id": "SDA",
+      "number": 4,
+      "x": 45,
+      "y": 798,
+      "role": "io",
+      "net": "SDA"
+    },
+    {
+      "id": "VCC",
+      "number": 5,
+      "x": 45,
+      "y": 960,
+      "role": "power",
+      "net": "VCC"
+    },
+    {
+      "id": "GND",
+      "number": 6,
+      "x": 45,
+      "y": 1122,
+      "role": "ground",
+      "net": "GND"
+    },
+    {
+      "id": "SCL2",
+      "number": 7,
+      "x": 2433,
+      "y": 474,
+      "role": "input",
+      "net": "SCL"
+    },
+    {
+      "id": "SDA2",
+      "number": 8,
+      "x": 2433,
+      "y": 636,
+      "role": "io",
+      "net": "SDA"
+    },
+    {
+      "id": "VCC2",
+      "number": 9,
+      "x": 2433,
+      "y": 798,
+      "role": "power",
+      "net": "VCC"
+    },
+    {
+      "id": "GND2",
+      "number": 10,
+      "x": 2433,
+      "y": 960,
+      "role": "ground",
+      "net": "GND"
+    }
+  ],
+  "sources": [
+    "https://ormix.lv/files/item_uploads/582d2ca3e67872da688d650312b947e0.pdf#page=4",
+    "https://dctrl.fi-b.unam.mx/~salva/Curso_AIDA_TIVA%20enero%202022/Docs_CIBM_SEIC/Info_RTR_DS3231/Diagrama%20y%20foto%20de%20%20Modulo%20ZS-042.pdf#page=2",
+    "https://electra.store/storage/uploads/2022/07/New-Microsoft-Word-Document-43.pdf#page=3"
+  ]
+}

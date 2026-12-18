@@ -1,0 +1,35 @@
+{
+  "id": "LED_5mm",
+  "name": "Qizil LED · 5 mm",
+  "index": 2,
+  "image": "02_LED_5mm.png",
+  "width": 1280,
+  "height": 2480,
+  "origin": "top-left",
+  "units": "px",
+  "view": "front",
+  "color": "red",
+  "pitchMm": 2.54,
+  "pitchPx": 480,
+  "pins": [
+    {
+      "id": "A",
+      "number": 1,
+      "x": 400,
+      "y": 2392,
+      "role": "anode"
+    },
+    {
+      "id": "K",
+      "number": 2,
+      "x": 880,
+      "y": 2188,
+      "role": "cathode"
+    }
+  ],
+  "sources": [
+    "https://www.tme.eu/en/news/library-articles/faq/page/80280/where-is-the-positive-terminal-on-an-led-and-where-is-the-negative-terminal/",
+    "https://www.hlx-led.com/news_xq/157.html",
+    "https://www.ledsupply.com/index.php?p=catalog&parent=951&pg=1"
+  ]
+}

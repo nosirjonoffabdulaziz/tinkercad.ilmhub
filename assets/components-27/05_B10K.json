@@ -1,0 +1,49 @@
+{
+  "id": "B10K",
+  "name": "B10K · 10 kΩ",
+  "index": 5,
+  "image": "05_B10K.png",
+  "width": 2080,
+  "height": 2600,
+  "origin": "top-left",
+  "units": "px",
+  "view": "front",
+  "resistanceOhm": 10000,
+  "taper": "linear",
+  "controls": [
+    {
+      "id": "shaft",
+      "x": 1040,
+      "y": 984,
+      "r": 530
+    }
+  ],
+  "pins": [
+    {
+      "id": "CCW",
+      "number": 1,
+      "x": 540,
+      "y": 2528,
+      "role": "passive"
+    },
+    {
+      "id": "WIPER",
+      "number": 2,
+      "x": 1040,
+      "y": 2528,
+      "role": "wiper"
+    },
+    {
+      "id": "CW",
+      "number": 3,
+      "x": 1540,
+      "y": 2528,
+      "role": "passive"
+    }
+  ],
+  "sources": [
+    "https://cdn-shop.adafruit.com/product-files/3395/C5324-001_datasheet.pdf#page=1",
+    "https://www.mouser.com/datasheet/2/737/adafruit_qt_py_esp32_pico-3402377.pdf#page=61",
+    "https://www.clemson.edu/cecas/departments/ece/academics/documents/undergrad/labmanuals/ece_372.pdf#page=32"
+  ]
+}

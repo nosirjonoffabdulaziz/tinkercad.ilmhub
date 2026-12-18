@@ -21,8 +21,8 @@ describe('netlist', () => {
     const d = b.data();
     expect(same(d, led, 'anode', r, '1')).toBe(true);
     expect(same(d, led, 'cathode', r, '1')).toBe(false);
-    expect(same(d, led, 'anode', bb, 'A10')).toBe(true);
-    expect(same(d, led, 'anode', bb, 'F10')).toBe(false);
+    expect(same(d, led, 'anode', bb, 'J10')).toBe(true); // rows j…f on the top half of the picture
+    expect(same(d, led, 'anode', bb, 'E10')).toBe(false);
   });
   it('wires and internal nets join pins', () => {
     const b = new B();
@@ -70,21 +70,21 @@ describe('basic design checks', () => {
     const bb = b.add('breadboard_mb102', 0, 0);
     const uno = b.add('arduino_uno_r3', 0, 300);
     const led = b.add('led_5mm', 0, 0, {}, 90);
-    // place LED vertically so both legs land in column 10, rows A and B (same strip)
+    // place LED vertically so both legs land in column 10, rows J and I (same strip)
     const cx = b.pin(led, 'anode');
     b.components = b.components.map((c) => (c.id === led ? { ...c, x: c.x + (B.colX(10) - cx.x), y: c.y + (60 - cx.y) } : c));
-    b.wire(uno, 'D13', bb, 'C10', 'green');
+    b.wire(uno, 'D13', bb, 'H10', 'green');
     const f = runChecks(b.data());
     expect(f.some((x) => x.key === 'check.bbSameStrip')).toBe(true);
   });
   it('flags a part wired only to the unpowered half of a split rail', () => {
     const b = new B();
-    const bb = b.add('breadboard_mb102', 0, 0);
+    const bb = b.add('breadboard_mb102', 0, 0, { rails: 'split' });
     const uno = b.add('arduino_uno_r3', 0, 300);
     const r = b.addAt('resistor', '1', { x: B.colX(40), y: 130 });
     b.wire(uno, 'GND_T', bb, 'BN1', 'black');
-    b.wire(bb, 'J40', bb, 'BN40', 'black');
-    b.wire(uno, 'D9', bb, 'J44', 'green');
+    b.wire(bb, 'A40', bb, 'BN40', 'black');
+    b.wire(uno, 'D9', bb, 'A44', 'green');
     const f = runChecks(b.data());
     expect(f.some((x) => x.key === 'check.floating' && x.vars.comp === b.components.find((c) => c.id === r)!.name)).toBe(true);
   });

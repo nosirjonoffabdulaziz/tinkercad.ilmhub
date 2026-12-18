@@ -130,6 +130,7 @@
   "props.accessory": "Электр пинлари йўқ аксессуар.",
   "prop.color": "LED ранги",
   "prop.resistance": "Қаршилик",
+  "prop.span": "Оёқлар оралиғи",
   "prop.tolerance": "Аниқлик (допуск)",
   "prop.capColor": "Қалпоқ ранги",
   "prop.buzzerType": "Буззер тури",

@@ -130,6 +130,7 @@
   "props.accessory": "Elektr pinlari yoʻq aksessuar.",
   "prop.color": "LED rangi",
   "prop.resistance": "Qarshilik",
+  "prop.span": "Oyoqlar oralığı",
   "prop.tolerance": "Aniqlik (dopusk)",
   "prop.capColor": "Qalpoq rangi",
   "prop.buzzerType": "Buzzer turi",

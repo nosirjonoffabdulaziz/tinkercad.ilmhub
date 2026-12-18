@@ -142,8 +142,9 @@ for key, sp in SPECS.items():
         off[0] = (tx if tx is not None else ceil10(ax)) - ax
         off[1] = (ty if ty is not None else ceil10(ay)) - ay
     # keep the picture inside the component box: move by whole grid steps if it starts left/above 0
+    # (not the breadboard: its holes come from src/library/breadboard.ts, so its picture must stay put)
     for i in (0, 1):
-        if off[i] < -1:
+        if off[i] < -1 and key != 'breadboard_mb102':
             off[i] += ceil10(-off[i])
     local = {}
     for k, (px, py) in src.items():

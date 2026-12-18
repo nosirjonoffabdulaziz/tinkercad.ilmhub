@@ -20,7 +20,9 @@ import { defaultProps, getDef, sanitizeProps } from '../library/registry';
 import { uid } from '../utils/id';
 import { nextName } from '../utils/project';
 import { instanceBounds, localToWorld, nextRotation, pivotOf, snap, unionRect, type Rect } from '../utils/geometry';
-import { findWorldPin } from '../wiring/netlist';
+import { findWorldPin, worldPins } from '../wiring/netlist';
+import { PinIndex } from '../wiring/pinIndex';
+import { socketFit } from '../wiring/socketFit';
 
 export type Tool = 'select' | 'pan' | 'wire';
 export type SaveState = 'saved' | 'dirty' | 'saving' | 'error';
@@ -246,7 +248,14 @@ export const useEditor = create<EditorState>()((set, get) => {
       apply((d) => {
         const sel = d.components.filter((c) => ids.has(c.id));
         if (sel.length === 1) {
-          return { ...d, components: d.components.map((c) => (ids.has(c.id) ? { ...c, rot: nextRotation(c.rot, dir) } : c)) };
+          const c0 = sel[0];
+          let rc: ComponentInstance = { ...c0, rot: nextRotation(c0.rot, dir) };
+          // a part with legs is re-seated so its legs drop into the nearest breadboard holes again
+          if (!getDef(c0.type)?.isBreadboard && worldPins(rc).some((p) => p.pin.mate === 'plug')) {
+            const fit = socketFit(rc, new PinIndex(d.components.filter((c) => c.id !== c0.id)), 7);
+            if (fit) rc = { ...rc, x: rc.x + fit.dx, y: rc.y + fit.dy, props: fit.props ? { ...rc.props, ...fit.props } : rc.props };
+          }
+          return { ...d, components: d.components.map((c) => (c.id === c0.id ? rc : c)) };
         }
         // rotate group around common centre (snapped to grid)
         let box: Rect | null = null;

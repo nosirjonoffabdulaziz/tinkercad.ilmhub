@@ -48,17 +48,43 @@ type Cfg = {
   overlay?: (spec: PhotoSpec, p: Record<string, PropValue>) => string;
   /** keep the original vector artwork and pins for these props */
   legacy?: (p: Record<string, PropValue>) => boolean;
+  /** draw the picture itself (instead of the plain image), e.g. with bent / lengthened leads */
+  picture?: (spec: PhotoSpec, p: Record<string, PropValue>, filter?: string) => string;
+  /** final adjustment of the pins for these props */
+  pins?: (pins: PinDef[], p: Record<string, PropValue>) => PinDef[];
 };
+
+/** Resistor body in the picture (local x range); the leads are drawn as wire so their length can change. */
+const RES_BODY: [number, number] = [8.3, 31.7];
+const resSpan = (p: Record<string, PropValue>) => (typeof p.span === 'number' && Number.isFinite(p.span) ? p.span : 40);
+const resShift = (p: Record<string, PropValue>) => (resSpan(p) - 40) / 2;
 
 const CFG: Record<string, Cfg> = {
   led_5mm: { tint: (p) => (p.color === 'red' ? undefined : String(p.color)) },
   push_button: { tint: (p) => (p.cap === 'red' ? undefined : String(p.cap)) },
   resistor: {
+    picture: (spec, p) => {
+      const span = resSpan(p);
+      const off = resShift(p);
+      const [ix, iy, iw, ih] = spec.img;
+      const [b0, b1] = RES_BODY;
+      const lead = (x1: number, x2: number) =>
+        `<line x1="${x1}" y1="10" x2="${x2}" y2="10" stroke="#8d949b" stroke-width="1.05" stroke-linecap="round"/>` +
+        `<line x1="${x1}" y1="9.85" x2="${x2}" y2="9.85" stroke="#e6ebf0" stroke-width="0.5" stroke-linecap="round"/>`;
+      return (
+        lead(0, b0 + off + 1) +
+        lead(b1 + off - 1, span) +
+        `<svg x="${b0 + off}" y="${iy}" width="${b1 - b0}" height="${ih}" viewBox="${b0} ${iy} ${b1 - b0} ${ih}" preserveAspectRatio="none" overflow="hidden">` +
+        `<image href="${PARTS_BASE}${spec.file}" x="${ix}" y="${iy}" width="${iw}" height="${ih}" preserveAspectRatio="none"/></svg>`
+      );
+    },
+    pins: (pins, p) => pins.map((q) => (q.id === '2' ? { ...q, x: resSpan(p) } : q)),
     // repaint the four bands of the 220 Ω picture with the colours of the chosen value
     overlay: (spec, p) => {
       if (!spec.bands) return '';
       const bands = resistorBands(Number(p.resistance ?? 220), String(p.tolerance ?? '5'));
-      const slots = spec.bands;
+      const sh = resShift(p);
+      const slots = spec.bands.map((b) => [b[0] + sh, b[1], b[2], b[3]] as [number, number, number, number]);
       const pos = bands.length === 5 ? [slots[0], slots[1], mid(slots[1], slots[2]), slots[2], slots[3]] : slots;
       let s = '';
       bands.forEach((c, i) => {
@@ -126,9 +152,10 @@ export function withPhoto(def: ComponentDef, extraRender?: (spec: PhotoSpec, p: 
         return q ? { ...p, x: q[0], y: q[1] } : p;
       });
   const resolve = (props: Record<string, PropValue>) => (typeof origPins === 'function' ? origPins(props) : origPins);
+  const fix = (ps: PinDef[], props: Record<string, PropValue>) => (cfg.pins ? cfg.pins(ps, props) : ps);
   const pins =
-    cfg.legacy || cfg.key || typeof origPins === 'function'
-      ? (props: Record<string, PropValue>) => (cfg.legacy?.(props) ? resolve(props) : remap(resolve(props), specFor(def.type, props) ?? base))
+    cfg.legacy || cfg.key || cfg.pins || typeof origPins === 'function'
+      ? (props: Record<string, PropValue>) => (cfg.legacy?.(props) ? resolve(props) : fix(remap(resolve(props), specFor(def.type, props) ?? base), props))
       : remap(origPins, base);
   const ids = new Set((typeof pins === 'function' ? pins({}) : pins).map((p) => p.id));
   const nets = def.internalNets;
@@ -142,7 +169,8 @@ export function withPhoto(def: ComponentDef, extraRender?: (spec: PhotoSpec, p: 
     render: (props) => {
       if (cfg.legacy?.(props)) return origRender(props);
       const spec = specFor(def.type, props) ?? base;
-      let s = photoImage(spec, tintId(cfg.tint?.(props)));
+      const filter = tintId(cfg.tint?.(props));
+      let s = cfg.picture ? cfg.picture(spec, props, filter) : photoImage(spec, filter);
       if (cfg.overlay) s += cfg.overlay(spec, props);
       if (extraRender) s += extraRender(spec, props);
       return s;

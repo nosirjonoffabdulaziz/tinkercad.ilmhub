@@ -69,6 +69,8 @@ export interface PropDef {
   maxLength?: number;
   unit?: string;
   default: PropValue;
+  /** set automatically by the editor (e.g. resistor lead length); not shown in property panels */
+  hidden?: boolean;
 }
 
 export type Category =
@@ -108,6 +110,11 @@ export interface ComponentDef {
   ledLike?: boolean;
   /** Resistive part (counts as current limiting) */
   resistive?: boolean;
+  /**
+   * Bendable leads: plug `pin` sits at local x = props[key] on the line through the other plug (local +x axis),
+   * so the editor can lengthen/shorten the leads to reach holes (e.g. a resistor from a row into a power rail).
+   */
+  stretch?: { pin: string; key: string; min: number; max: number; natural: number };
 }
 
 export interface ComponentInstance {

@@ -130,6 +130,7 @@
   "props.accessory": "Аксессуар без электрических выводов.",
   "prop.color": "Цвет светодиода",
   "prop.resistance": "Сопротивление",
+  "prop.span": "Расстояние между выводами",
   "prop.tolerance": "Допуск",
   "prop.capColor": "Цвет колпачка",
   "prop.buzzerType": "Тип зуммера",

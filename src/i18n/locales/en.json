@@ -130,6 +130,7 @@
   "props.accessory": "Accessory without electrical pins.",
   "prop.color": "LED colour",
   "prop.resistance": "Resistance",
+  "prop.span": "Lead spacing",
   "prop.tolerance": "Tolerance",
   "prop.capColor": "Cap colour",
   "prop.buzzerType": "Buzzer type",

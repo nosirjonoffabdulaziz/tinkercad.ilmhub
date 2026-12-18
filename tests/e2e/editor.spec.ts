@@ -87,6 +87,58 @@ test.describe('desktop editor', () => {
     expect(p2.components.find((c) => c.name === 'R1')!.x).toBe(r1.x + dx);
   });
 
+  test('a rotated resistor drops into holes and bends its leads into the power rail', async ({ page }) => {
+    await openTemplate(page, 'led');
+    const a1 = await pin(page, 'R1', '1');
+    const a2 = await pin(page, 'R1', '2');
+    // select the resistor by its body and turn it upright
+    await page.mouse.click((a1.x + a2.x) / 2, (a1.y + a2.y) / 2);
+    await page.getByTestId('tool-rotr').click();
+    // after rotating, both leads sit in holes again
+    let p1 = await pin(page, 'R1', '1');
+    let p2 = await pin(page, 'R1', '2');
+    const bbPins = await page.evaluate(() => {
+      const h = (window as unknown as { __ilmhub: Hooks }).__ilmhub;
+      const out: { id: string; x: number; y: number }[] = [];
+      for (const r of ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J'])
+        for (let c = 1; c <= 63; c++) {
+          const q = h.pinClient('BB1', `${r}${c}`);
+          if (q) out.push({ id: `${r}${c}`, ...q });
+        }
+      for (const r of ['TN', 'TP', 'BN', 'BP'])
+        for (let k = 1; k <= 60; k++) {
+          const q = h.pinClient('BB1', `${r}${k}`);
+          if (q) out.push({ id: `${r}${k}`, ...q });
+        }
+      return out;
+    });
+    const holeAt = (q: { x: number; y: number }) => bbPins.find((b) => Math.hypot(b.x - q.x, b.y - q.y) < 1.5);
+    expect(holeAt(p1)).toBeTruthy();
+    expect(holeAt(p2)).toBeTruthy();
+    // drag it so the upper lead goes to row a and the lower lead hangs over the bottom rails
+    const top = p1.y < p2.y ? p1 : p2;
+    const target = bbPins.find((b) => b.id === 'A30')!;
+    const grab = { x: (p1.x + p2.x) / 2, y: (p1.y + p2.y) / 2 };
+    await page.mouse.move(grab.x, grab.y);
+    await page.mouse.down();
+    await page.mouse.move(grab.x + (target.x - top.x) / 2, grab.y + (target.y - top.y) / 2, { steps: 6 });
+    await page.mouse.move(grab.x + target.x - top.x + 2, grab.y + target.y - top.y + 2, { steps: 6 });
+    await page.mouse.up();
+    p1 = await pin(page, 'R1', '1');
+    p2 = await pin(page, 'R1', '2');
+    const h1 = holeAt(p1);
+    const h2 = holeAt(p2);
+    expect(h1).toBeTruthy();
+    expect(h2).toBeTruthy();
+    const ids = [h1!.id, h2!.id].sort();
+    expect(ids.some((i) => i === 'A30')).toBe(true);
+    expect(ids.some((i) => i.startsWith('BN') || i.startsWith('BP'))).toBe(true);
+    expect(await connected(page, 'R1', h1!.id === 'A30' ? '1' : '2', 'BB1', 'A30')).toBe(true);
+  });
+      console.log(JSON.stringify(info));
+    }
+  });
+
   test('wire connects exact pins and stays attached after move and rotate', async ({ page }) => {
     await freshEditor(page);
     await page.getByTestId('lib-led-red').click();

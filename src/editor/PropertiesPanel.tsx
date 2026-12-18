@@ -102,7 +102,7 @@ function ComponentProps({ inst }: { inst: ComponentInstance }) {
           data-testid="prop-name"
         />
       </Field>
-      {(def.props ?? []).map((p) => (
+      {(def.props ?? []).filter((p) => !p.hidden).map((p) => (
         <Field key={p.key} label={t(p.label)}>
           <PropControl def={p} value={inst.props[p.key]} onChange={(v) => st.setComponentProps(inst.id, { [p.key]: v })} />
         </Field>

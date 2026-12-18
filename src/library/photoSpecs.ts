@@ -16,12 +16,12 @@ export const PHOTO_SPECS: Record<string, PhotoSpec> = {
     "file": "breadboard_mb102.webp",
     "img": [
       0.0,
-      6.25,
+      -3.75,
       700.0,
       237.5
     ],
     "w": 700,
-    "h": 244,
+    "h": 234,
     "pins": {}
   },
   "led_5mm": {

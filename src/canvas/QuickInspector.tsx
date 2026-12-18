@@ -45,7 +45,7 @@ export function QuickInspector() {
       <Row label={t('props.name')}>
         <NameInput key={inst.id} value={inst.name} onCommit={(v) => st.setComponentName(inst.id, v)} />
       </Row>
-      {(def.props ?? []).map((p) => (
+      {(def.props ?? []).filter((p) => !p.hidden).map((p) => (
         <Row key={p.key} label={t(p.label)}>
           <PropControl def={p} value={inst.props[p.key]} onChange={(v) => st.setComponentProps(inst.id, { [p.key]: v })} />
         </Row>

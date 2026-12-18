@@ -68,9 +68,15 @@ export const resistorDef: ComponentDef = {
   w: 40,
   h: 20,
   variant: 'Axial 1/4 W THT resistor, 4 × 0.1" lead spacing',
-  pins: [pin('1', 'Terminal 1', 0, 10, 'passive', 'plug', { required: true }), pin('2', 'Terminal 2', 40, 10, 'passive', 'plug', { required: true })],
+  pins: (p) => [
+    pin('1', 'Terminal 1', 0, 10, 'passive', 'plug', { required: true }),
+    pin('2', 'Terminal 2', num(p.span, 40), 10, 'passive', 'plug', { required: true }),
+  ],
+  stretch: { pin: '2', key: 'span', min: 25, max: 90, natural: 40 },
   props: [
     { key: 'resistance', label: 'prop.resistance', type: 'number', default: 220, min: 1, max: 10_000_000, step: 1, unit: 'Ω' },
+    // distance between the lead ends (10 = one hole); set by the editor when the leads are bent into holes
+    { key: 'span', label: 'prop.span', type: 'number', default: 40, min: 25, max: 90, step: 0.5, hidden: true },
     {
       key: 'tolerance',
       label: 'prop.tolerance',

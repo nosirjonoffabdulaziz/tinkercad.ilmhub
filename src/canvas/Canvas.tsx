@@ -1,8 +1,9 @@
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState, type DragEvent as RDragEvent, type MouseEvent as RMouseEvent, type PointerEvent as RPointerEvent } from 'react';
-import type { CircuitData, ComponentInstance, Point, SelectionItem, WorldPin } from '../types';
+import type { CircuitData, ComponentInstance, Point, PropValue, SelectionItem, WorldPin } from '../types';
 import { useEditor } from '../stores/editorStore';
 import { getDef, LIBRARY } from '../library/registry';
 import { PinIndex } from '../wiring/pinIndex';
+import { socketFit } from '../wiring/socketFit';
 import { buildNetlist, netMembers, pointsToRoundedPath, worldPins, findWorldPin } from '../wiring/netlist';
 import { WIRE_DARK, WIRE_HEX } from '../wiring/colors';
 import { pivotOf } from '../utils/geometry';
@@ -27,31 +28,6 @@ type Mode =
   | { kind: 'empty'; sx: number; sy: number; world: Point; pointerType: string; vx: number; vy: number; panning: boolean }
   | { kind: 'bend'; wire: string; idx: number; moved: boolean }
   | { kind: 'pinch'; d0: number; mid0: Point; view0: { x: number; y: number; zoom: number } };
-
-/**
- * Pull a part so its plug pins (legs, header pins) drop exactly into nearby sockets (breadboard holes,
- * female headers). Returns the correction and the sockets that receive a pin.
- */
-function socketSnap(inst: ComponentInstance, idx: PinIndex, r: number): { dx: number; dy: number; keys: string[] } | null {
-  const plugs = worldPins(inst).filter((p) => p.pin.mate === 'plug');
-  if (!plugs.length) return null;
-  const notSocket = (q: WorldPin) => q.pin.mate !== 'socket';
-  let best: { dx: number; dy: number; d: number } | null = null;
-  for (const wp of plugs) {
-    const s = idx.nearest(wp.x, wp.y, r, notSocket);
-    if (s) {
-      const d = Math.hypot(s.x - wp.x, s.y - wp.y);
-      if (!best || d < best.d) best = { dx: s.x - wp.x, dy: s.y - wp.y, d };
-    }
-  }
-  if (!best) return null;
-  const keys: string[] = [];
-  for (const wp of plugs) {
-    const s = idx.nearest(wp.x + best.dx, wp.y + best.dy, 0.8, notSocket);
-    if (s) keys.push(s.key);
-  }
-  return { dx: best.dx, dy: best.dy, keys };
-}
 
 const isTypingTarget = (el: EventTarget | null) => {
   const e = el as HTMLElement | null;
@@ -371,22 +347,26 @@ export function Canvas() {
         dy = snap(dy);
       }
       // legs snap into breadboard holes while dragging (magnet), with the target holes highlighted
+      let magnetProps: Record<string, PropValue> | null = null;
       if (m.magnet) {
         const o = m.comps.get(m.magnet.id);
         const cur = st.project?.components.find((c) => c.id === m.magnet!.id);
         if (o && cur) {
-          const res = socketSnap({ ...cur, x: o.x + dx, y: o.y + dy }, m.magnet.idx, 7);
+          const res = socketFit({ ...cur, x: o.x + dx, y: o.y + dy }, m.magnet.idx, 7);
           if (res) {
             dx += res.dx;
             dy += res.dy;
           }
+          magnetProps = res?.props ?? null;
           setDropHoles(res?.keys ?? null);
         }
       }
       st.live((d) => ({
         components: d.components.map((c) => {
           const o = m.comps.get(c.id);
-          return o && (c.x !== o.x + dx || c.y !== o.y + dy) ? { ...c, x: o.x + dx, y: o.y + dy } : c;
+          if (!o) return c;
+          const np = magnetProps && c.id === m.magnet?.id && Object.entries(magnetProps).some(([k, v]) => c.props[k] !== v) ? { ...c.props, ...magnetProps } : c.props;
+          return c.x !== o.x + dx || c.y !== o.y + dy || np !== c.props ? { ...c, x: o.x + dx, y: o.y + dy, props: np } : c;
         }),
         notes: d.notes.map((n) => {
           const o = m.notes.get(n.id);
@@ -509,17 +489,9 @@ export function Canvas() {
     if (!p) return;
     const comp = p.components.find((c) => c.id === compId);
     if (!comp) return;
-    const idx = new PinIndex(p.components.filter((c) => c.id !== compId));
-    let best: { dx: number; dy: number; d: number } | null = null;
-    for (const wp of worldPins(comp)) {
-      if (wp.pin.mate !== 'plug') continue;
-      const s = idx.nearest(wp.x, wp.y, 6, (q) => q.pin.mate !== 'socket');
-      if (s) {
-        const d = Math.hypot(s.x - wp.x, s.y - wp.y);
-        if (!best || d < best.d) best = { dx: s.x - wp.x, dy: s.y - wp.y, d };
-      }
-    }
-    if (best && best.d > 0.01) st.live((d) => ({ ...d, components: d.components.map((c) => (c.id === compId ? { ...c, x: c.x + best!.dx, y: c.y + best!.dy } : c)) }));
+    const res = socketFit(comp, new PinIndex(p.components.filter((c) => c.id !== compId)), 6);
+    if (res && (Math.hypot(res.dx, res.dy) > 0.01 || res.props))
+      st.live((d) => ({ ...d, components: d.components.map((c) => (c.id === compId ? { ...c, x: c.x + res.dx, y: c.y + res.dy, props: res.props ? { ...c.props, ...res.props } : c.props } : c)) }));
   };
 
   const onDoubleClick = (e: RMouseEvent) => {
@@ -575,7 +547,7 @@ export function Canvas() {
     const pv = pivotOf(def);
     const x = st.snapGrid ? snap(w.x - pv.x) : w.x - pv.x;
     const y = st.snapGrid ? snap(w.y - pv.y) : w.y - pv.y;
-    const res = socketSnap({ id: '__drop', type, x, y, rot: 0, name: '', props: {} }, getPinIndex(), 7);
+    const res = socketFit({ id: '__drop', type, x, y, rot: 0, name: '', props: {} }, getPinIndex(), 7);
     return { at: { x: x + (res?.dx ?? 0) + pv.x, y: y + (res?.dy ?? 0) + pv.y }, keys: res?.keys ?? null };
   };
   const onDragOver = (e: RDragEvent) => {

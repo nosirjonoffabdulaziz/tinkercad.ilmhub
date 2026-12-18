@@ -46,4 +46,16 @@ export class PinIndex {
       }
     return best;
   }
+
+  /** All pins within radius r (world units). */
+  within(x: number, y: number, r: number, exclude?: (p: WorldPin) => boolean): WorldPin[] {
+    const out: WorldPin[] = [];
+    for (let cx = Math.floor((x - r) / CELL); cx <= Math.floor((x + r) / CELL); cx++)
+      for (let cy = Math.floor((y - r) / CELL); cy <= Math.floor((y + r) / CELL); cy++) {
+        const arr = this.cells.get(`${cx},${cy}`);
+        if (!arr) continue;
+        for (const p of arr) if (!exclude?.(p) && Math.hypot(p.x - x, p.y - y) <= r) out.push(p);
+      }
+    return out;
+  }
 }

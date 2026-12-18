@@ -146,141 +146,6 @@ export const PHOTO_SPECS: Record<string, PhotoSpec> = {
       ]
     }
   },
-  "seg7_1digit_595": {
-    "file": "seg7_1digit_595.webp",
-    "img": [
-      2.188,
-      9.792,
-      55.625,
-      120.729
-    ],
-    "w": 58,
-    "h": 131,
-    "pins": {
-      "VCC": [
-        10,
-        130
-      ],
-      "GND": [
-        20,
-        130
-      ],
-      "SDI": [
-        30,
-        130
-      ],
-      "SCK": [
-        40,
-        130
-      ],
-      "LATCH": [
-        50,
-        130
-      ],
-      "VCC_O": [
-        10,
-        10
-      ],
-      "GND_O": [
-        20,
-        10
-      ],
-      "SDO": [
-        30,
-        10
-      ],
-      "SCK_O": [
-        40,
-        10
-      ],
-      "LATCH_O": [
-        50,
-        10
-      ]
-    }
-  },
-  "tm1637_4digit": {
-    "file": "tm1637_4digit.webp",
-    "img": [
-      4.896,
-      5.312,
-      155.729,
-      79.375
-    ],
-    "w": 161,
-    "h": 85,
-    "pins": {
-      "CLK": [
-        160,
-        30
-      ],
-      "DIO": [
-        160,
-        40
-      ],
-      "VCC": [
-        160,
-        50
-      ],
-      "GND": [
-        160,
-        60
-      ]
-    }
-  },
-  "max7219_matrix": {
-    "file": "max7219_matrix.webp",
-    "img": [
-      9.306,
-      8.75,
-      226.389,
-      122.5
-    ],
-    "w": 236,
-    "h": 132,
-    "pins": {
-      "VCC": [
-        10,
-        50
-      ],
-      "GND": [
-        10,
-        60
-      ],
-      "DIN": [
-        10,
-        70
-      ],
-      "CS": [
-        10,
-        80
-      ],
-      "CLK": [
-        10,
-        90
-      ],
-      "VCC_O": [
-        235.0,
-        50
-      ],
-      "GND_O": [
-        235.0,
-        60
-      ],
-      "DOUT": [
-        235.0,
-        70
-      ],
-      "CS_O": [
-        235.0,
-        80
-      ],
-      "CLK_O": [
-        235.0,
-        90
-      ]
-    }
-  },
   "hc_sr04": {
     "file": "hc_sr04.webp",
     "img": [
@@ -568,43 +433,6 @@ export const PHOTO_SPECS: Record<string, PhotoSpec> = {
     "h": 270,
     "pins": {}
   },
-  "uln2003_driver": {
-    "file": "uln2003_driver.webp",
-    "img": [
-      9.082,
-      2.347,
-      256.531,
-      147.143
-    ],
-    "w": 266,
-    "h": 150,
-    "pins": {
-      "IN1": [
-        10,
-        30
-      ],
-      "IN2": [
-        10,
-        40
-      ],
-      "IN3": [
-        10,
-        50
-      ],
-      "IN4": [
-        10,
-        60
-      ],
-      "GND": [
-        48.06,
-        130
-      ],
-      "VCC": [
-        58.06,
-        130
-      ]
-    }
-  },
   "water_level_hw038": {
     "file": "water_level_hw038.webp",
     "img": [
@@ -685,59 +513,6 @@ export const PHOTO_SPECS: Record<string, PhotoSpec> = {
       "b": [
         40,
         70
-      ]
-    }
-  },
-  "rtc_ds3231": {
-    "file": "rtc_ds3231.webp",
-    "img": [
-      9.383,
-      2.593,
-      154.877,
-      84.815
-    ],
-    "w": 165,
-    "h": 88,
-    "pins": {
-      "32K": [
-        10,
-        20
-      ],
-      "SQW": [
-        10,
-        30
-      ],
-      "SCL": [
-        10,
-        40
-      ],
-      "SDA": [
-        10,
-        50
-      ],
-      "VCC": [
-        10,
-        60
-      ],
-      "GND": [
-        10,
-        70
-      ],
-      "SCL2": [
-        157.41,
-        30
-      ],
-      "SDA2": [
-        157.41,
-        40
-      ],
-      "VCC2": [
-        157.41,
-        50
-      ],
-      "GND2": [
-        157.41,
-        60
       ]
     }
   },
@@ -914,31 +689,6 @@ export const PHOTO_SPECS: Record<string, PhotoSpec> = {
       ]
     }
   },
-  "dht11_module": {
-    "file": "dht11_module.webp",
-    "img": [
-      4.394,
-      7.273,
-      116.111,
-      65.758
-    ],
-    "w": 121,
-    "h": 74,
-    "pins": {
-      "DATA": [
-        120,
-        30
-      ],
-      "GND": [
-        120,
-        40
-      ],
-      "VCC": [
-        120,
-        50
-      ]
-    }
-  },
   "buzzer@active": {
     "file": "buzzer-active.webp",
     "img": [
@@ -1002,40 +752,16 @@ export const PHOTO_SPECS: Record<string, PhotoSpec> = {
       ]
     }
   },
-  "jumper@mm": {
-    "file": "jumper-mm.webp",
+  "breadboard_half": {
+    "file": "breadboard_half.webp",
     "img": [
       0.0,
-      0.0,
-      144.8,
-      16.0
+      -3.75,
+      380.0,
+      237.5
     ],
-    "w": 145,
-    "h": 16,
-    "pins": {}
-  },
-  "jumper@mf": {
-    "file": "jumper-mf.webp",
-    "img": [
-      0.0,
-      0.0,
-      144.85,
-      16.0
-    ],
-    "w": 145,
-    "h": 16,
-    "pins": {}
-  },
-  "jumper@ff": {
-    "file": "jumper-ff.webp",
-    "img": [
-      0.0,
-      0.0,
-      144.9,
-      16.0
-    ],
-    "w": 145,
-    "h": 16,
+    "w": 380,
+    "h": 234,
     "pins": {}
   }
 };

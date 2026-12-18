@@ -16,7 +16,7 @@ wires, plug parts into an 830-hole breadboard and check their wiring with basic 
 
 - **Circuit editor** — infinite canvas, dot grid, zoom (wheel, pinch) and pan (drag the empty canvas,
   Space+drag), Shift+drag box selection, multi-selection, group move, 90° rotation, duplicate, delete, notes, undo/redo (full state incl. wires).
-- **33 kit entries** (42 selectable items incl. sub-components/variants, LEDs in red, green, yellow and blue) drawn from the IlmHub 27-part photo pack (`assets/components-27`, converted by `scripts/build-parts.py` into `public/parts/*.webp` + pin maps) and
+- **35 kit entries** (44 selectable items incl. variants: LEDs in four colours, long/short breadboard, SMD/DIP UNO, DHT11/DHT22, 1- and 4-channel relays). Part pictures come from the IlmHub 27-part photo pack (`assets/components-27`, converted by `scripts/build-parts.py` into `public/parts/*.webp` + pin maps); the newer modules (PIR, MQ-2, soil sensor, HC-05, DS1302, DHT11/22, MAX7219, 4-relay, 28BYJ-48 + ULN2003, TT motor, USB cable, classic UNO) are original vector drawings in `src/library/parts/modules.ts`, and
   structured definitions: id, name, category, artwork, size, pin list (local coordinates, electrical role,
   label, mating type), configurable properties and explicitly identified hardware variant + pinout source.
 - **Pin system** — every real pin is interactive: hover (desktop) or tap (touch) shows a small label with
@@ -39,9 +39,11 @@ wires, plug parts into an 830-hole breadboard and check their wiring with basic 
 - **Import / export** — PNG, SVG (whole circuit, not only the viewport), project JSON, JSON import with
   validation (malformed/unsupported files rejected; nothing executed), printable component list,
   printable pin-to-pin connection table and CSV.
-- **12 templates** — power from the Arduino POWER header (5V → +, GND → −) enters the bottom rails at the
-  right end of the breadboard; the split MB102 rails are joined with short bridge wires. Templates: single LED, traffic light, button + LED, potentiometer, HC-SR04, HC-SR04 + buzzer,
-  RGB LED, LCD I2C, servo, RFID RC522, keypad 4×4, TM1637. All pass the design checks (unit-tested).
+- **30 ready-made projects** in three levels (easy / medium / hard) on a long (830) or short (400) breadboard.
+  The Arduino sits under the board with its header facing it; signal wires run through lanes chosen for the
+  fewest crossings, analog pins come round the right side of the Arduino. On the long board 5 V / GND enter the
+  left end of the bottom rails (right side stays free for modules); on the short board they enter the right end.
+  Top rails, when needed, are bridged through rail gaps. Every project passes the design checks (unit-tested).
 - **Tinkercad-like editing** — one clean toolbar row (rarely used tools in a "⋯" menu), plain canvas, a
   small floating inspector (name + settings) for the selected part or wire, wires drawn live in their
   colour with rounded bends and blue alignment guides, parts dragged from the panel follow the cursor as
@@ -100,7 +102,7 @@ src/
   validation/   basic design checks
   stores/       Zustand editor store (undo/redo, transactions), settings, IndexedDB repository
   i18n/         dictionaries (en, ru, uz, uz-cyrl), orthography (new alphabet, Cyrillic transliteration)
-  templates/    12 templates + exact placement builder
+  templates/    30 projects + kit.ts (board/Arduino layout, lane router, header placement)
   pages/        Dashboard, Templates, Library, Editor
   utils/        geometry, exporters (SVG/PNG/JSON), importer/validator, formatting, ids
   hooks/        routing, keyboard shortcuts, autosave

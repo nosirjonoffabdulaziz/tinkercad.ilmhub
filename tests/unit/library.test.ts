@@ -4,15 +4,17 @@ import { BB_COLS, breadboardNets, breadboardPins } from '../../src/library/bread
 import { resolvePins } from '../../src/utils/geometry';
 
 describe('component library', () => {
-  it('covers all 33 kit entries', () => {
+  it('covers all 35 kit entries', () => {
     const nos = new Set(LIBRARY.map((e) => e.kitNo));
-    expect(nos.size).toBe(33);
-    for (let i = 1; i <= 33; i++) expect(nos.has(i)).toBe(true);
+    expect(nos.size).toBe(35);
+    for (let i = 1; i <= 35; i++) expect(nos.has(i)).toBe(true);
   });
 
   it('every library entry resolves to a definition or a jumper wire kind', () => {
     for (const e of LIBRARY) expect(!!(e.wireKind || (e.type && getDef(e.type)))).toBe(true);
-    expect(LIBRARY.filter((e) => e.wireKind).map((e) => e.wireKind)).toEqual(['mm', 'mf', 'ff']);
+    // jumper wires are drawn with the wire tool, not taken from the library
+    expect(LIBRARY.filter((e) => e.wireKind).length).toBe(0);
+    for (const t of ['rfid_card', 'rfid_fob', 'tm1637_4digit', 'seg7_1digit_595', 'rtc_ds3231']) expect(LIBRARY.some((e) => e.type === t)).toBe(false);
   });
 
   it('every definition renders and has unique, in-bounds pins', () => {
@@ -65,14 +67,22 @@ describe('verified pin maps', () => {
     expect(labels('hc_sr04')).toEqual(['VCC', 'TRIG', 'ECHO', 'GND']);
     expect(labels('lcd1602_i2c')).toEqual(['GND', 'VCC', 'SDA', 'SCL']);
     expect(labels('tm1637_4digit')).toEqual(['CLK', 'DIO', 'VCC', 'GND']);
-    expect(labels('max7219_matrix').slice(0, 5)).toEqual(['VCC', 'GND', 'DIN', 'CS', 'CLK']);
+    expect(labels('max7219_matrix').slice(0, 5)).toEqual(['VCC', 'GND', 'DIN', 'CS (LOAD)', 'CLK']);
+    expect(labels('pir_hcsr501').map((x) => x.split(' ')[0])).toEqual(['VCC', 'OUT', 'GND']);
+    expect(labels('hc05_bluetooth').map((x) => x.split(' ')[0])).toEqual(['STATE', 'RXD', 'TXD', 'GND', 'VCC', 'EN']);
+    expect(labels('rtc_ds1302').map((x) => x.split(' ')[0])).toEqual(['VCC', 'GND', 'CLK', 'DAT', 'RST']);
+    expect(labels('mq2_gas').map((x) => x.split(' ')[0])).toEqual(['A0', 'D0', 'GND', 'VCC']);
+    expect(labels('soil_moisture').map((x) => x.split(' ')[0])).toEqual(['A0', 'D0', 'GND', 'VCC']);
+    expect(labels('dht22_module').map((x) => x.split(' ')[0])).toEqual(['GND', 'VCC', 'DAT']);
+    expect(labels('relay_4ch').slice(0, 6).map((x) => x.split(' ')[0])).toEqual(['GND', 'IN1', 'IN2', 'IN3', 'IN4', 'VCC']);
+    expect(labels('uln2003_driver').map((x) => x.split(' ')[0])).toEqual(['IN1', 'IN2', 'IN3', 'IN4', '−', '+']);
     expect(labels('rfid_rc522').slice().reverse()).toEqual(['SDA/SS', 'SCK', 'MOSI', 'MISO', 'IRQ', 'GND', 'RST', '3.3V']);
     expect(labels('joystick_ky023')).toEqual(['GND', '+5V', 'VRx', 'VRy', 'SW']);
     expect(labels('rtc_ds3231').slice(0, 6)).toEqual(['32K', 'SQW', 'SCL', 'SDA', 'VCC', 'GND']);
     expect(labels('keypad_4x4_membrane').map((x) => x.split(' · ')[1])).toEqual(['R1', 'R2', 'R3', 'R4', 'C1', 'C2', 'C3', 'C4']);
     expect(labels('keypad_4x4_pcb')).toEqual(['C4', 'C3', 'C2', 'C1', 'R1', 'R2', 'R3', 'R4']);
     expect(labels('ir_vs1838b')).toEqual(['OUT', 'GND', 'VCC']);
-    expect(labels('dht11_module')).toEqual(['VCC', 'DATA', 'GND']);
+    expect(labels('dht11_module').map((x) => x.split(' ')[0])).toEqual(['VCC', 'GND', 'DATA']);
     expect(labels('servo_sg90')).toEqual(['GND (brown)', 'VCC (red, 4.8–6 V)', 'SIGNAL (orange)']);
     expect(labels('led_5mm')).toEqual(['Anode (+)', 'Cathode (−)']);
     expect(labels('rgb_led')).toEqual(['R', 'Common (−)', 'G', 'B']);

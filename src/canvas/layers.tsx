@@ -1,18 +1,20 @@
 import { memo, useMemo } from 'react';
 import type { CircuitData, ComponentInstance, Note, PropValue, SelectionItem, Wire } from '../types';
 import { getDef } from '../library/registry';
+import { uprightTexts } from '../library/art/upright';
 import { svgTransform } from '../utils/geometry';
 import { findWorldPin, pointsToRoundedPath, wirePoints } from '../wiring/netlist';
 import { WIRE_DARK, WIRE_HEX } from '../wiring/colors';
 import { noteHeight, noteLines } from '../utils/exporters';
 
 const renderCache = new Map<string, string>();
-function renderArt(type: string, props: Record<string, PropValue>): string {
-  const key = `${type}|${JSON.stringify(props)}`;
+function renderArt(type: string, props: Record<string, PropValue>, flip = false): string {
+  const key = `${type}|${flip ? 1 : 0}|${JSON.stringify(props)}`;
   const hit = renderCache.get(key);
   if (hit !== undefined) return hit;
   const def = getDef(type);
-  const s = def ? def.render(props) : '';
+  const raw = def ? def.render(props) : '';
+  const s = flip ? uprightTexts(raw) : raw;
   if (renderCache.size > 400) renderCache.clear();
   renderCache.set(key, s);
   return s;
@@ -20,7 +22,8 @@ function renderArt(type: string, props: Record<string, PropValue>): string {
 
 export const ComponentView = memo(function ComponentView({ inst, selected }: { inst: ComponentInstance; selected: boolean }) {
   const def = getDef(inst.type);
-  const html = useMemo(() => renderArt(inst.type, inst.props), [inst.type, inst.props]);
+  const flip = inst.rot === 180;
+  const html = useMemo(() => renderArt(inst.type, inst.props, flip), [inst.type, inst.props, flip]);
   if (!def) return null;
   return (
     <g transform={svgTransform(inst, def)} data-hit="comp" data-id={inst.id}>

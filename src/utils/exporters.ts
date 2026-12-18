@@ -1,3 +1,4 @@
+import { uprightTexts } from '../library/art/upright';
 import type { CircuitData, Project, Wire } from '../types';
 import { getDef } from '../library/registry';
 import { svgDefs } from '../library/art/defs';
@@ -83,7 +84,8 @@ export function buildCircuitSVG(data: CircuitData, opts: { background?: string; 
   for (const c of data.components) {
     const def = getDef(c.type);
     if (!def) continue;
-    body += `<g transform="${svgTransform(c, def)}">${def.render(c.props)}</g>`;
+    const art = def.render(c.props);
+    body += `<g transform="${svgTransform(c, def)}">${c.rot === 180 ? uprightTexts(art) : art}</g>`;
   }
   for (const w of data.wires) body += wireSvg(data, w);
   body += junctionSvg(data);

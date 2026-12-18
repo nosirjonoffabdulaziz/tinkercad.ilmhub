@@ -100,11 +100,18 @@ describe('basic design checks', () => {
 });
 
 describe('templates', () => {
-  it('provides 12 low-voltage templates', () => {
-    expect(TEMPLATES.length).toBe(12);
+  it('provides 30 low-voltage projects in three levels on long and short boards', () => {
+    expect(TEMPLATES.length).toBe(30);
     const ids = TEMPLATES.map((t) => t.id);
-    for (const id of ['led', 'traffic', 'button', 'pot', 'ultrasonic', 'ultrasonicBuzzer', 'rgb', 'lcd', 'servo', 'rfid', 'keypad', 'tm1637']) expect(ids).toContain(id);
-    for (const t of TEMPLATES) expect(t.build().components.some((c) => c.type === 'relay_ky019')).toBe(false);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const id of ['led', 'traffic', 'buttonLed', 'pot', 'ultrasonic', 'parking', 'rgb', 'lcd', 'servo', 'rfid', 'keypadLock', 'digit1', 'relay4', 'bluetooth']) expect(ids).toContain(id);
+    for (const l of ['easy', 'medium', 'hard'] as const) expect(TEMPLATES.filter((t) => t.level === l).length).toBeGreaterThan(5);
+    for (const t of TEMPLATES) {
+      const d = t.build();
+      expect(d.components.some((c) => c.type === (t.board === 'long' ? 'breadboard_mb102' : 'breadboard_half'))).toBe(true);
+      // low voltage only: USB 5 V and at most a 9 V battery
+      expect(d.components.every((c) => !/mains|230/i.test(c.type))).toBe(true);
+    }
   });
   it('every template wire references real pins and passes the error/warning checks', () => {
     for (const t of TEMPLATES) {
@@ -125,9 +132,13 @@ describe('templates', () => {
   it('verified template connections (LED, RFID SPI, LCD I2C)', () => {
     const led = TEMPLATES.find((t) => t.id === 'led')!.build();
     const name = (d: typeof led, n: string) => d.components.find((c) => c.name === n)!.id;
-    expect(same(led, name(led, 'R1'), '2', name(led, 'UNO1'), 'D13')).toBe(true);
-    expect(same(led, name(led, 'LED1'), 'anode', name(led, 'R1'), '1')).toBe(true);
-    expect(same(led, name(led, 'LED1'), 'cathode', name(led, 'UNO1'), 'GND_P1')).toBe(true);
+    expect(same(led, name(led, 'LED1'), 'anode', name(led, 'UNO1'), 'D13')).toBe(true);
+    expect(same(led, name(led, 'LED1'), 'cathode', name(led, 'R1'), '1')).toBe(true);
+    expect(same(led, name(led, 'R1'), '2', name(led, 'UNO1'), 'GND_P1')).toBe(true);
+    const bt = TEMPLATES.find((t) => t.id === 'bluetooth')!.build();
+    // HC-05 RXD sits on the 1 kΩ / 2 kΩ divider, never straight on a 5 V pin
+    expect(same(bt, name(bt, 'BT1'), 'RXD', name(bt, 'UNO1'), 'D3')).toBe(false);
+    expect(same(bt, name(bt, 'BT1'), 'TXD', name(bt, 'UNO1'), 'D2')).toBe(true);
     const rf = TEMPLATES.find((t) => t.id === 'rfid')!.build();
     for (const [a, b] of [['SDA', 'D10'], ['SCK', 'D13'], ['MOSI', 'D11'], ['MISO', 'D12'], ['RST', 'D9'], ['3V3', '3V3'], ['GND', 'GND_T']])
       expect(same(rf, name(rf, 'RFID1'), a, name(rf, 'UNO1'), b)).toBe(true);

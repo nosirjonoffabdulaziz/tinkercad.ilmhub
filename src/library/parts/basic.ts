@@ -474,7 +474,7 @@ export const seg5641Def: ComponentDef = {
   render: () => {
     let inner = '';
     for (let i = 0; i < 4; i++) inner += sevenSegDigitWrapper(22 + i * 40, 19, 24, 42);
-    return sevenSegBody(190, 80, inner, '5641AS') + pinPads(seg5641Pins());
+    return sevenSegBody(190, 80, inner, '5461AS') + pinPads(seg5641Pins());
   },
   source: 'KYX-5461AS / 5461AS pin table: 1 E, 2 D, 3 DP, 4 C, 5 G, 6 D4, 7 B, 8 D3, 9 D2, 10 F, 11 A, 12 D1.',
   pinOrderVerified: true,

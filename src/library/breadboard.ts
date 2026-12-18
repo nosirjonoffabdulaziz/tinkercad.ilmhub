@@ -31,22 +31,39 @@ export const RAIL_X: number[] = (() => {
   return xs;
 })();
 
-let cachedPins: PinDef[] | null = null;
-export function breadboardPins(): PinDef[] {
-  if (cachedPins) return cachedPins;
+/** Half-size (400 tie-point) board: columns 1–30, rails of 25 holes. */
+export const BBH_COLS = 30;
+export const BBH_W = 380;
+export const RAIL_X_HALF: number[] = RAIL_X.filter((x) => x <= 340);
+
+const pinCache = new Map<number, PinDef[]>();
+export function breadboardPins(cols = BB_COLS): PinDef[] {
+  const hit = pinCache.get(cols);
+  if (hit) return hit;
+  const railX = cols === BB_COLS ? RAIL_X : RAIL_X_HALF;
   const pins: PinDef[] = [];
   for (const r of RAILS) {
-    RAIL_X.forEach((x, i) => {
+    railX.forEach((x, i) => {
       pins.push({ id: `${r.id}${i + 1}`, label: `${r.sign} rail ${i + 1}`, x, y: r.y, kind: 'passive', mate: 'socket', tags: ['rail', r.sign === '+' ? 'rail+' : 'rail-'] });
     });
   }
   for (const row of BB_ROWS) {
-    for (let c = 1; c <= BB_COLS; c++) {
+    for (let c = 1; c <= cols; c++) {
       pins.push({ id: `${row}${c}`, label: `${row}${c}`, x: colX(c), y: ROW_Y[row], kind: 'passive', mate: 'socket', tags: ['terminal'] });
     }
   }
-  cachedPins = pins;
+  pinCache.set(cols, pins);
   return pins;
+}
+
+export function breadboardHalfNets(): string[][] {
+  const nets: string[][] = [];
+  for (let c = 1; c <= BBH_COLS; c++) {
+    nets.push(['A', 'B', 'C', 'D', 'E'].map((r) => `${r}${c}`));
+    nets.push(['F', 'G', 'H', 'I', 'J'].map((r) => `${r}${c}`));
+  }
+  for (const r of RAILS) nets.push(RAIL_X_HALF.map((_, i) => `${r.id}${i + 1}`));
+  return nets;
 }
 
 export function breadboardNets(props: Record<string, PropValue>): string[][] {
@@ -146,6 +163,21 @@ export const breadboardDef: ComponentDef = {
   ],
   render: breadboardArt,
   source: 'MB102 830-point layout: 63×10 terminal holes, 4×50 rail holes in groups of 5; split-rail variant common on MB-102.',
+  pinOrderVerified: true,
+  isBreadboard: true,
+};
+
+export const breadboardHalfDef: ComponentDef = {
+  type: 'breadboard_half',
+  i18n: 'breadboardHalf',
+  category: 'basic',
+  w: BBH_W,
+  h: BB_H,
+  variant: 'Half-size 400 tie points (300 + 100): 30 columns × rows a–j, four 25-hole power rails',
+  pins: () => breadboardPins(BBH_COLS),
+  internalNets: () => breadboardHalfNets(),
+  render: () => breadboardArt({ rails: 'continuous' }),
+  source: '400-point solderless breadboard layout: 30×10 terminal holes, 4×25 rail holes in groups of 5.',
   pinOrderVerified: true,
   isBreadboard: true,
 };

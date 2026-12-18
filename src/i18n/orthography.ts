@@ -15,6 +15,7 @@ const BRANDS = [
   'IlmHub',
   'Circuits',
   'Arduino',
+  'Bluetooth',
   'Breadboard',
   'breadboard',
   'Jumper',

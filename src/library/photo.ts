@@ -49,7 +49,9 @@ type Cfg = {
   /** keep the original vector artwork and pins for these props */
   legacy?: (p: Record<string, PropValue>) => boolean;
   /** draw the picture itself (instead of the plain image), e.g. with bent / lengthened leads */
-  picture?: (spec: PhotoSpec, p: Record<string, PropValue>, filter?: string) => string;
+  picture?: (spec: PhotoSpec, p: Record<string, PropValue>, filter: string | undefined, orig: (p: Record<string, PropValue>) => string) => string;
+  /** these props are drawn as vector art (no picture thumbnail) */
+  vector?: (p: Record<string, PropValue>) => boolean;
   /** final adjustment of the pins for these props */
   pins?: (pins: PinDef[], p: Record<string, PropValue>) => PinDef[];
 };
@@ -99,6 +101,15 @@ const CFG: Record<string, Cfg> = {
     },
   },
   buzzer: { key: (p) => (p.type === 'passive' ? 'buzzer@passive' : 'buzzer@active') },
+  // classic UNO (DIP ATmega328P) is vector art with the same header positions as the SMD/CH340 picture
+  arduino_uno_r3: {
+    vector: (p) => p.board === 'dip',
+    picture: (spec, p, f, orig) => (p.board === 'dip' ? `<g transform="translate(6 0)">${orig(p)}</g>` : photoImage(spec, f)),
+    pins: (pins, p) =>
+      p.board === 'dip'
+        ? pins.map((q) => (q.id === 'USB' ? { ...q, x: 14, y: 58 } : q.id === 'DC_POS' ? { ...q, x: 16, y: 162 } : q.id === 'DC_NEG' ? { ...q, x: 16, y: 176 } : q))
+        : pins,
+  },
   battery_9v_connector: { legacy: (p) => p.end === 'leads' },
   lcd1602_i2c: {
     overlay: (spec, p) => {
@@ -130,7 +141,7 @@ export function specFor(type: string, props: Record<string, PropValue>): PhotoSp
 /** Library thumbnail (HTML <img>) for a part drawn from the pack, or null. */
 export function photoThumb(type: string, props: Record<string, PropValue>): { src: string; filter?: string } | null {
   const cfg = CFG[type];
-  if (cfg?.legacy?.(props)) return null;
+  if (cfg?.legacy?.(props) || cfg?.vector?.(props)) return null;
   const spec = specFor(type, props);
   if (!spec) return null;
   const t = cfg?.tint?.(props);
@@ -170,7 +181,7 @@ export function withPhoto(def: ComponentDef, extraRender?: (spec: PhotoSpec, p: 
       if (cfg.legacy?.(props)) return origRender(props);
       const spec = specFor(def.type, props) ?? base;
       const filter = tintId(cfg.tint?.(props));
-      let s = cfg.picture ? cfg.picture(spec, props, filter) : photoImage(spec, filter);
+      let s = cfg.picture ? cfg.picture(spec, props, filter, origRender) : photoImage(spec, filter);
       if (cfg.overlay) s += cfg.overlay(spec, props);
       if (extraRender) s += extraRender(spec, props);
       return s;

@@ -60,12 +60,12 @@ const UNO_PINS: PinDef[] = [
 
 function unoArt(): string {
   const W = '#f4f7fc';
-  const BOARD = '#1b5cad';
+  const BOARD = '#00818a'; // classic Arduino teal
   let s = '';
   // board outline (UNO R3 shape, bevelled corner on the right edge)
   const outline = 'M34 0 H289 V52 L300 61 V206 a4 4 0 0 1 -4 4 H34 a4 4 0 0 1 -4 -4 V4 a4 4 0 0 1 4 -4 Z';
   s += `<path d="${outline}" transform="translate(1.6 2.6)" fill="#000" opacity=".2"/>`;
-  s += path(outline, { fill: BOARD, stroke: '#0f3f7c', sw: 1 });
+  s += path(outline, { fill: BOARD, stroke: '#005a61', sw: 1 });
   s += path('M35.5 1.6 H287.5 V52.6 L298.4 61.6 V205.6 a3 3 0 0 1 -3 3 H35 a3 3 0 0 1 -3 -3 V4 a2.4 2.4 0 0 1 2.4 -2.4 Z', { stroke: 'rgba(255,255,255,.14)', sw: 0.8 });
   // mounting holes
   for (const [mx, my] of [
@@ -188,8 +188,20 @@ export const arduinoUnoDef: ComponentDef = {
   category: 'boards',
   w: 300,
   h: 210,
-  variant: 'Arduino UNO R3 compatible · CH340G USB-serial · ATmega328P · R3 header layout (SDA/SCL near AREF)',
+  variant: 'Arduino UNO R3 · ATmega328P · R3 header layout (SDA/SCL near AREF); SMD board with CH340 USB-serial or classic DIP board',
   pins: UNO_PINS,
+  props: [
+    {
+      key: 'board',
+      label: 'prop.unoBoard',
+      type: 'select',
+      default: 'smd',
+      options: [
+        { value: 'smd', label: 'prop.unoBoard.smd' },
+        { value: 'dip', label: 'prop.unoBoard.dip' },
+      ],
+    },
+  ],
   internalNets: [
     ['GND_T', 'GND_P1', 'GND_P2', 'DC_NEG'],
     ['SDA', 'A4'],
@@ -202,30 +214,3 @@ export const arduinoUnoDef: ComponentDef = {
   pinOrderVerified: true,
 };
 
-/* ------------------------------------------------------------------ USB A–B cable */
-export const usbCableDef: ComponentDef = {
-  type: 'usb_ab_cable',
-  i18n: 'usbcable',
-  category: 'boards',
-  w: 230,
-  h: 44,
-  variant: 'USB 2.0 Type-A (computer) to Type-B (Arduino) cable; B-plug tip = connection point',
-  pins: [pin('USB_B', 'USB-B plug (5 V from PC)', 230, 22, 'power_out', 'plug', { voltage: 5, tags: ['VBUS', 'D+', 'D−', 'GND'] })],
-  render: () => {
-    let s = '';
-    // cable
-    s += path('M58 22 C100 22 110 22 150 22', { stroke: '#1f6fd6', sw: 9, extra: 'stroke-linecap="round" opacity=".9"' });
-    s += path('M58 20 C100 20 110 20 150 20', { stroke: '#6aa9f5', sw: 2, opacity: 0.6 });
-    // USB-A plug (left)
-    s += rect(0, 13, 26, 18, { fill: 'url(#ih-metal)', stroke: '#6b7280', sw: 0.7, rx: 1 });
-    s += rect(4, 18, 16, 3, { fill: '#2a2c31' }) + rect(4, 24, 16, 2.4, { fill: '#e5e7eb' });
-    s += rect(26, 9, 34, 26, { fill: '#1e5fc2', rx: 3, opacity: 0.92 }) + rect(28, 12, 30, 6, { fill: '#fff', opacity: 0.18, rx: 2 });
-    // USB-B plug (right)
-    s += rect(150, 8, 46, 28, { fill: '#1e5fc2', rx: 3, opacity: 0.92 }) + rect(153, 11, 40, 6, { fill: '#fff', opacity: 0.18, rx: 2 });
-    s += path('M196 9 h26 l8 6 v14 l-8 6 h-26 z', { fill: 'url(#ih-metal)', stroke: '#6b7280', sw: 0.7 });
-    s += text(172, 26, 'USB', { size: 6, fill: '#e6efff', weight: 800 });
-    return s;
-  },
-  source: 'USB 2.0 specification (Type-A / Type-B connectors).',
-  pinOrderVerified: true,
-};

@@ -41,7 +41,7 @@ None of the stand-ins are part of the delivered source code.
 - netlist: breadboard insertion, internal nets (SDA = A4), re-evaluation after moving;
 - design checks: short, voltage conflict, over-voltage, missing resistor, same-strip short, unconnected pins,
   part wired only to the unpowered half of a split rail;
-- all 12 templates: valid pins, no error/warning findings, specific connections (LED, RFID SPI, LCD I2C);
+- all 30 projects: valid pins, no error/warning findings, specific connections (LED, RFID SPI, LCD I2C, HC-05 divider);
 - store: add, wire with bend point, auto colour, undo/redo, duplicate with wires, delete removes wires,
   drag transaction = one undo step;
 - JSON import/export round-trip, malformed/unsupported files rejected, unknown parts skipped,
@@ -49,7 +49,7 @@ None of the stand-ins are part of the delivered source code.
 - all four dictionaries have identical keys; new-alphabet conversion and Cyrillic transliteration.
 
 ### End-to-end tests cover
-1. all 42 library items (33 kit numbers) listed; every component can be added;
+1. all 44 library items (35 kit numbers) listed; every component can be added;
 2. wire colour menu: 12 colours + Auto, recolours the selected wire;
 2c. LED legs snap into breadboard holes while dragging; parts plugged into a breadboard move with it;
 2a. a new part is fully visible; dragging the empty canvas pans; properties open only on double-click;

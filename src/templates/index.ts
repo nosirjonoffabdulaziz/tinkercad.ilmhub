@@ -1,278 +1,518 @@
-import type { CircuitData, Point, WireColor } from '../types';
-import { CircuitBuilder as B } from './builder';
+import type { CircuitData } from '../types';
+import { Proj } from './kit';
+
+export type Level = 'easy' | 'medium' | 'hard';
 
 export interface TemplateDef {
   id: string;
+  level: Level;
+  board: 'long' | 'short';
   /** i18n key prefix tpl.<id>.name / .desc */
   build: () => CircuitData;
 }
 
-const col = B.colX;
-/** Breadboard rows as printed on the MB102: j…f on the top half, e…a on the bottom half. */
-const ROW: Record<string, number> = { J: 60, I: 70, H: 80, G: 90, F: 100, E: 130, D: 140, C: 150, B: 160, A: 170 };
-const hole = (r: keyof typeof ROW, c: number): Point => ({ x: col(c), y: ROW[r] });
-/** orthogonal-looking route through a horizontal channel at y */
-const via = (a: Point, b: Point, y: number): Point[] => [
-  { x: a.x, y },
-  { x: b.x, y },
-];
+const col = Proj.col;
 
-/** Wire from a breadboard hole down/up to the nearest hole of a power rail, with square bends. */
-function toRail(b: B, bb: string, id: string, rail: 'BP' | 'BN' | 'TP' | 'TN', color: WireColor, fromRail = false) {
-  const h = b.pin(bb, id);
-  const rid = B.railHole(rail, h.x);
-  const r = b.pin(bb, rid);
-  const midY = rail[0] === 'B' ? 186 : 44; // channel between row a and the lower rails (or row j and the upper rails)
-  const pts = Math.abs(r.x - h.x) < 0.5 ? [] : [{ x: h.x, y: midY }, { x: r.x, y: midY }];
-  if (fromRail) b.wire(bb, rid, bb, id, color, [...pts].reverse());
-  else b.wire(bb, id, bb, rid, color, pts);
+/** LED with its 220 Ω resistor standing from the cathode column into the − rail; returns the anode column. */
+function led(p: Proj, anodeCol: number, color: string, ohms = 220) {
+  p.on('led_5mm', 'anode', `E${anodeCol}`, { color });
+  p.resToRail(`A${anodeCol + 1}`, 'BN', ohms);
 }
 
-/**
- * Breadboard at the origin, UNO below it, USB cable plugged in.
- * Power: UNO POWER header 5V → bottom + rail and GND → bottom − rail, both at the RIGHT end of the
- * breadboard (short, tidy route that does not cross the Arduino or the USB cable).
- * The MB102 power rails run the full length of the board (as on the picture).
- */
-function bbWithUno(b: B) {
-  const bb = b.add('breadboard_mb102', 0, 0);
-  const uno = b.add('arduino_uno_r3', 40, 300);
-  b.addAt('usb_ab_cable', 'USB_B', b.pin(uno, 'USB'));
-  const v = b.pin(uno, '5V');
-  const g = b.pin(uno, 'GND_P1');
-  const bp = b.pin(bb, 'BP50');
-  const bn = b.pin(bb, 'BN50');
-  b.wire(uno, '5V', bb, 'BP50', 'red', [
-    { x: v.x, y: v.y + 35 },
-    { x: bp.x + 30, y: v.y + 35 },
-    { x: bp.x + 30, y: bp.y },
+/** Push button across the centre channel: left legs in column c, right legs in column c + 2. */
+function button(p: Proj, c: number, cap = 'red') {
+  return p.on('push_button', '1b', `E${c}`, { cap });
+}
+
+/* ================================================================== EASY */
+
+const blink = (): CircuitData => {
+  const p = new Proj('short', { lanes: 2 });
+  led(p, 16, 'red');
+  p.ard('D13', 'A16', 'orange');
+  return p.done();
+};
+
+const buttonLed = (): CircuitData => {
+  const p = new Proj('short', { lanes: 3 });
+  led(p, 16, 'red');
+  p.ard('D13', 'A16', 'orange');
+  button(p, 22);
+  p.ard('D2', 'A22', 'yellow');
+  p.rail('A24', 'BN');
+  return p.done();
+};
+
+const traffic = (): CircuitData => {
+  const p = new Proj('short', { lanes: 4 });
+  led(p, 5, 'red');
+  led(p, 10, 'yellow');
+  led(p, 15, 'green');
+  p.ard('D12', 'A5', 'red');
+  p.ard('D11', 'A10', 'yellow');
+  p.ard('D10', 'A15', 'green');
+  return p.done();
+};
+
+const potLed = (): CircuitData => {
+  const p = new Proj('short', { lanes: 3 });
+  p.plug('potentiometer', ['1', 'w', '3'], 'E3');
+  p.rail('A3', 'BN');
+  p.rail('A7', 'BP');
+  p.ard('A0', 'A5', 'yellow');
+  led(p, 20, 'green');
+  p.ard('D9', 'A20', 'orange');
+  return p.done();
+};
+
+const nightLight = (): CircuitData => {
+  const p = new Proj('short', { lanes: 3 });
+  p.on('ldr_gl5528', '1', 'E4');
+  p.rail('A4', 'BP');
+  p.on('resistor', '1', 'D5', { resistance: 10000 });
+  p.rail('A9', 'BN');
+  p.ard('A0', 'A5', 'yellow');
+  led(p, 20, 'yellow');
+  p.ard('D9', 'A20', 'orange');
+  return p.done();
+};
+
+const melody = (): CircuitData => {
+  const p = new Proj('short', { lanes: 2 });
+  p.on('buzzer', 'pos', 'E21', { type: 'passive' });
+  p.rail('A24', 'BN');
+  p.ard('D8', 'A21', 'orange');
+  return p.done();
+};
+
+const rgb = (): CircuitData => {
+  const p = new Proj('short', { lanes: 4 });
+  p.on('rgb_led', 'r', 'E6');
+  p.rail('A7', 'BN');
+  p.on('resistor', '1', 'B6', { resistance: 220 }, 180);
+  p.on('resistor', '1', 'C8', { resistance: 220 });
+  p.on('resistor', '1', 'D9', { resistance: 220 });
+  p.ard('D11', 'A2', 'red');
+  p.ard('D10', 'A12', 'green');
+  p.ard('D9', 'A13', 'blue');
+  return p.done();
+};
+
+const doorbell = (): CircuitData => {
+  const p = new Proj('short', { lanes: 3 });
+  p.on('buzzer', 'pos', 'E16', { type: 'active' });
+  p.rail('A19', 'BN');
+  p.ard('D13', 'A16', 'orange');
+  button(p, 22, 'blue');
+  p.ard('D2', 'A22', 'yellow');
+  p.rail('A24', 'BN');
+  return p.done();
+};
+
+const runningLights = (): CircuitData => {
+  const p = new Proj('long', { lanes: 7 });
+  const colors = ['red', 'yellow', 'green', 'blue', 'red', 'yellow'];
+  const pins = ['D7', 'D6', 'D5', 'D4', 'D3', 'D2'];
+  pins.forEach((pin, i) => {
+    led(p, 35 + i * 3, colors[i]);
+    p.ard(pin, `A${35 + i * 3}`, (['orange', 'yellow', 'green', 'blue', 'purple', 'white'] as const)[i]);
+  });
+  return p.done();
+};
+
+const dht22 = (): CircuitData => {
+  const p = new Proj('short', { lanes: 2 });
+  p.plug('dht22_module', ['GND', 'VCC', 'DAT'], 'E21');
+  p.rail('A21', 'BN');
+  p.rail('A22', 'BP');
+  p.ard('D2', 'A23', 'yellow');
+  return p.done();
+};
+
+const clap = (): CircuitData => {
+  const p = new Proj('short', { lanes: 3 });
+  p.plug('ky038_sound', ['AO', 'G', 'VCC', 'DO'], 'E22');
+  p.rail('A23', 'BN');
+  p.rail('A24', 'BP');
+  p.ard('D2', 'A25', 'yellow');
+  led(p, 16, 'green');
+  p.ard('D13', 'A16', 'orange');
+  return p.done();
+};
+
+const pirAlarm = (): CircuitData => {
+  const p = new Proj('long', { lanes: 4 });
+  p.plug('pir_hcsr501', ['VCC', 'OUT', 'GND'], 'E52');
+  p.rail('A52', 'BP');
+  p.rail('A54', 'BN');
+  p.ard('D2', 'A53', 'yellow');
+  p.on('buzzer', 'pos', 'E39', { type: 'active' });
+  p.rail('A42', 'BN');
+  p.ard('D8', 'A39', 'orange');
+  led(p, 34, 'red');
+  p.ard('D13', 'A34', 'red');
+  return p.done();
+};
+
+const waterAlarm = (): CircuitData => {
+  const p = new Proj('short', { lanes: 3 });
+  p.plug('water_level_hw038', ['GND', 'VCC', 'S'], 'E3');
+  p.rail('A3', 'BN');
+  p.rail('A4', 'BP');
+  p.ard('A0', 'A5', 'yellow');
+  p.on('buzzer', 'pos', 'E21', { type: 'active' });
+  p.rail('A24', 'BN');
+  p.ard('D8', 'A21', 'orange');
+  return p.done();
+};
+
+/* ================================================================== MEDIUM */
+
+const ultrasonic = (): CircuitData => {
+  const p = new Proj('long', { lanes: 3 });
+  p.plug('hc_sr04', ['VCC', 'TRIG', 'ECHO', 'GND'], 'E37');
+  p.rail('A37', 'BP');
+  p.rail('A40', 'BN');
+  p.ard('D9', 'A38', 'green');
+  p.ard('D8', 'A39', 'yellow');
+  return p.done();
+};
+
+const parking = (): CircuitData => {
+  const p = new Proj('long', { lanes: 7 });
+  p.plug('hc_sr04', ['VCC', 'TRIG', 'ECHO', 'GND'], 'E37');
+  p.rail('A37', 'BP');
+  p.rail('A40', 'BN');
+  p.ard('D9', 'A38', 'green');
+  p.ard('D8', 'A39', 'yellow');
+  led(p, 21, 'green');
+  led(p, 24, 'yellow');
+  led(p, 27, 'red');
+  p.ard('D13', 'A21', 'green');
+  p.ard('D12', 'A24', 'yellow');
+  p.ard('D11', 'A27', 'red');
+  p.on('buzzer', 'pos', 'E51', { type: 'passive' });
+  p.rail('A54', 'BN');
+  p.ard('D6', 'A51', 'orange');
+  return p.done();
+};
+
+const servoKnob = (): CircuitData => {
+  const p = new Proj('long', { lanes: 3 });
+  p.plug('potentiometer', ['1', 'w', '3'], 'E45');
+  p.rail('A45', 'BN');
+  p.rail('A49', 'BP');
+  p.ard('A0', 'A47', 'yellow');
+  const s = p.at('servo_sg90', 'GND', { x: 780, y: 230 }, {}, 180);
+  p.wire(p.bb, 'BN50', s, 'GND', 'brown', [
+    { x: 780, y: 202.5 },
   ]);
-  b.wire(uno, 'GND_P1', bb, 'BN50', 'black', [
-    { x: g.x, y: g.y + 22 },
-    { x: bn.x + 20, y: g.y + 22 },
-    { x: bn.x + 20, y: bn.y },
+  p.wire(p.bb, 'BP50', s, 'VCC', 'red', [
+    { x: 770, y: 215 },
   ]);
-  return { bb, uno };
+  p.ard('D9', { c: s, p: 'SIG' }, 'orange');
+  return p.done();
+};
+
+const dhtLcd = (): CircuitData => {
+  const p = new Proj('long', { lanes: 3 });
+  p.plug('dht11_module', ['VCC', 'GND', 'DATA'], 'E40');
+  p.rail('A40', 'BP');
+  p.rail('A41', 'BN');
+  p.ard('D2', 'A42', 'yellow');
+  lcdRight(p);
+  return p.done();
+};
+
+/** LCD 1602 I2C to the right of a long board: power from the right end of the bottom rails, I2C from SDA/SCL. */
+function lcdRight(p: Proj, props: Record<string, string> = { line1: 'IlmHub Circuits', line2: 'Arduino UNO' }) {
+  const lcd = p.at('lcd1602_i2c', 'GND', { x: 760, y: 170 }, props);
+  p.wire(p.bb, 'BN50', lcd, 'GND', 'black', [
+    { x: 722, y: 202.5 },
+    { x: 722, y: 170 },
+  ]);
+  p.wire(p.bb, 'BP50', lcd, 'VCC', 'red', [
+    { x: 730, y: 215 },
+    { x: 730, y: 180 },
+  ]);
+  p.ard('SDA', { c: lcd, p: 'SDA' }, 'blue', [
+    { x: 738, y: 190 },
+  ]);
+  p.ard('SCL', { c: lcd, p: 'SCL' }, 'green', [
+    { x: 746, y: 200 },
+  ]);
+  return lcd;
 }
 
-function unoAlone(b: B, x = 0, y = 200) {
-  const uno = b.add('arduino_uno_r3', x, y);
-  b.addAt('usb_ab_cable', 'USB_B', b.pin(uno, 'USB'));
-  return uno;
-}
+const lcdHello = (): CircuitData => {
+  const p = new Proj('long', { lanes: 2 });
+  lcdRight(p, { line1: 'Salom, dunyo!', line2: 'IlmHub Circuits' });
+  return p.done();
+};
+
+const gasAlarm = (): CircuitData => {
+  const p = new Proj('long', { lanes: 5 });
+  p.plug('mq2_gas', ['AO', 'DO', 'GND', 'VCC'], 'E50');
+  p.rail('A52', 'BN');
+  p.rail('A53', 'BP');
+  p.ard('A0', 'A50', 'yellow');
+  led(p, 34, 'red');
+  p.ard('D13', 'A34', 'red');
+  led(p, 30, 'green');
+  p.ard('D12', 'A30', 'green');
+  p.on('buzzer', 'pos', 'E39', { type: 'active' });
+  p.rail('A42', 'BN');
+  p.ard('D8', 'A39', 'orange');
+  return p.done();
+};
+
+const matrix = (): CircuitData => {
+  const p = new Proj('long', { lanes: 3 });
+  const m = p.at('max7219_matrix', 'VCC', { x: 760, y: 150 });
+  p.wire(p.bb, 'BP50', m, 'VCC', 'red', [
+    { x: 730, y: 215 },
+    { x: 730, y: 150 },
+  ]);
+  p.wire(p.bb, 'BN50', m, 'GND', 'black', [
+    { x: 722, y: 202.5 },
+    { x: 722, y: 160 },
+  ]);
+  p.ard('D12', { c: m, p: 'DIN' }, 'yellow', [{ x: 738, y: 170 }]);
+  p.ard('D10', { c: m, p: 'CS' }, 'green', [{ x: 744, y: 180 }]);
+  p.ard('D11', { c: m, p: 'CLK' }, 'blue', [{ x: 750, y: 190 }]);
+  return p.done();
+};
+
+const irLeds = (): CircuitData => {
+  const p = new Proj('long', { lanes: 5 });
+  p.plug('ky022_ir_receiver', ['S', 'VCC', 'GND'], 'E35');
+  p.rail('A36', 'BP');
+  p.rail('A37', 'BN');
+  p.ard('D12', 'A35', 'yellow');
+  led(p, 45, 'red');
+  led(p, 48, 'green');
+  led(p, 51, 'blue');
+  p.ard('D5', 'A45', 'red');
+  p.ard('D4', 'A48', 'green');
+  p.ard('D3', 'A51', 'blue');
+  p.put('ir_remote_17key', 740, -40);
+  return p.done();
+};
+
+
+/* ------------------------------------------------------------------ more medium / hard projects */
+
+const digit1 = (): CircuitData => {
+  const p = new Proj('long', { lanes: 9 });
+  const c = 40;
+  p.on('seg7_5161as', 'p1', `E${c}`);
+  // bottom row: e d COM c dp — top row: g f COM a b
+  p.resToRail(`A${c + 2}`, 'BN', 220);
+  p.ard('D6', `A${c}`, 'white'); // e
+  p.ard('D5', `A${c + 1}`, 'blue'); // d
+  p.ard('D4', `A${c + 3}`, 'green'); // c
+  p.ard('D9', `A${c + 4}`, 'gray'); // dp
+  // top row, in from above (outermost first)
+  p.ardTop('D8', `J${c}`, 'purple', 3); // g
+  p.ardTop('D7', `J${c + 1}`, 'brown', 2); // f
+  p.ardTop('D2', `J${c + 3}`, 'orange', 1); // a
+  p.ardTop('D3', `J${c + 4}`, 'yellow', 0); // b
+  return p.done();
+};
+
+const joystickServo = (): CircuitData => {
+  const p = new Proj('long', { lanes: 5 });
+  p.plug('joystick_ky023', ['GND', 'VCC', 'VRX', 'VRY', 'SW'], 'E45');
+  p.rail('A45', 'BN');
+  p.rail('A46', 'BP');
+  p.ard('A0', 'A47', 'yellow');
+  p.ard('A1', 'A48', 'green');
+  p.ard('D2', 'A49', 'blue');
+  const s = p.at('servo_sg90', 'GND', { x: 780, y: 230 }, {}, 180);
+  p.wire(p.bb, 'BN50', s, 'GND', 'brown', [{ x: 780, y: 202.5 }]);
+  p.wire(p.bb, 'BP50', s, 'VCC', 'red', [{ x: 770, y: 215 }]);
+  p.ard('D9', { c: s, p: 'SIG' }, 'orange');
+  return p.done();
+};
+
+const stepper = (): CircuitData => {
+  const p = new Proj('long', { lanes: 5 });
+  const m = p.at('uln2003_driver', 'IN1', { x: 560, y: 330 });
+  ['IN1', 'IN2', 'IN3', 'IN4'].forEach((pin, k) => {
+    const at = p.pin(m, pin);
+    p.ard(`D${8 + k}`, { c: m, p: pin }, (['blue', 'purple', 'yellow', 'orange'] as const)[k], [{ x: 553 - 6 * k, y: at.y }]);
+  });
+  const g = p.pin(m, 'GND');
+  const v = p.pin(m, 'VCC');
+  p.wire(p.bb, 'BP50', m, 'VCC', 'red', [
+    { x: 880, y: 215 },
+    { x: 880, y: v.y + 22 },
+    { x: v.x, y: v.y + 22 },
+  ]);
+  p.wire(p.bb, 'BN50', m, 'GND', 'black', [
+    { x: 888, y: 202.5 },
+    { x: 888, y: g.y + 30 },
+    { x: g.x, y: g.y + 30 },
+  ]);
+  return p.done();
+};
+
+const bluetooth = (): CircuitData => {
+  const p = new Proj('long', { lanes: 4 });
+  p.plug('hc05_bluetooth', ['STATE', 'RXD', 'TXD', 'GND', 'VCC', 'EN'], 'E45');
+  p.rail('A48', 'BN');
+  p.rail('A49', 'BP');
+  p.ard('D2', 'A47', 'green'); // TXD → Arduino RX (SoftwareSerial)
+  // Arduino TX (D3) → 1 kΩ → RXD, 2 kΩ → GND: 5 V → 3.3 V divider
+  p.on('resistor', '1', 'B46', { resistance: 1000 }, 180);
+  p.resToRail('A46', 'BN', 2000);
+  p.ard('D3', 'A42', 'yellow');
+  led(p, 34, 'blue');
+  p.ard('D13', 'A34', 'blue');
+  return p.done();
+};
+
+const rtcLcd = (): CircuitData => {
+  const p = new Proj('long', { lanes: 5 });
+  p.plug('rtc_ds1302', ['VCC', 'GND', 'CLK', 'DAT', 'RST'], 'E45');
+  p.rail('A45', 'BP');
+  p.rail('A46', 'BN');
+  p.ard('D6', 'A47', 'yellow');
+  p.ard('D7', 'A48', 'green');
+  p.ard('D8', 'A49', 'orange');
+  lcdRight(p, { line1: '2026-12-18', line2: '14:41:00' });
+  return p.done();
+};
+
+const keypadLock = (): CircuitData => {
+  const p = new Proj('long', { lanes: 11 });
+  const k = p.at('keypad_4x4_membrane', 'R1', { x: 880, y: 230 });
+  ['R1', 'R2', 'R3', 'R4', 'C1', 'C2', 'C3', 'C4'].forEach((pin, i) => {
+    p.ard(`D${9 - i}`, { c: k, p: pin }, (['red', 'orange', 'yellow', 'green', 'blue', 'purple', 'gray', 'white'] as const)[i]);
+  });
+  const s = p.at('servo_sg90', 'GND', { x: 780, y: 230 }, {}, 180);
+  p.wire(p.bb, 'BN50', s, 'GND', 'brown', [{ x: 780, y: 202.5 }]);
+  p.wire(p.bb, 'BP50', s, 'VCC', 'red', [{ x: 770, y: 215 }]);
+  p.ard('D10', { c: s, p: 'SIG' }, 'orange');
+  led(p, 34, 'green');
+  p.ard('D13', 'A34', 'green');
+  led(p, 30, 'red');
+  p.ard('D12', 'A30', 'red');
+  return p.done();
+};
+
+const rfidAccess = (): CircuitData => {
+  const p = new Proj('long', { lanes: 9 });
+  p.plug('rfid_rc522', ['SDA', 'SCK', 'MOSI', 'MISO', 'IRQ', 'GND', 'RST', '3V3'], 'E28');
+  p.rail('A33', 'BN');
+  p.ard('D10', 'A28', 'yellow'); // SDA (SS)
+  p.ard('D13', 'A29', 'orange'); // SCK
+  p.ard('D11', 'A30', 'green'); // MOSI
+  p.ard('D12', 'A31', 'blue'); // MISO
+  p.ard('D9', 'A34', 'purple'); // RST
+  p.ard('3V3', 'A35', 'red'); // 3.3 V supply
+  led(p, 45, 'green');
+  p.ard('D5', 'A45', 'green');
+  led(p, 48, 'red');
+  p.ard('D4', 'A48', 'red');
+  p.on('buzzer', 'pos', 'E52', { type: 'active' });
+  p.rail('A55', 'BN');
+  p.ard('D3', 'A52', 'orange');
+  return p.done();
+};
+
+const soilPump = (): CircuitData => {
+  const p = new Proj('long', { lanes: 3 });
+  p.plug('soil_moisture', ['AO', 'DO', 'GND', 'VCC'], 'E3');
+  p.rail('A5', 'BN');
+  p.rail('A6', 'BP');
+  p.ard('A0', 'A3', 'yellow');
+  const r = p.plug('relay_ky019', ['VCC', 'GND', 'S'], 'E40');
+  p.rail('A40', 'BP');
+  p.rail('A41', 'BN');
+  p.ard('D7', 'A42', 'orange');
+  // pump circuit: 9 V battery + → relay contact (NO ↔ COM) → motor + ; motor − → battery −
+  const bat = p.put('battery_9v_connector', 20, -150, { end: 'leads' });
+  const mot = p.put('gear_motor_tt', 480, -128, {}, 180);
+  const no = p.pin(r, 'NO');
+  const com = p.pin(r, 'COM');
+  const bp = p.pin(bat, 'POS');
+  const bn = p.pin(bat, 'NEG');
+  const mp = p.pin(mot, 'pos');
+  const mn = p.pin(mot, 'neg');
+  p.wire(bat, 'POS', r, 'NO', 'red', [{ x: no.x, y: bp.y }]);
+  p.wire(r, 'COM', mot, 'pos', 'orange', [{ x: com.x, y: mp.y }]);
+  p.wire(mot, 'neg', bat, 'NEG', 'black', [
+    { x: mn.x - 8, y: mn.y },
+    { x: mn.x - 8, y: -170 },
+    { x: bn.x + 14, y: -170 },
+    { x: bn.x + 14, y: bn.y },
+  ]);
+  return p.done();
+};
+
+const relay4 = (): CircuitData => {
+  const p = new Proj('long', { lanes: 5 });
+  p.bridgeTopRails();
+  const r = p.put('relay_4ch', 740, 0);
+  const pin = (id: string) => p.pin(r, id);
+  // control side: power from the right end of the bottom rails, IN1–IN4 from D4–D7 (LOW = relay on)
+  p.wire(p.bb, 'BN50', r, 'GND', 'black', [{ x: pin('GND').x, y: 202.5 }]);
+  p.wire(p.bb, 'BP50', r, 'VCC', 'red', [{ x: pin('VCC').x, y: 215 }]);
+  ['IN1', 'IN2', 'IN3', 'IN4'].forEach((id, k) => p.ard(`D${4 + k}`, { c: r, p: id }, (['orange', 'yellow', 'green', 'blue'] as const)[k]));
+  // load side: + rail → COM, NO → LED (pointing down across the channel) → 220 Ω → − rail
+  const colors = ['red', 'yellow', 'green', 'blue'];
+  const wc = ['orange', 'yellow', 'green', 'blue'] as const;
+  for (let k = 0; k < 4; k++) {
+    const c = 58 - 6 * k;
+    p.on('led_5mm', 'anode', `F${c}`, { color: colors[k] }, 180);
+    p.resToRail(`J${c - 1}`, 'TN', 220);
+    const yNo = -10 - 12 * k;
+    const yCom = yNo - 6;
+    p.wire(r, `NO${k + 1}`, p.bb, `G${c}`, wc[k], [
+      { x: pin(`NO${k + 1}`).x, y: yNo },
+      { x: col(c), y: yNo },
+    ]);
+    const tp = p.railHole('TP', col(c - 3));
+    p.wire(r, `COM${k + 1}`, p.bb, tp, 'red', [
+      { x: pin(`COM${k + 1}`).x, y: yCom },
+      { x: p.h(tp).x, y: yCom },
+    ]);
+  }
+  return p.done();
+};
 
 export const TEMPLATES: TemplateDef[] = [
-  {
-    id: 'led',
-    build: () => {
-      const b = new B();
-      const { bb, uno } = bbWithUno(b);
-      b.addAt('led_5mm', 'anode', hole('E', 16), { color: 'red' });
-      b.addAt('resistor', '1', hole('C', 16), { resistance: 220 });
-      b.wire(uno, 'D13', bb, 'A20', 'green', via(b.pin(uno, 'D13'), hole('A', 20), 255));
-      toRail(b, bb, 'A17', 'BN', 'black');
-      return b.data();
-    },
-  },
-  {
-    id: 'traffic',
-    build: () => {
-      const b = new B();
-      const { bb, uno } = bbWithUno(b);
-      const sets: [number, string, string, number][] = [
-        [15, 'red', 'D11', 270],
-        [25, 'yellow', 'D10', 255],
-        [35, 'green', 'D9', 240],
-      ];
-      for (const [c, color, pin, y] of sets) {
-        b.addAt('led_5mm', 'anode', hole('E', c + 1), { color });
-        b.addAt('resistor', '1', hole('C', c + 1), { resistance: 220 });
-        b.wire(uno, pin, bb, `A${c + 5}`, color === 'yellow' ? 'yellow' : color === 'red' ? 'orange' : 'green', via(b.pin(uno, pin), hole('A', c + 5), y));
-        toRail(b, bb, `A${c + 2}`, 'BN', 'black');
-      }
-      return b.data();
-    },
-  },
-  {
-    id: 'button',
-    build: () => {
-      const b = new B();
-      const { bb, uno } = bbWithUno(b);
-      b.addAt('push_button', '1a', hole('F', 10), { cap: 'blue' });
-      b.addAt('resistor', '1', hole('B', 12), { resistance: 10000 });
-      toRail(b, bb, 'A10', 'BP', 'red', true);
-      toRail(b, bb, 'A16', 'BN', 'black');
-      b.wire(uno, 'D2', bb, 'A12', 'yellow', via(b.pin(uno, 'D2'), hole('A', 12), 280));
-      b.addAt('led_5mm', 'anode', hole('E', 26), { color: 'green' });
-      b.addAt('resistor', '1', hole('C', 26), { resistance: 220 });
-      b.wire(uno, 'D13', bb, 'A30', 'green', via(b.pin(uno, 'D13'), hole('A', 30), 255));
-      toRail(b, bb, 'A27', 'BN', 'black');
-      return b.data();
-    },
-  },
-  {
-    id: 'pot',
-    build: () => {
-      const b = new B();
-      const { bb, uno } = bbWithUno(b);
-      b.addAt('potentiometer', '1', hole('E', 20));
-      toRail(b, bb, 'A20', 'BP', 'red');
-      toRail(b, bb, 'A24', 'BN', 'black');
-      const a0 = b.pin(uno, 'A0');
-      b.wire(uno, 'A0', bb, 'A22', 'blue', [
-        { x: a0.x, y: a0.y + 10 },
-        { x: 380, y: a0.y + 10 },
-        { x: 380, y: 252 },
-        { x: col(22), y: 252 },
-      ]);
-      return b.data();
-    },
-  },
-  {
-    id: 'ultrasonic',
-    build: () => {
-      const b = new B();
-      const uno = unoAlone(b);
-      const us = b.add('hc_sr04', 60, 20);
-      b.wire(us, 'TRIG', uno, 'D9', 'yellow', via(b.pin(us, 'TRIG'), b.pin(uno, 'D9'), 160), 'mf');
-      b.wire(us, 'ECHO', uno, 'D10', 'green', via(b.pin(us, 'ECHO'), b.pin(uno, 'D10'), 145), 'mf');
-      b.wire(us, 'GND', uno, 'GND_T', 'black', via(b.pin(us, 'GND'), b.pin(uno, 'GND_T'), 175), 'mf');
-      const vcc = b.pin(us, 'VCC');
-      const v5 = b.pin(uno, '5V');
-      b.wire(us, 'VCC', uno, '5V', 'red', [{ x: vcc.x, y: 130 }, { x: -30, y: 130 }, { x: -30, y: v5.y + 30 }, { x: v5.x, y: v5.y + 30 }], 'mf');
-      return b.data();
-    },
-  },
-  {
-    id: 'ultrasonicBuzzer',
-    build: () => {
-      const b = new B();
-      const { bb, uno } = bbWithUno(b);
-      const us = b.add('hc_sr04', 420, 330);
-      const P = (id: string) => b.pin(us, id);
-      // VCC → + rail on the left of the sensor, GND → − rail on its right (no crossings)
-      b.wire(us, 'VCC', bb, B.railHole('BP', 400), 'red', [{ x: P('VCC').x, y: P('VCC').y + 22 }, { x: 400, y: P('VCC').y + 22 }], 'mf');
-      b.wire(us, 'GND', bb, B.railHole('BN', 620), 'black', [{ x: P('GND').x, y: P('GND').y + 12 }, { x: 620, y: P('GND').y + 12 }], 'mf');
-      b.wire(us, 'TRIG', uno, 'D9', 'yellow', [{ x: P('TRIG').x, y: P('TRIG').y + 32 }, { x: 380, y: P('TRIG').y + 32 }, { x: 380, y: 285 }, { x: b.pin(uno, 'D9').x, y: 285 }], 'mf');
-      b.wire(us, 'ECHO', uno, 'D10', 'green', [{ x: P('ECHO').x, y: P('ECHO').y + 42 }, { x: 370, y: P('ECHO').y + 42 }, { x: 370, y: 275 }, { x: b.pin(uno, 'D10').x, y: 275 }], 'mf');
-      b.addAt('buzzer', 'pos', hole('E', 36), { type: 'active' });
-      b.wire(uno, 'D8', bb, 'A36', 'orange', via(b.pin(uno, 'D8'), hole('A', 36), 245));
-      toRail(b, bb, 'A39', 'BN', 'black');
-      return b.data();
-    },
-  },
-  {
-    id: 'rgb',
-    build: () => {
-      const b = new B();
-      const { bb, uno } = bbWithUno(b);
-      b.addAt('rgb_led', 'r', hole('E', 20), { common: 'cathode' });
-      b.addAt('resistor', '1', hole('C', 20), { resistance: 220 }, 180);
-      b.addAt('resistor', '1', hole('B', 22), { resistance: 220 });
-      b.addAt('resistor', '1', hole('A', 23), { resistance: 220 });
-      b.wire(uno, 'D11', bb, 'A16', 'red', via(b.pin(uno, 'D11'), hole('A', 16), 245));
-      b.wire(uno, 'D10', bb, 'A26', 'green', via(b.pin(uno, 'D10'), hole('A', 26), 258));
-      b.wire(uno, 'D9', bb, 'D27', 'blue', [{ x: b.pin(uno, 'D9').x, y: 271 }, { x: 300, y: 271 }, { x: 300, y: 185 }, { x: col(27) + 5, y: 185 }, { x: col(27) + 5, y: 145 }]);
-      toRail(b, bb, 'A21', 'BN', 'black');
-      return b.data();
-    },
-  },
-  {
-    id: 'lcd',
-    build: () => {
-      const b = new B();
-      const uno = unoAlone(b);
-      const lcd = b.add('lcd1602_i2c', 360, 400);
-      const p = (id: string) => b.pin(lcd, id);
-      b.wire(lcd, 'GND', uno, 'GND_P2', 'black', [{ x: 320, y: p('GND').y }, { x: 320, y: 440 }, { x: b.pin(uno, 'GND_P2').x, y: 440 }], 'mf');
-      b.wire(lcd, 'VCC', uno, '5V', 'red', [{ x: 330, y: p('VCC').y }, { x: 330, y: 450 }, { x: b.pin(uno, '5V').x, y: 450 }], 'mf');
-      b.wire(lcd, 'SDA', uno, 'A4', 'blue', [{ x: 340, y: p('SDA').y }, { x: 340, y: 460 }, { x: b.pin(uno, 'A4').x, y: 460 }], 'mf');
-      b.wire(lcd, 'SCL', uno, 'A5', 'yellow', [{ x: 350, y: p('SCL').y }, { x: 350, y: 430 }, { x: b.pin(uno, 'A5').x, y: 430 }], 'mf');
-      return b.data();
-    },
-  },
-  {
-    id: 'servo',
-    build: () => {
-      const b = new B();
-      const uno = unoAlone(b);
-      const sv = b.add('servo_sg90', 340, 230);
-      b.wire(sv, 'GND', uno, 'GND_P1', 'black', [{ x: 330, y: b.pin(sv, 'GND').y }, { x: 330, y: 440 }, { x: b.pin(uno, 'GND_P1').x, y: 440 }], 'mm');
-      b.wire(sv, 'VCC', uno, '5V', 'red', [{ x: 320, y: b.pin(sv, 'VCC').y }, { x: 320, y: 450 }, { x: b.pin(uno, '5V').x, y: 450 }], 'mm');
-      b.wire(sv, 'SIG', uno, 'D9', 'orange', [{ x: 310, y: b.pin(sv, 'SIG').y }, { x: 310, y: 180 }, { x: b.pin(uno, 'D9').x, y: 180 }], 'mm');
-      return b.data();
-    },
-  },
-  {
-    id: 'rfid',
-    build: () => {
-      const b = new B();
-      const uno = unoAlone(b);
-      const rf = b.add('rfid_rc522', 260, -10);
-      // pins are on the module's left edge: nested L-shaped routes into the top header
-      const map: [string, string, WireColor][] = [
-        ['RST', 'D9', 'white'],
-        ['GND', 'GND_T', 'black'],
-        ['MISO', 'D12', 'purple'],
-        ['MOSI', 'D11', 'green'],
-        ['SCK', 'D13', 'blue'],
-        ['SDA', 'D10', 'yellow'],
-      ];
-      map.forEach(([rp, ap, color], k) => {
-        const a = b.pin(rf, rp);
-        const t = b.pin(uno, ap);
-        const xc = 252 - k * 7;
-        const yh = 194 - k * 4;
-        b.wire(rf, rp, uno, ap, color, [{ x: xc, y: a.y }, { x: xc, y: yh }, { x: t.x, y: yh }], 'mf');
-      });
-      // 3.3 V goes under the module and round the right side of the UNO to the POWER header
-      const v = b.pin(rf, '3V3');
-      const v3 = b.pin(uno, '3V3');
-      b.wire(rf, '3V3', uno, '3V3', 'red', [{ x: v.x, y: v.y + 22 }, { x: 330, y: v.y + 22 }, { x: 330, y: v3.y + 24 }, { x: v3.x, y: v3.y + 24 }], 'mf');
-      return b.data();
-    },
-  },
-  {
-    id: 'keypad',
-    build: () => {
-      const b = new B();
-      const uno = unoAlone(b);
-      const kp = b.add('keypad_4x4_membrane', 380, -260);
-      const map: [string, string][] = [
-        ['R1', 'D9'],
-        ['R2', 'D8'],
-        ['R3', 'D7'],
-        ['R4', 'D6'],
-        ['C1', 'D5'],
-        ['C2', 'D4'],
-        ['C3', 'D3'],
-        ['C4', 'D2'],
-      ];
-      const colors = ['orange', 'yellow', 'green', 'blue', 'purple', 'gray', 'white', 'brown'] as const;
-      map.forEach(([kpPin, ap], i) => {
-        const k = b.pin(kp, kpPin);
-        const t = b.pin(uno, ap);
-        b.wire(kp, kpPin, uno, ap, colors[i], [{ x: k.x, y: 175 - i * 4 }, { x: t.x, y: 175 - i * 4 }], 'mm');
-      });
-      return b.data();
-    },
-  },
-  {
-    id: 'tm1637',
-    build: () => {
-      const b = new B();
-      const uno = unoAlone(b);
-      const d = b.add('tm1637_4digit', 340, 250);
-      const p = (id: string) => b.pin(d, id);
-      b.wire(d, 'CLK', uno, 'D2', 'yellow', [{ x: p('CLK').x + 30, y: p('CLK').y }, { x: p('CLK').x + 30, y: 175 }, { x: b.pin(uno, 'D2').x, y: 175 }], 'mf');
-      b.wire(d, 'DIO', uno, 'D3', 'green', [{ x: p('DIO').x + 40, y: p('DIO').y }, { x: p('DIO').x + 40, y: 165 }, { x: b.pin(uno, 'D3').x, y: 165 }], 'mf');
-      b.wire(d, 'VCC', uno, '5V', 'red', [{ x: p('VCC').x + 40, y: p('VCC').y }, { x: p('VCC').x + 40, y: 440 }, { x: b.pin(uno, '5V').x, y: 440 }], 'mf');
-      b.wire(d, 'GND', uno, 'GND_P2', 'black', [{ x: p('GND').x + 30, y: p('GND').y }, { x: p('GND').x + 30, y: 430 }, { x: b.pin(uno, 'GND_P2').x, y: 430 }], 'mf');
-      return b.data();
-    },
-  },
+  { id: 'led', level: 'easy', board: 'short', build: blink },
+  { id: 'buttonLed', level: 'easy', board: 'short', build: buttonLed },
+  { id: 'traffic', level: 'easy', board: 'short', build: traffic },
+  { id: 'pot', level: 'easy', board: 'short', build: potLed },
+  { id: 'nightLight', level: 'easy', board: 'short', build: nightLight },
+  { id: 'melody', level: 'easy', board: 'short', build: melody },
+  { id: 'rgb', level: 'easy', board: 'short', build: rgb },
+  { id: 'doorbell', level: 'easy', board: 'short', build: doorbell },
+  { id: 'dht22', level: 'easy', board: 'short', build: dht22 },
+  { id: 'clap', level: 'easy', board: 'short', build: clap },
+  { id: 'waterAlarm', level: 'easy', board: 'short', build: waterAlarm },
+  { id: 'runningLights', level: 'easy', board: 'long', build: runningLights },
+  { id: 'pirAlarm', level: 'medium', board: 'long', build: pirAlarm },
+  { id: 'ultrasonic', level: 'medium', board: 'long', build: ultrasonic },
+  { id: 'parking', level: 'medium', board: 'long', build: parking },
+  { id: 'servo', level: 'medium', board: 'long', build: servoKnob },
+  { id: 'lcd', level: 'medium', board: 'long', build: lcdHello },
+  { id: 'dhtLcd', level: 'medium', board: 'long', build: dhtLcd },
+  { id: 'gasAlarm', level: 'medium', board: 'long', build: gasAlarm },
+  { id: 'matrix', level: 'medium', board: 'long', build: matrix },
+  { id: 'irLeds', level: 'medium', board: 'long', build: irLeds },
+  { id: 'digit1', level: 'medium', board: 'long', build: digit1 },
+  { id: 'joystickServo', level: 'medium', board: 'long', build: joystickServo },
+  { id: 'stepper', level: 'medium', board: 'long', build: stepper },
+  { id: 'bluetooth', level: 'hard', board: 'long', build: bluetooth },
+  { id: 'rtcLcd', level: 'hard', board: 'long', build: rtcLcd },
+  { id: 'keypadLock', level: 'hard', board: 'long', build: keypadLock },
+  { id: 'rfid', level: 'hard', board: 'long', build: rfidAccess },
+  { id: 'soilPump', level: 'hard', board: 'long', build: soilPump },
+  { id: 'relay4', level: 'hard', board: 'long', build: relay4 },
 ];
 
-export function getTemplate(id: string): TemplateDef | undefined {
-  return TEMPLATES.find((t) => t.id === id);
-}
+void col;

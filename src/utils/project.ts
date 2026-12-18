@@ -57,6 +57,15 @@ const PREFIX: Record<string, string> = {
   matrix_1088as: 'MTX',
   ir_vs1838b: 'IR',
   usb_ab_cable: 'USB',
+  breadboard_half: 'BB',
+  dht22_module: 'DHT',
+  rtc_ds1302: 'RTC',
+  hc05_bluetooth: 'BT',
+  soil_moisture: 'SOIL',
+  pir_hcsr501: 'PIR',
+  gear_motor_tt: 'M',
+  mq2_gas: 'GAS',
+  relay_4ch: 'K',
 };
 
 /** Next free designator such as R3, LED2. */

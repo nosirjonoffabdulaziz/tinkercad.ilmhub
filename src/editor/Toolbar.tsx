@@ -135,7 +135,7 @@ export function WireColorMenu() {
 /** Wire style: routing and jumper type. */
 export function WireStyleMenu() {
   const t = useT();
-  const { route, setRoute, wireKind, setWireKind } = useEditorExcept('view', 'project', 'revision', 'saveState', 'past', 'future', 'selection');
+  const { route, setRoute } = useEditorExcept('view', 'project', 'revision', 'saveState', 'past', 'future', 'selection');
   return (
     <Dropdown
       label={t('wire.kind')}
@@ -166,24 +166,6 @@ export function WireStyleMenu() {
                   className={cx('flex-1 rounded-lg px-2 py-1.5 text-sm font-semibold ring-1', route === r ? 'bg-brand text-white ring-brand' : 'ring-line hover:bg-hover')}
                 >
                   {t(`wire.route.${r}`)}
-                </button>
-              ))}
-            </div>
-          </div>
-          <div>
-            <div className="px-1 pb-1.5 text-[11px] font-bold uppercase tracking-wide text-muted">{t('wire.kind')}</div>
-            <div className="grid grid-cols-2 gap-1">
-              {(['wire', 'mm', 'mf', 'ff'] as const).map((k) => (
-                <button
-                  key={k}
-                  type="button"
-                  onClick={() => {
-                    setWireKind(k);
-                    close();
-                  }}
-                  className={cx('rounded-lg px-2 py-1.5 text-[13px] font-semibold ring-1', wireKind === k ? 'bg-brand text-white ring-brand' : 'ring-line hover:bg-hover')}
-                >
-                  {t(`wire.kind.${k}`)}
                 </button>
               ))}
             </div>

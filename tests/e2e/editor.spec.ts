@@ -36,16 +36,17 @@ async function openTemplate(page: Page, id: string) {
 test.describe('desktop editor', () => {
   test.use({ viewport: { width: 1440, height: 900 } });
 
-  test('all 33 kit entries are listed and every component can be added', async ({ page }) => {
+  test('all 35 kit entries are listed and every component can be added', async ({ page }) => {
     await freshEditor(page);
     const entries = page.locator('[data-testid^="lib-"]');
-    await expect(entries).toHaveCount(42); // 33 kit numbers incl. variants / sub-components
+    await expect(entries).toHaveCount(44); // 35 kit numbers incl. variants / sub-components
     const kitNumbers = await entries.evaluateAll((els) => [...new Set(els.map((e) => e.getAttribute('data-kit')))].length);
-    expect(kitNumbers).toBe(33);
+    expect(kitNumbers).toBe(35);
     const ids = await entries.evaluateAll((els) => els.map((e) => e.getAttribute('data-testid') as string));
-    for (const id of ids.filter((i) => !i.startsWith('lib-jumper'))) await page.getByTestId(id).click();
+    expect(ids.some((i) => i.startsWith('lib-jumper'))).toBe(false);
+    for (const id of ids) await page.getByTestId(id).click();
     const p = await hooks(page);
-    expect(p?.components.length).toBe(ids.length - 3);
+    expect(p?.components.length).toBe(ids.length);
   });
 
   test('LED legs snap into breadboard holes while dragging; parts move with the breadboard', async ({ page }) => {
@@ -91,8 +92,9 @@ test.describe('desktop editor', () => {
     await openTemplate(page, 'led');
     const a1 = await pin(page, 'R1', '1');
     const a2 = await pin(page, 'R1', '2');
-    // select the resistor by its body and turn it upright
+    // select the resistor by its body and turn it round (180°)
     await page.mouse.click((a1.x + a2.x) / 2, (a1.y + a2.y) / 2);
+    await page.getByTestId('tool-rotr').click();
     await page.getByTestId('tool-rotr').click();
     // after rotating, both leads sit in holes again
     let p1 = await pin(page, 'R1', '1');
@@ -134,9 +136,6 @@ test.describe('desktop editor', () => {
     expect(ids.some((i) => i === 'A30')).toBe(true);
     expect(ids.some((i) => i.startsWith('BN') || i.startsWith('BP'))).toBe(true);
     expect(await connected(page, 'R1', h1!.id === 'A30' ? '1' : '2', 'BB1', 'A30')).toBe(true);
-  });
-      console.log(JSON.stringify(info));
-    }
   });
 
   test('wire connects exact pins and stays attached after move and rotate', async ({ page }) => {
@@ -268,10 +267,10 @@ test.describe('desktop editor', () => {
 
   test('breadboard holes connect inserted parts (template) and hover shows pin info', async ({ page }) => {
     await openTemplate(page, 'led');
-    // LED anode (E16) and resistor pin 1 (C16) share breadboard strip 16 A–E
-    expect(await connected(page, 'LED1', 'anode', 'R1', '1')).toBe(true);
-    expect(await connected(page, 'LED1', 'cathode', 'UNO1', 'GND_T')).toBe(true);
-    expect(await connected(page, 'R1', '2', 'UNO1', 'D13')).toBe(true);
+    // LED cathode (E17) and the resistor's top lead (A17) share strip 17 a–e; the resistor's other lead is in the − rail
+    expect(await connected(page, 'LED1', 'anode', 'UNO1', 'D13')).toBe(true);
+    expect(await connected(page, 'LED1', 'cathode', 'R1', '1')).toBe(true);
+    expect(await connected(page, 'R1', '2', 'UNO1', 'GND_T')).toBe(true);
     const h = await pin(page, 'UNO1', 'D13');
     await page.mouse.move(h.x, h.y);
     await expect(page.getByTestId('pin-tooltip-label')).toHaveText('D13');

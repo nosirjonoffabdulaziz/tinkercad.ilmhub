@@ -101,7 +101,8 @@ export function runChecks(data: CircuitData, nl: Netlist = buildNetlist(data)): 
       if (!nl.connected.has(k)) continue;
       const others = netPins(k).filter((o) => o.comp.id !== c.id && !isBreadboard(o.comp));
       const viaBoard = netPins(k).some((o) => isBreadboard(o.comp));
-      if (viaBoard && !others.length) out.push({ level: 'warning', key: 'check.floating', vars: { comp: c.name, pin: p.label }, comps: [c.id] });
+      // an unused optional pin (e.g. a module's spare D0 output) sitting in an empty breadboard strip is fine
+      if (viaBoard && !others.length && p.required) out.push({ level: 'warning', key: 'check.floating', vars: { comp: c.name, pin: p.label }, comps: [c.id] });
     }
 
     // 3.3 V logic module on 5 V Arduino I/O
@@ -163,7 +164,10 @@ export function runChecks(data: CircuitData, nl: Netlist = buildNetlist(data)): 
         }
     }
 
-    if (c.type === 'relay_ky019' && ['NC', 'COM', 'NO'].some((pid) => nl.connected.has(pinKey(c.id, pid)))) {
+    const contactNets = ['NC', 'COM', 'NO'].filter((pid) => nl.connected.has(pinKey(c.id, pid)));
+    // a low-voltage load (9 V battery circuit) needs no mains warning
+    const lowVoltage = contactNets.some((pid) => netPins(pinKey(c.id, pid)).some((o) => o.comp.type === 'battery_9v_connector'));
+    if (c.type === 'relay_ky019' && contactNets.length && !lowVoltage) {
       out.push({ level: 'info', key: 'check.relay', vars: {}, comps: [c.id] });
     }
   }

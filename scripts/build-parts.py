@@ -48,9 +48,6 @@ SPECS = {
     'resistor': dict(src='03_Resistor_220R', s=40 / 2556, pins={'1': '1', '2': '2'}, anchor=('1', (0, 10)), snap=True),
     'push_button': dict(src='04_Push_Button', s=30 / 2200, pins={'1a': 'A1', '1b': 'A2', '2a': 'B1', '2b': 'B2'}, anchor=('1a', (10, 10)), snap=True),
     'potentiometer': dict(src='05_B10K', s=20 / 500, pins={'1': 'CCW', 'w': 'WIPER', '3': 'CW'}, anchor=('1', (10, None)), snap=True),
-    'seg7_1digit_595': dict(src='06_Digit_74HC595', s=10 / 192, pins={'VCC': 'VCC', 'GND': 'GND', 'SDI': 'DIN', 'SCK': 'SCLK', 'LATCH': 'RCLK', 'VCC_O': 'VCC2', 'GND_O': 'GND2', 'SDO': 'DOUT', 'SCK_O': 'SCLK2', 'LATCH_O': 'RCLK2'}, anchor=('VCC', (10, None)), snap=True),
-    'tm1637_4digit': dict(src='07_TM1637', s=10 / 192, pins={'CLK': 'CLK', 'DIO': 'DIO', 'VCC': 'VCC', 'GND': 'GND'}, anchor=('CLK', (None, 30)), snap=True),
-    'max7219_matrix': dict(src='08_MAX7219', s=10 / 144, pins={'VCC': 'VCC', 'GND': 'GND', 'DIN': 'DIN', 'CS': 'CS', 'CLK': 'CLK', 'VCC_O': 'VCC2', 'GND_O': 'GND2', 'DOUT': 'DOUT', 'CS_O': 'CS2', 'CLK_O': 'CLK2'}, anchor=('VCC', (10, None)), snap=True),
     'hc_sr04': dict(src='09_HC-SR04', s=10 / 127, pins={'VCC': 'VCC', 'TRIG': 'TRIG', 'ECHO': 'ECHO', 'GND': 'GND'}, anchor=('VCC', (None, None)), snap=True),
     'lcd1602_i2c': dict(src='10_LCD1602_I2C', s=10 / 108, pins={'GND': 'GND', 'VCC': 'VCC', 'SDA': 'SDA', 'SCL': 'SCL'}, anchor=('GND', (10, None)), snap=True),
     'joystick_ky023': dict(src='11_KY-023', s=10 / 220, pins={'SW': 'SW', 'VRY': 'VRy', 'VRX': 'VRx', 'VCC': 'VCC', 'GND': 'GND'}, anchor=('SW', (None, None)), snap=True),
@@ -63,24 +60,17 @@ SPECS = {
     }, anchor=('D13', (None, 10))),
     'ky022_ir_receiver': dict(src='13_KY-022_IR', box='receiver', s=10 / 216, pins={'S': 'OUT', 'VCC': 'VCC', 'GND': 'GND'}, anchor=('S', (None, None)), snap=True),
     'ir_remote_17key': dict(src='13_KY-022_IR', box='remote', s=160 / 1332, pins={}),
-    'uln2003_driver': dict(src='14_28BYJ-48_ULN2003', s=10 / 98, pins={'IN1': 'IN1', 'IN2': 'IN2', 'IN3': 'IN3', 'IN4': 'IN4', 'GND': 'GND', 'VCC': 'VCC'}, anchor=('IN1', (10, None)), snap=True),
     'water_level_hw038': dict(src='15_Water_Level', s=10 / 150, pins={'GND': 'GND', 'VCC': 'VCC', 'S': 'S'}, anchor=('GND', (10, None)), snap=True),
     'ky038_sound': dict(src='17_KY-038', s=10 / 174, pins={'AO': 'AO', 'G': 'GND', 'VCC': 'VCC', 'DO': 'DO'}, anchor=('AO', (10, None)), snap=True),
     'rgb_led': dict(src='18_RGB_LED', s=10 / 320, cut='B', pins={'r': ('xy', 'R', 'B'), 'com': ('xy', 'COM', 'B'), 'g': ('xy', 'G', 'B'), 'b': 'B'}, anchor=('r', (10, None)), snap=True),
-    'rtc_ds3231': dict(src='19_DS3231', s=10 / 162, pins={'32K': '32K', 'SQW': 'SQW', 'SCL': 'SCL', 'SDA': 'SDA', 'VCC': 'VCC', 'GND': 'GND', 'SCL2': 'SCL2', 'SDA2': 'SDA2', 'VCC2': 'VCC2', 'GND2': 'GND2'}, anchor=('32K', (10, None)), snap=True),
     'keypad_4x4_membrane': dict(src='20_Keypad_4x4', s=10 / 126, pins={k: k for k in ['R1', 'R2', 'R3', 'R4', 'C1', 'C2', 'C3', 'C4']}, anchor=('R1', (None, None)), snap=True),
     'rfid_rc522': dict(src='21_RFID_RC522', s=10 / 183, pins={'SDA': 'SDA', 'SCK': 'SCK', 'MOSI': 'MOSI', 'MISO': 'MISO', 'IRQ': 'IRQ', 'GND': 'GND', 'RST': 'RST', '3V3': '3.3V'}, anchor=('SDA', (10, None)), snap=True),
     'servo_sg90': dict(src='22_Servo_SG90', s=10 / 156, pins={'GND': 'GND', 'VCC': 'VCC', 'SIG': 'PWM'}, anchor=('GND', (None, 10)), snap=True),
     'relay_ky019': dict(src='23_Relay_5V', s=10 / 189, pins={'S': 'IN', 'GND': 'GND', 'VCC': 'VCC', 'NC': 'NC', 'COM': 'COM', 'NO': 'NO'}, anchor=('S', (None, None)), snap=False),
     'battery_9v_connector': dict(src='24_Krona_9V', s=280 / 3168, pins={'POS': 'port:DC', 'NEG': ('offset', 'port:DC', 0, 6)}, anchor=('POS', (None, None))),
-    'dht11_module': dict(src='25_DHT11', s=10 / 198, pins={'DATA': 'DOUT', 'GND': 'GND', 'VCC': 'VCC'}, anchor=('DATA', (None, None)), snap=True),
     'buzzer@active': dict(src='26_Buzzer_5V', box='ACTIVE', s=30 / 600, cut='ACTIVE_NEG', pins={'pos': ('xy', 'ACTIVE_POS', 'ACTIVE_NEG'), 'neg': 'ACTIVE_NEG'}, anchor=('pos', (10, None)), snap=True),
     'buzzer@passive': dict(src='26_Buzzer_5V', box='PASSIVE', s=30 / 600, cut='PASSIVE_NEG', pins={'pos': ('xy', 'PASSIVE_POS', 'PASSIVE_NEG'), 'neg': 'PASSIVE_NEG'}, anchor=('pos', (10, None)), snap=True),
     'ldr_gl5528': dict(src='27_GL5528', s=10 / 832, pins={'1': '1', '2': '2'}, anchor=('1', (10, None)), snap=True),
-    # thumbnails only (jumper wires are drawn as wires on the canvas)
-    'jumper@mm': dict(src='16_Dupont', box='MM', s=0.05, pins={}),
-    'jumper@mf': dict(src='16_Dupont', box='MF', s=0.05, pins={}),
-    'jumper@ff': dict(src='16_Dupont', box='FF', s=0.05, pins={}),
 }
 
 
@@ -174,6 +164,26 @@ for key, sp in SPECS.items():
         extra['display'] = [round((d['x'] - x0) * s + off[0], 2), round((d['y'] - y0) * s + off[1], 2), round(d['width'] * s, 2), round(d['height'] * s, 2)]
     out[key] = dict(file=fname, img=[round(off[0], 3), round(off[1], 3), round(W, 3), round(H, 3)], w=w, h=h, pins=local, **extra)
     print(f'{key:24s} {w:4d}x{h:<4d} img@({off[0]:.2f},{off[1]:.2f}) {im.width}x{im.height}px  pins: ' + ' '.join(f'{k}{v}' for k, v in list(local.items())[:6]))
+
+# ---------------------------------------------------------------- half-size breadboard (400 tie points)
+# Cut from the MB102 picture: columns 1–30 plus the right end cap; column 31's terminal holes are covered with
+# clean board surface so only the 25-hole rails reach under it (as on a real 400-point board).
+full = Image.open(os.path.join(OUT_IMG, 'breadboard_mb102.webp')).convert('RGBA')
+px = full.width / 700  # pixels per unit
+cut, cap0 = 348, 668
+left = full.crop((0, 0, round(cut * px), full.height))
+cap = full.crop((round(cap0 * px), 0, full.width, full.height))
+half = Image.new('RGBA', (left.width + cap.width, full.height), (0, 0, 0, 0))
+half.paste(left, (0, 0))
+half.paste(cap, (left.width, 0))
+y0 = 3.75  # picture starts 3.75 units above the component origin
+patch = full.crop((round(27.5 * px), round((50 + y0) * px), round(35.5 * px), round((180 + y0) * px)))
+half.paste(patch, (round(335 * px), round((50 + y0) * px)))
+half.paste(patch, (round(340 * px), round((50 + y0) * px)))
+half.save(os.path.join(OUT_IMG, 'breadboard_half.webp'), 'WEBP', quality=86, method=6)
+hw = cut + (700 - cap0)
+out['breadboard_half'] = dict(file='breadboard_half.webp', img=[0.0, -3.75, float(hw), 237.5], w=hw, h=234, pins={})
+print('breadboard_half', hw, 'x 234')
 
 with open(OUT_TS, 'w') as f:
     f.write('// Generated by scripts/build-parts.py from assets/components-27 — do not edit by hand.\n')
